@@ -105,7 +105,13 @@ export interface PracticeReference {
 
 export interface LearningCategoryProps {
   params: Promise<{ category: string }>
-  searchParams: Promise<{ mode?: string }>
+  searchParams: Promise<{ mode?: string; tab?: string }>
+}
+
+export type CategoryTestsContentProps = {
+  category: string
+  userId: string
+  premium: boolean
 }
 
 export interface ReviewedPracticeSupport {

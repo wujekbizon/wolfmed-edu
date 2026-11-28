@@ -1,0 +1,3846 @@
+{
+  "course": "pielegniarstwo",
+  "category": "pielegniarstwo-internistyczne",
+  "questions": [
+    {
+      "number": 1,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Omów objawy oraz plan postępowania w przypadku napadu astmy oskrzelowej.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Napad astmy to nagłe nasilenie objawów przewlekłej choroby zapalnej dróg oddechowych."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Atopia i uczulenie na alergeny wziewne. Napadom sprzyjają dym tytoniowy, infekcje i wysiłek."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Nadreaktywność oskrzeli prowadzi do skurczu mięśni oskrzeli, obrzęku błony śluzowej i zwiększonego wydzielania śluzu."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Duszność wydechowa, świsty, kaszel i ucisk w klatce piersiowej. Trudność mówienia, sinica lub wyczerpanie wskazują na ciężki napad."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Oceń częstość oddechów, SpO₂ i PEF, jeśli stan pozwala. W rozpoznaniu astmy pomocna jest spirometria z próbą rozkurczową."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Podaj lek doraźny zgodnie z planem pacjenta. W ciężkim napadzie leczenie medyczne może obejmować tlenoterapię i GKS ogólnoustrojowy."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Ciężki lub przedłużony napad może doprowadzić do niewydolności oddechowej."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Posadź chorego, zapewnij spokój i oceń oddech, możliwość mówienia oraz świadomość.",
+            "Pomóż zastosować lek doraźny i ponownie oceń stan. Przy ciężkich objawach lub braku poprawy pilnie wezwij pomoc."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Przećwicz technikę inhalacji, omów czynniki wyzwalające i ustal, kiedy chory ma wezwać pomoc."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy4.txt, „Astma oskrzelowa”",
+        "notatki_interna.md, § 1 i 24"
+      ]
+    },
+    {
+      "number": 2,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Omów udział pielęgniarki w diagnostyce chorego z marskością wątroby.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Marskość wątroby to przebudowa narządu z włóknieniem i guzkami regeneracyjnymi, prowadząca do niewydolności i nadciśnienia wrotnego."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Przewlekłe zakażenie HBV lub HCV, długotrwałe nadużywanie alkoholu, otyłość i cukrzyca."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przewlekłe uszkodzenie hepatocytów, m.in. wskutek alkoholu, WZW, stłuszczenia metabolicznego lub chorób dróg żółciowych."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Osłabienie, brak apetytu, żółtaczka, świąd, wodobrzusze, obrzęki i skłonność do krwawień."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Morfologia i płytki, ALT/AST, bilirubina, albumina, INR i elektrolity. USG, a według wskazań dalsze obrazowanie lub biopsja. Pielęgniarka pobiera i opisuje próbki, przygotowuje do badań i obserwuje po procedurach."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny i powikłań. W zaawansowanej chorobie rozważa się przeszczepienie wątroby."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Krwawienie z żylaków przełyku, encefalopatia i rak wątrobowokomórkowy."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Zbierz wywiad o alkoholu, lekach i WZW. Oceń skórę, obrzęki, obwód brzucha, masę ciała i stan świadomości.",
+            "Monitoruj parametry, bilans i objawy krwawienia. Przy zleconej punkcji jamy otrzewnej przygotuj chorego, zabezpiecz materiał i obserwuj po zabiegu."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Abstynencja, regularne kontrole, zalecona dieta i zgłaszanie splątania, krwistych wymiotów lub smolistych stolców."
+          ]
+        }
+      ],
+      "sources": [
+        "08_pielegniarstwo-internistyczne.md, w. 427–500",
+        "notatki_interna.md, § 2"
+      ]
+    },
+    {
+      "number": 3,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Przedstaw plan opieki nad pacjentem z zawałem mięśnia sercowego STEMI w czasie przyjęcia do OINK",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "STEMI to zawał mięśnia sercowego z uniesieniem odcinka ST w EKG."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Palenie, nadciśnienie, dyslipidemia, cukrzyca i mała aktywność fizyczna."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Najczęściej pęknięcie blaszki miażdżycowej i zakrzep zamykający tętnicę wieńcową."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Przedłużający się ucisk zamostkowy z możliwym promieniowaniem, duszność, zimny pot i nudności."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Pilne 12-odprowadzeniowe EKG, oznaczenie troponin i obserwacja zmian rytmu. Pobierz krew według zlecenia."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Pilna reperfuzja, zwykle przezskórna interwencja wieńcowa (PCI), oraz leki przeciwpłytkowe i przeciwkrzepliwe zgodnie ze zleceniem."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Arytmie, ostra niewydolność serca i wstrząs kardiogenny."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przy przyjęciu oceń stan, ból i czas początku objawów. Wykonaj EKG, podłącz monitor, mierz RR, tętno i SpO₂ oraz zabezpiecz dostęp żylny.",
+            "Wykonaj zlecenia i przygotuj do pilnego przekazania na PCI. Obserwuj nawrót bólu, duszność, zaburzenia rytmu i spadek ciśnienia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij cel monitorowania i zabiegu. Po stabilizacji omów rozpoznawanie nawrotu objawów, leki i rehabilitację."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny13.txt, „Ostry Zespół Wieńcowy”",
+        "ukl_krwionosny10.txt, powikłania zawału",
+        "notatki_interna.md, § 3"
+      ]
+    },
+    {
+      "number": 4,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Omów wskazania oraz zasady przygotowania pacjenta do bronchoskopii. Przedstaw opiekę w trakcie i po badaniu.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Bronchoskopia to endoskopowe badanie tchawicy i oskrzeli, które pozwala obejrzeć drogi oddechowe i pobrać materiał."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Ryzyko procedury zwiększają ciężka niewydolność krążeniowo-oddechowa, arytmie i zaburzenia krzepnięcia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wskazania diagnostyczne to m.in. podejrzenie guza, krwioplucie, utrzymujący się niewyjaśniony kaszel lub nawracające zapalenie płuc w tej samej lokalizacji."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Duszność, krwioplucie i przedłużający się kaszel mogą stanowić powód skierowania."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Sprawdź zlecone wyniki, zwłaszcza płytki, INR i APTT. Można pobrać popłuczyny lub wycinki do oceny."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Zabieg umożliwia odessanie wydzieliny, usunięcie ciała obcego lub udrożnienie oskrzela."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Hipoksemia, krwawienie i odma opłucnowa. Przemijająca chrypka lub podrażnienie gardła są możliwe."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przed badaniem potwierdź zgodę i pozostawanie na czczo według zasad pracowni. Sprawdź leki przeciwkrzepliwe i indywidualne zalecenia, zapewnij dostęp żylny.",
+            "W trakcie monitoruj oddychanie, SpO₂, tętno i RR, asystuj i zabezpiecz próbki.",
+            "Po badaniu monitoruj stan i wstrzymaj podaż doustną do powrotu bezpiecznego połykania. Pilnie zgłoś nasilone krwioplucie, duszność lub ból w klatce."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij przebieg i objawy alarmowe. Po sedacji omów powrót z osobą towarzyszącą zgodnie z zaleceniami pracowni."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy3.txt, w. 185 i n.",
+        "notatki_interna.md, § 4"
+      ]
+    },
+    {
+      "number": 5,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Omów działanie oraz objawy niepożądane glikokortykosteroidów stosowanych w leczeniu chorób np. ukł. oddechowego",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Glikokortykosteroidy (GKS) to leki hamujące stan zapalny i odpowiedź immunologiczną, co w astmie zmniejsza obrzęk i nadreaktywność oskrzeli."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Ryzyko działań ogólnoustrojowych rośnie z dawką i czasem terapii. Ważne są współistniejąca cukrzyca, osteoporoza oraz równoczesne stosowanie NLPZ."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Działanie miejscowe GKS wziewnych może wywołać podrażnienie i sprzyjać kandydozie. Uogólniona ekspozycja odpowiada za działania metaboliczne i immunosupresję."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Wziewne: chrypka, podrażnienie gardła, pleśniawki. Ogólnoustrojowe: hiperglikemia, wzrost RR i podatność na zakażenia."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Przy terapii ogólnoustrojowej według wskazań kontroluj glikemię, RR i stan kości. Przy dolegliwościach po inhalacji obejrzyj jamę ustną."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Wziewne GKS kontrolują zapalenie w astmie. Ogólnoustrojowe mogą być stosowane w wybranych zaostrzeniach według zlecenia."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Przy przewlekłej terapii ogólnoustrojowej możliwe są osteoporoza, zahamowanie czynności nadnerczy i jatrogenny zespół Cushinga."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Sprawdź technikę inhalacji, stan jamy ustnej i działania niepożądane. Przy leczeniu ogólnym obserwuj glikemię, RR i oznaki infekcji."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Płucz jamę ustną i wypluwaj wodę po inhalacji. Dawkę i zasady odstawiania długotrwałej terapii ogólnoustrojowej ustal z lekarzem."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy4.txt, leczenie astmy",
+        "17_pielegniarstwo-internistyczne.md, § 17.6.5",
+        "12_pielegniarstwo-internistyczne.md, w. 49"
+      ]
+    },
+    {
+      "number": 6,
+      "topics": [
+        "Cukrzyca"
+      ],
+      "question": "Omów zasady przygotowania chorego z cukrzycą do samoopieki.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Cukrzyca to przewlekła hiperglikemia wynikająca z nieprawidłowego wydzielania lub działania insuliny."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "W typie 2: predyspozycje rodzinne, nadmierna masa ciała i mała aktywność."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Typ 1 wiąże się z niedoborem insuliny na tle zniszczenia komórek β. W typie 2 współistnieją insulinooporność i upośledzone wydzielanie insuliny."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Wielomocz, pragnienie, zmęczenie, czasem chudnięcie lub nawracające zakażenia."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Glikemia na czczo, HbA1c i według wskazań doustny test tolerancji glukozy."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Żywienie, aktywność i farmakoterapia według typu cukrzycy. W typie 1 konieczna jest insulina."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Hipoglikemia, kwasica ketonowa oraz przewlekłe powikłania naczyniowe i neuropatia."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń możliwości i dotychczasowe nawyki. Przećwicz z chorym glukometr lub odczyt sensora, zapis wyników oraz w razie wskazań podawanie insuliny.",
+            "Sprawdź, czy chory sam wykonuje pomiar, rozpoznaje hipo- i hiperglikemię oraz wie, kiedy skontaktować się z personelem."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Dieta i ruch, przyjmowanie leków, postępowanie przy nieprawidłowej glikemii, kontrola stóp i wizyty kontrolne."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 5",
+        "13_pielegniarstwo-internistyczne.md, rozpoznanie i edukacja w cukrzycy"
+      ]
+    },
+    {
+      "number": 7,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Omów postępowanie z chorym na POCHP w nasileniu duszności",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "POChP to przewlekła choroba z utrwalonym ograniczeniem przepływu powietrza przez drogi oddechowe."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Palenie tytoniu, narażenie na pyły i gazy oraz predyspozycje genetyczne."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przewlekłe zapalenie małych oskrzeli i rozedma ograniczają wydech. Zaostrzenie może wywołać infekcja."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Większa niż zwykle duszność, nasilony kaszel i zmiana ilości lub ropności plwociny. Sinica, senność lub wyczerpanie wymagają pilnej oceny."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Oceń SpO₂, częstość oddechów i świadomość. Przy podejrzeniu niewydolności oddechowej istotna jest gazometria."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Doraźne leki rozszerzające oskrzela, kontrolowana tlenoterapia według zlecenia. W ciężkich przypadkach możliwa wentylacja nieinwazyjna."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Hipoksemia, hiperkapnia i ostra niewydolność oddechowa."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przerwij wysiłek, posadź chorego z podporą ramion, pomóż wydłużyć wydech przez zwężone usta.",
+            "Podaj zalecony lek doraźny i oceń odpowiedź. W razie ciężkiej duszności lub pogorszenia wezwij pilną pomoc i monitoruj oddech oraz świadomość."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Przećwicz pozycję odciążającą, inhalację i plan postępowania przy nasileniu objawów. Omów zaprzestanie palenia."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy5.txt, objawy i wentylacja w zaostrzeniu",
+        "notatki_interna.md, § 6"
+      ]
+    },
+    {
+      "number": 8,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Omów postępowanie z chorym w przypadku bólu w klatce piersiowej z powodu zawału mięśnia sercowego",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Zawał to martwica mięśnia sercowego spowodowana ostrym niedokrwieniem."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Palenie, nadciśnienie, dyslipidemia, cukrzyca i otyłość."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Najczęściej pęknięcie blaszki miażdżycowej i zakrzep w tętnicy wieńcowej."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Długotrwały ucisk lub pieczenie za mostkiem, promieniowanie do ramienia, żuchwy lub pleców, poty, nudności i duszność."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Pilne EKG i seryjne oznaczenia troponin. Ustal czas początku, charakter, promieniowanie i nasilenie bólu."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Wczesne leczenie przeciwpłytkowe i przeciwkrzepliwe oraz reperfuzja zależnie od rozpoznania. Leki przeciwbólowe według zlecenia."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zaburzenia rytmu, wstrząs, ostra niewydolność serca i zatrzymanie krążenia."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przerwij wysiłek, zapewnij spoczynek i pilnie wezwij pomoc. W placówce wykonaj EKG, monitoruj RR, tętno, SpO₂ i świadomość.",
+            "Zabezpiecz dostęp żylny według procedury, wykonaj zlecenia i sprawdź reakcję na leczenie. Zgłoś utrzymywanie lub nawrót bólu oraz pogorszenie parametrów."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Po stabilizacji omów sygnały nawrotu i konieczność pilnego wezwania pomocy przy ponownym podejrzeniu zawału."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny13.txt, objawy i diagnostyka OZW",
+        "ukl_krwionosny10.txt, powikłania",
+        "notatki_interna.md, § 7"
+      ]
+    },
+    {
+      "number": 9,
+      "topics": [
+        "Układ kostno-stawowy"
+      ],
+      "question": "Wymień czynniki ryzyka osteoporozy. Omów czynniki niemodyfikowalne",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Osteoporoza to choroba kości ze zmniejszoną wytrzymałością i podatnością na złamania."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Niemodyfikowalne: starszy wiek, płeć żeńska, menopauza i obciążenie rodzinne.",
+            "Modyfikowalne: palenie, nadmiar alkoholu, mała aktywność i niedobory wapnia lub witaminy D. Długotrwałe GKS zwiększają ryzyko."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Utrata masy kostnej i pogorszenie struktury kości, m.in. z wiekiem, po menopauzie lub podczas przewlekłego leczenia GKS."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Może przebiegać bezobjawowo do złamania. Złamania kręgów mogą powodować ból pleców, niższy wzrost i pogłębioną kifozę."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "W wywiadzie ustal przebyte złamania niskoenergetyczne, obciążenie rodzinne i leki zwiększające ryzyko. Densytometria służy do oceny gęstości mineralnej kości."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Odpowiednia podaż wapnia i witaminy D, aktywność dostosowana do stanu oraz leki przeciwosteoporotyczne, np. bisfosfoniany, według wskazań."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Złamania niskoenergetyczne, w tym kompresyjne złamania kręgów."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń zmianę wzrostu, ból pleców i ryzyko upadków. Uwzględnij wywiad złamań i stosowanie GKS."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij wpływ wieku, menopauzy i wywiadu rodzinnego. Omów żywienie, ruch, zaprzestanie palenia i profilaktykę upadków."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 8",
+        "14_pielegniarstwo-internistyczne.md, w. 149–163",
+        "12_pielegniarstwo-internistyczne.md, w. 614"
+      ]
+    },
+    {
+      "number": 10,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Omów profilaktykę zakażeń układu moczowego u osoby dorosłej z nawracającymi infekcjami układu moczowego.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Nawracające ZUM to powtarzające się epizody zakażenia dróg moczowych."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Płeć żeńska, zaleganie moczu, przerost prostaty, kamica i cewnikowanie."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zwykle wstępujące zakażenie bakteryjne. Utrudniony odpływ moczu sprzyja nawrotom."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Pieczenie przy mikcji, częstomocz i parcie. Gorączka, dreszcze lub ból okolicy lędźwiowej sugerują zakażenie górnych dróg moczowych."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Badanie ogólne i posiew moczu. Naucz pobrania środkowego strumienia do jałowego pojemnika."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie objawowego zakażenia według zaleceń, z uwzględnieniem posiewu. Przy nawrotach ocena przyczyny przez lekarza."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Odmiedniczkowe zapalenie nerek i urosepsa."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń częstość nawrotów, sposób oddawania moczu, nawodnienie i obecność cewnika.",
+            "Zachęć do regularnego opróżniania pęcherza i odpowiedniej podaży płynów, jeśli nie ma ograniczeń. Przestrzegaj zasad pielęgnacji cewnika, jeśli jest konieczny."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów higienę krocza, unikanie wstrzymywania moczu i zgłaszanie objawów nawrotu. Gorączka z bólem lędźwiowym wymaga pilnego kontaktu."
+          ]
+        }
+      ],
+      "sources": [
+        "10_pielegniarstwo-internistyczne.md, w. 341 i n.",
+        "notatki_interna.md, § 9 i 34"
+      ]
+    },
+    {
+      "number": 11,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Omów badania diagnostyczne w chorobie Leśniowskiego-Crohna.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Choroba Leśniowskiego-Crohna to przewlekłe, odcinkowe i pełnościenne zapalenie przewodu pokarmowego, często obejmujące końcowe jelito kręte."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Obciążenie rodzinne i palenie tytoniu."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Współdziałanie predyspozycji genetycznej, zaburzeń odpowiedzi immunologicznej i czynników środowiskowych."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Przewlekła biegunka, bóle brzucha, chudnięcie i gorączka. Możliwe zmiany okołoodbytowe oraz objawy stawowe lub skórne."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ileokolonoskopia z biopsjami i badaniem histopatologicznym.",
+            "USG, TK lub MR oceniają jelito cienkie, zwężenia, przetoki i ropnie. Inne badania endoskopowe według wskazań.",
+            "Morfologia, wskaźniki zapalenia, albumina i elektrolity oceniają następstwa choroby. Kalprotektyna w kale wspiera ocenę zapalenia, a badania mikrobiologiczne pomagają wykluczyć infekcję."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przeciwzapalne, immunosupresyjne lub biologiczne, wsparcie żywieniowe i uzupełnianie niedoborów. Leczenie zabiegowe w wybranych powikłaniach."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zwężenia, niedrożność, przetoki, ropnie, niedożywienie i niedokrwistość."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przygotuj chorego do endoskopii według zaleceń i objaśnij pobieranie próbek. Dokumentuj stolce, ból, masę ciała i stan nawodnienia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów przygotowanie jelita do badania, monitorowanie objawów, dietę dostosowaną do fazy choroby i zaprzestanie palenia."
+          ]
+        }
+      ],
+      "sources": [
+        "08_pielegniarstwo-internistyczne.md, w. 174, 584 i 691",
+        "notatki_interna.md, § 10"
+      ]
+    },
+    {
+      "number": 12,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Sformułuj diagnozy pielęgniarskie i omów wiodące interwencje pielęgniarskie u pacjenta z wrzodziejącym zapaleniem jelita grubego.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "WZJG to przewlekłe zapalenie błony śluzowej jelita grubego, zwykle szerzące się od odbytnicy w sposób ciągły."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Obciążenie rodzinne. NLPZ mogą nasilać dolegliwości."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Etiologia wieloczynnikowa z udziałem predyspozycji genetycznej i zaburzonej odpowiedzi immunologicznej."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Krwawa biegunka, parcie na stolec, ból brzucha i osłabienie."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Endoskopia jelita grubego z biopsjami. Morfologia, wskaźniki zapalenia, elektrolity i badania stolca wspierają ocenę ciężkości oraz różnicowanie."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leki przeciwzapalne i inne leki modyfikujące przebieg według wskazań. W ciężkich powikłaniach lub oporności na leczenie może być potrzebna kolektomia."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Odwodnienie, niedokrwistość, toksyczne rozdęcie okrężnicy, perforacja i zwiększone ryzyko raka jelita grubego."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Biegunka z krwią i ryzyko odwodnienia → dokumentuj liczbę stolców i krwawienie, prowadź bilans, zapewnij dostęp do toalety, uzupełniaj płyny według zleceń.",
+            "Ból brzucha → oceń nasilenie, zapewnij wygodną pozycję, podaj zlecone leki i pilnie zgłoś narastający ból z rozdęciem lub gorączką.",
+            "Lęk i podrażnienie skóry → zapewnij wsparcie, intymność i pielęgnację okolicy odbytu."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów leki podtrzymujące remisję, żywienie w zaostrzeniu, sygnały odwodnienia i potrzebę kontroli."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 11",
+        "08_pielegniarstwo-internistyczne.md, nieswoiste zapalenia jelit"
+      ]
+    },
+    {
+      "number": 13,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Postępowanie pielęgniarskie w przypadku kaszlu wilgotnego i zalegania wydzieliny w drogach oddechowych.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Kaszel wilgotny to kaszel produktywny, przy którym wydzielina jest odkrztuszana z dróg oddechowych."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Zaleganiu sprzyjają gęsta wydzielina, ograniczenie ruchu i nieskuteczny odruch kaszlowy."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zwiększona produkcja lub upośledzone usuwanie wydzieliny m.in. w zapaleniu płuc, POChP i rozstrzeniach oskrzeli."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Kaszel z plwociną, rzężenia lub duszność. Krwista plwocina i pogorszenie oddychania wymagają zgłoszenia."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Oceń ilość, barwę i gęstość plwociny oraz częstość oddechu i SpO₂. Pobierz próbkę na zlecone badanie."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny. Według zlecenia inhalacje lub leki ułatwiające odkrztuszanie."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Niedrożność dróg oddechowych, niedodma i pogorszenie wymiany gazowej."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Ułóż chorego z uniesionym tułowiem, oceń skuteczność kaszlu i naucz odkrztuszania. Zapewnij płyny, jeśli dozwolone.",
+            "Współpracuj przy dobranej fizjoterapii oddechowej i sprawdź przeciwwskazania do oklepywania. Zgłoś nieskuteczne oczyszczanie dróg oddechowych i narastającą duszność."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Naucz higieny kaszlu, obserwacji plwociny i zgłaszania duszności, gorączki lub krwioplucia."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 12",
+        "16_pielegniarstwo-internistyczne.md, w. 27",
+        "17_pielegniarstwo-internistyczne.md, leki przeciwkaszlowe i wykrztuśne"
+      ]
+    },
+    {
+      "number": 14,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Podaj postępowanie pielęgniarskie w przypadku wymiotów.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Wymioty to odruchowe wydalenie treści żołądkowej przez usta."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Wystąpieniu sprzyjają niektóre leki, toksyny, ciąża i choroba lokomocyjna. Zaburzenia świadomości zwiększają ryzyko aspiracji."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zakażenia lub zatrucia pokarmowe, choroby przewodu pokarmowego, przyczyny neurologiczne i działania leków."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Nudności, odruchy wymiotne i wydalenie treści. Krew lub fusowata treść, silny ból i narastające osłabienie są sygnałami alarmowymi."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ustal początek, częstość, objętość, wygląd treści i objawy towarzyszące. Oceń bilans, diurezę i na zlecenie elektrolity."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny, nawadnianie odpowiednie do stanu i leki przeciwwymiotne według zlecenia."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zachłyśnięcie, odwodnienie i zaburzenia elektrolitowe."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Zabezpiecz drożność dróg oddechowych. Przytomnemu pomóż pochylić się do przodu, a chorego leżącego wymagającego pomocy ułóż na boku, jeśli stan pozwala.",
+            "Zmierz parametry, dokumentuj straty, oceń nawodnienie i zapewnij higienę ust. Zgłoś krew w wymiotach, zaburzenia świadomości lub objawy odwodnienia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów bezpieczne uzupełnianie płynów po ustąpieniu wymiotów i objawy wymagające pilnej pomocy."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 13",
+        "08_pielegniarstwo-internistyczne.md, w. 67–76",
+        "15_pielegniarstwo-internistyczne.md, w. 132–144"
+      ]
+    },
+    {
+      "number": 15,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Scharakteryzuj ból w napadzie kolki nerkowej i podaj plan postępowania pielęgniarskiego.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Kolka nerkowa to nagły silny ból wywołany utrudnieniem odpływu moczu w moczowodzie, najczęściej przez złóg."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Mała podaż płynów, przebyta kamica, obciążenie rodzinne, niektóre zaburzenia metaboliczne i wady dróg moczowych."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Złóg może częściowo lub całkowicie zamknąć moczowód, zwiększając ciśnienie powyżej przeszkody."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Silny jednostronny ból lędźwiowy promieniujący do podbrzusza, pachwiny lub narządów płciowych. Częste są niepokój ruchowy, nudności i krwiomocz."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Oceń ból i diurezę. Badanie moczu, kreatynina i obrazowanie, np. USG lub TK, według zlecenia."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Analgezja według zlecenia. Zależnie od złogu i stanu chorego leczenie zachowawcze lub zabiegowe."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zastój moczu, wodonercze, zakażenie i uszkodzenie nerek przy istotnej przeszkodzie."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Zmierz parametry i oceń natężenie bólu. Zapewnij wygodne ułożenie, podaj zlecone leki i oceń efekt.",
+            "Monitoruj diurezę, krwiomocz, temperaturę i wymioty. Pilnie zgłoś gorączkę z dreszczami, bezmocz lub ból mimo leczenia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów nawodnienie i zalecenia dietetyczne po napadzie zależnie od typu kamicy oraz termin kontroli i objawy alarmowe."
+          ]
+        }
+      ],
+      "sources": [
+        "10_pielegniarstwo-internistyczne.md, kamica nerkowa, w. 16 i n.",
+        "notatki_interna.md, § 14"
+      ]
+    },
+    {
+      "number": 16,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Scharakteryzuj obrzęki pochodzenia krążeniowego i podaj cel opieki oraz plan postępowania pielęgniarskiego.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Obrzęki krążeniowe to gromadzenie płynu w tkankach przy zastoju żylnym, często w niewydolności prawokomorowej."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Choroba niedokrwienna serca, nadciśnienie, wady zastawkowe i kardiomiopatie sprzyjają niewydolności serca."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Podwyższone ciśnienie żylne i zatrzymywanie sodu oraz wody zwiększają przechodzenie płynu do tkanek."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Symetryczne, zwykle ciastowate obrzęki kostek i podudzi, a u leżących okolicy krzyżowej. Możliwe są wzrost masy ciała i wodobrzusze."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ocena zastoju, masy ciała i diurezy. Według zlecenia elektrolity, kreatynina, BNP lub NT-proBNP i echo serca."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie niewydolności serca oraz leki moczopędne według zleceń, z kontrolą odpowiedzi."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Uszkodzenie skóry, ograniczenie ruchu i dalsze przewodnienie."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Cel: zmniejszyć zastój i chronić skórę. Waż codziennie w podobnych warunkach, prowadź bilans i oceń rozległość obrzęków oraz duszność.",
+            "Kontroluj RR i reakcję na diuretyk, obserwuj skórę i okolice ucisku. Zgłoś szybkie narastanie obrzęków, duszność lub małą diurezę."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów samokontrolę masy ciała, indywidualne zalecenia dotyczące soli i płynów oraz objawy pogorszenia."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny8.txt, niewydolność serca",
+        "notatki_interna.md, § 15 i 35"
+      ]
+    },
+    {
+      "number": 17,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Postępowanie pielęgniarskie w przypadku krwioplucia",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Krwioplucie to odkrztuszanie krwi pochodzącej z dolnych dróg oddechowych."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Palenie, przewlekłe choroby płuc i zaburzenia krzepnięcia zwiększają ryzyko."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Możliwe przyczyny to infekcje, w tym gruźlica, rozstrzenia oskrzeli i nowotwory płuca."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Krwiste pasma w plwocinie lub odkrztuszanie świeżej krwi. Nasilone krwawienie, duszność i pogorszenie świadomości są alarmowe."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ustal ilość, wygląd i czas trwania krwawienia. Oceń oddychanie i SpO₂. Według wskazań wykonuje się morfologię, badania krzepnięcia, obrazowanie i bronchoskopię."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie zależy od przyczyny. Istotne krwawienie wymaga pilnego zabezpieczenia oddychania i oceny przez zespół."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Niedrożność dróg oddechowych, niedotlenienie i niedokrwistość."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Pozostań z pacjentem, oceń drożność dróg oddechowych, oddech, krążenie i świadomość. Przy narastającym krwawieniu lub duszności pilnie wezwij pomoc.",
+            "Monitoruj SpO₂, RR i tętno, dokumentuj ilość krwi i przygotuj sprzęt potrzebny zespołowi."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Naucz zgłaszania nawet nawracających niewielkich domieszek krwi oraz pilnego wezwania pomocy przy nasilonym krwawieniu lub duszności."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy6.txt, w. 134 i n.",
+        "ukl_oddechowy3.txt, wskazania do bronchoskopii",
+        "07_pielegniarstwo-internistyczne.md, w. 829–859 i 929"
+      ]
+    },
+    {
+      "number": 18,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Postępowanie pielęgniarskie w przypadku zatrzymania moczu.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Retencja moczu to niemożność całkowitego lub częściowego opróżnienia wypełnionego pęcherza."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Przerost prostaty, choroby neurologiczne, okres po zabiegu lub znieczuleniu i niektóre leki."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przeszkoda w odpływie, np. zwężenie cewki, lub zaburzona czynność pęcherza."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Nagłe bolesne parcie, ból i rozdęcie podbrzusza oraz brak mikcji. Przewlekle możliwe są częstomocz lub wyciekanie moczu po przepełnieniu."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ustal czas ostatniej mikcji i leki. Oceń podbrzusze, zmierz zaleganie w pęcherzu, jeśli dostępna jest ultrasonografia."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Opróżnienie pęcherza przez cewnikowanie według wskazań i leczenie przyczyny."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zakażenie dróg moczowych, uszkodzenie funkcji pęcherza i nerek."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Zapewnij intymność i dogodną pozycję. Przy podejrzeniu ostrego zatrzymania pilnie zgłoś stan i przygotuj do odbarczenia pęcherza.",
+            "Stosuj aseptykę. Po odbarczeniu monitoruj diurezę, wygląd moczu, ból i parametry życiowe."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów zgłaszanie trudności w mikcji, bólu, gorączki oraz zasady pielęgnacji cewnika, jeśli pozostaje."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 16",
+        "10_pielegniarstwo-internistyczne.md, cewnikowanie pęcherza"
+      ]
+    },
+    {
+      "number": 19,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Scharakteryzuj zaburzenia rytmu (tachyarytmie) i podaj cel opieki oraz plan postępowania pielęgniarskiego w warunkach szpitalnych.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Tachyarytmia to patologicznie szybki rytm pochodzenia nadkomorowego lub komorowego."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Choroba niedokrwienna, niewydolność serca, zaburzenia elektrolitowe i nadczynność tarczycy."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zaburzone wytwarzanie lub przewodzenie impulsów, czasem wyzwolone przez niedotlenienie, leki lub używki."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Kołatanie, duszność, ból w klatce, zawroty głowy i omdlenie. Hipotensja lub splątanie mogą oznaczać niestabilność."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Zapis EKG podczas objawów, telemetria, a przy napadach Holter. Według zlecenia elektrolity i ocena przyczyn."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Zależnie od rytmu i stabilności: leki, kardiowersja zsynchronizowana lub leczenie przyczynowe. W wybranych arytmiach ablacja."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Niedokrwienie, niewydolność serca i zatrzymanie krążenia. Migotanie przedsionków zwiększa ryzyko udaru."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Cel: utrzymać perfuzję, kontrolować rytm i zapobiegać powikłaniom. Oceń świadomość, tętno, RR, oddech i SpO₂, zapisz EKG.",
+            "Podłącz monitor i przygotuj dostęp oraz sprzęt. Przy niestabilności natychmiast wezwij zespół. Wykonaj zlecenia, udokumentuj rytm i ponownie oceń stan."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów obserwację tętna, sygnały alarmowe, leczenie i kontrole, uwzględniając typ arytmii."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny12.txt, arytmie i objawy małego rzutu",
+        "notatki_interna.md, § 17"
+      ]
+    },
+    {
+      "number": 20,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Scharakteryzuj zaburzenia rytmu (bradyarytmie) i podaj cel opieki oraz plan postępowania pielęgniarskiego w warunkach szpitalnych.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Bradyarytmia to zbyt wolny rytm spowodowany zaburzeniem automatyzmu lub przewodzenia."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Starszy wiek, choroby serca i leki zwalniające rytm zwiększają ryzyko."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Dysfunkcja węzła zatokowego, blok przewodzenia, niedokrwienie, leki lub odwracalne zaburzenia, np. hipotermia."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Osłabienie, zawroty, omdlenie i duszność. Hipotensja, splątanie lub ból w klatce mogą wskazywać na złą perfuzję."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "EKG i ciągłe monitorowanie rytmu, przegląd leków, według wskazań badania elektrolitów i inne badania przyczynowe."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Korekta odwracalnej przyczyny. Przy objawowej bradyarytmii leki lub stymulacja według decyzji zespołu, czasem stały stymulator."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Uraz wskutek omdlenia, hipoperfuzja narządowa i zatrzymanie krążenia."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Cel: utrzymać perfuzję i zapobiec urazom. Oceń świadomość, tętno, RR, oddech, SpO₂ i EKG.",
+            "Przy niestabilności wezwij zespół. Przygotuj dostęp żylny i sprzęt do stymulacji, wykonaj zlecenia oraz dokumentuj odpowiedź."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów szybkie zgłaszanie zasłabnięć, przegląd leków z lekarzem i kontrole po ewentualnej implantacji."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny12.txt, „Bradyarytmie”",
+        "notatki_interna.md, § 18"
+      ]
+    },
+    {
+      "number": 21,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Postępowanie pielęgniarskie w przypadku duszności pochodzenia oddechowego.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Duszność oddechowa to subiektywne odczucie trudności w oddychaniu związane z chorobą dróg oddechowych lub płuc."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Palenie, ekspozycja na drażniące pyły, choroby płuc i przebyte zaostrzenia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Obturacja, zapalenie płuc, zaleganie wydzieliny lub inne zaburzenia wentylacji i wymiany gazowej."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Przyspieszony oddech, wysiłek oddechowy i trudność mówienia. Sinica, splątanie i wyczerpanie wymagają pilnej pomocy."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Oceń częstość i tor oddychania, SpO₂, świadomość oraz początek objawów. Gazometria i obrazowanie według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny, np. leki rozszerzające oskrzela w obturacji i tlenoterapia według zlecenia lub obowiązującej procedury."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Hipoksemia, hiperkapnia i niewydolność oddechowa."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Ogranicz wysiłek, ułóż w pozycji ułatwiającej oddychanie i uspokój pacjenta.",
+            "Monitoruj oddech, SpO₂, tętno i świadomość. Wykonaj zlecenia, oceń odpowiedź i wezwij pomoc przy nasilonej lub szybko narastającej duszności."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Naucz pozycji odciążającej i spokojnego oddychania. Omów rozpoznawanie pogorszenia i prawidłową inhalację, jeśli zalecona."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy1.txt, duszność",
+        "ukl_oddechowy2.txt, niewydolność oddechowa",
+        "ukl_oddechowy6.txt, w. 102–118"
+      ]
+    },
+    {
+      "number": 22,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Scharakteryzuj zaburzenia połykania i podaj plan postępowania pielęgniarskiego.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Dysfagia to utrudnione przechodzenie śliny, płynów lub pokarmu z jamy ustnej do żołądka."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Udar, choroby neurodegeneracyjne, choroby mięśni i starszy wiek."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zaburzenia koordynacji połykania lub przeszkoda anatomiczna, np. guz albo zwężenie przełyku."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Krztuszenie, kaszel przy posiłku, odchrząkiwanie, wrażenie zalegania kęsa i chudnięcie."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Wywiad, obserwacja oraz ocena połykania przez odpowiedniego specjalistę. Zależnie od podejrzenia zleca się badania przełyku."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny, terapia połykania, indywidualny dobór konsystencji i drogi żywienia."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Aspiracja, zachłystowe zapalenie płuc, odwodnienie i niedożywienie."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przy podejrzeniu aspiracji wstrzymaj podaż doustną do oceny bezpieczeństwa. Przy dozwolonym karmieniu posadź chorego pionowo, podawaj małe porcje powoli i zgodnie z zaleceniem konsystencji.",
+            "Obserwuj kaszel, oddech i tolerancję posiłków. Monitoruj masę ciała, bilans i higienę jamy ustnej."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Pokaż opiekunowi bezpieczne ułożenie, tempo karmienia, zaleconą konsystencję i sygnały zachłyśnięcia."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 19",
+        "07_pielegniarstwo-internistyczne.md, czynniki ryzyka aspiracji"
+      ]
+    },
+    {
+      "number": 23,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Podaj definicję anurii i plan postępowania pielęgniarskiego.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Anuria (bezmocz) to brak oddawania lub niemal całkowity brak wydalania moczu."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Wstrząs, ciężkie odwodnienie, choroby nerek oraz przeszkoda w drogach moczowych."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zmniejszenie perfuzji nerek, ostre uszkodzenie miąższu lub obustronna przeszkoda odpływu."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Brak moczu lub śladowa diureza. Możliwe są obrzęki, duszność lub objawy przyczyny. Bolesne przepełnienie pęcherza sugeruje retencję."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Sprawdź czas ostatniej mikcji i drożność istniejącego cewnika, oceń wypełnienie pęcherza. Według zlecenia kreatynina, elektrolity i USG."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Pilna ocena przyczyny, korekta zaburzeń perfuzji lub odbarczenie przeszkody. Dializa przy określonych wskazaniach."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Przewodnienie, hiperkaliemia, kwasica i objawy mocznicowe."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Potwierdź brak diurezy i pilnie zgłoś lekarzowi. Prowadź ścisły bilans oraz monitoruj RR, tętno, stan świadomości, obrzęki i oddech.",
+            "Przygotuj do badań oraz wykonaj zlecenia dotyczące płynów i leczenia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów natychmiastowe zgłaszanie zaniku diurezy, obrzęków lub duszności."
+          ]
+        }
+      ],
+      "sources": [
+        "11_pielegniarstwo-internistyczne.md, ostre uszkodzenie nerek, w. 34 i n.",
+        "ukl_krwionosny10.txt, oliguria i anuria we wstrząsie"
+      ]
+    },
+    {
+      "number": 24,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Choroba wrzodowa żołądka i XII – nicy, wymień czynniki ryzyka, zakres edukacji realizowanej przez pielęgniarkę.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Choroba wrzodowa to obecność wrzodu w żołądku lub dwunastnicy."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Zakażenie Helicobacter pylori, NLPZ, zwłaszcza z GKS, palenie i wywiad choroby wrzodowej."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "H. pylori i NLPZ osłabiają ochronę błony śluzowej przed kwasem i pepsyną."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Ból nadbrzusza, dyspepsja, nudności. Możliwy przebieg bezobjawowy."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Gastroskopia oraz diagnostyka H. pylori według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Inhibitor pompy protonowej, eradykacja H. pylori przy potwierdzonym zakażeniu i ocena wskazań do NLPZ."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Krwawienie, perforacja, penetracja i zwężenie odźwiernika."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń ból, związek z posiłkami i leki. Obserwuj stolce, wymioty i parametry w kierunku krwawienia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów ukończenie zaleconej eradykacji, unikanie samodzielnego stosowania NLPZ i zaprzestanie palenia.",
+            "Zachęć do regularnych posiłków i unikania indywidualnie źle tolerowanych produktów. Wyjaśnij konieczność pilnej konsultacji przy smolistym stolcu, fusowatych wymiotach lub nagłym silnym bólu."
+          ]
+        }
+      ],
+      "sources": [
+        "08_pielegniarstwo-internistyczne.md, choroba wrzodowa, w. 20–76",
+        "notatki_interna.md, § 20"
+      ]
+    },
+    {
+      "number": 25,
+      "topics": [
+        "Cukrzyca"
+      ],
+      "question": "Wymień obszary edukacji pacjenta z cukrzycą, omów zasady przygotowania do insulinoterapii.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Cukrzyca to przewlekła hiperglikemia wynikająca z niedoboru insuliny lub zaburzenia jej działania."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "W cukrzycy typu 2: otyłość, mała aktywność, obciążenie rodzinne i przebyta cukrzyca ciążowa."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Typ 1: utrata komórek β i niedobór insuliny. Typ 2: insulinooporność i upośledzone wydzielanie insuliny."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Pragnienie, wielomocz, zmęczenie i czasem chudnięcie. Drżenie, poty lub splątanie w trakcie leczenia mogą oznaczać hipoglikemię."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Glikemia, HbA1c i zależnie od wskazań OGTT. Samokontrola glukometrem lub sensorem według planu."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Insulina obowiązkowo w typie 1 i według wskazań w typie 2. Żywienie, ruch i pozostałe leki według indywidualnego planu."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Hipoglikemia, kwasica ketonowa i przewlekłe powikłania naczyniowe. Nieprawidłowe powtarzanie wkłuć sprzyja lipodystrofii."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Omów rodzaj insuliny, porę względem posiłku i zapis zleconej dawki. Pokaż przygotowanie pena, wkłucie podskórne, rotację miejsc i utylizację igieł.",
+            "Poproś o powtórzenie wstrzyknięcia i pomiaru pod nadzorem. Ustal zasady przechowywania i postępowania przy hipoglikemii."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Cele samokontroli, żywienie i wysiłek, rozpoznanie hipo- i hiperglikemii, pielęgnacja stóp, kontrole i zasady na dni choroby."
+          ]
+        }
+      ],
+      "sources": [
+        "13_pielegniarstwo-internistyczne.md, w. 116–129 i insulinoterapia",
+        "notatki_interna.md, § 21"
+      ]
+    },
+    {
+      "number": 26,
+      "topics": [
+        "Hematologia"
+      ],
+      "question": "Zadania pielęgniarki w opiece nad pacjentem z Hemofilią.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Hemofilia A i B to wrodzone osoczowe skazy krwotoczne związane odpowiednio z niedoborem aktywności czynnika VIII lub IX."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Obciążenie rodzinne. Urazy i zabiegi zwiększają ryzyko krwawienia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wrodzony defekt czynnika krzepnięcia związany z chromosomem X."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Wylewy do stawów i mięśni, rozległe krwiaki oraz przedłużone krwawienie po urazie lub zabiegu."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Wywiad, APTT i oznaczenie aktywności VIII lub IX. Przy słabej odpowiedzi na leczenie ocena inhibitora według zlecenia."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Profilaktyka i leczenie krwawień zgodnie z planem hematologicznym, m.in. koncentrat odpowiedniego czynnika."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Artropatia i przykurcze po powtarzających się wylewach, krwawienie wewnętrzne i rozwój inhibitora."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń ból, obrzęk, ruchomość stawu i cechy krwawienia. Uraz głowy lub podejrzenie krwawienia wewnętrznego zgłoś pilnie.",
+            "Zapobiegaj urazom i zbędnym wkłuciom, stosuj ucisk po nakłuciu, podawaj zlecone leczenie i obserwuj odpowiedź."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów plan działania po urazie, identyfikację choroby, bezpieczną aktywność, leki do uzgodnienia z hematologiem i zasady leczenia domowego, jeśli zalecone."
+          ]
+        }
+      ],
+      "sources": [
+        "hematologia4.txt, w. 452 i n.",
+        "hematologia6.txt, w. 390–409",
+        "09_pielegniarstwo-internistyczne.md, skazy osoczowe",
+        "notatki_interna.md, § 22"
+      ]
+    },
+    {
+      "number": 27,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Omów zasady żywienia pacjenta z POChP.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "POChP to przewlekła choroba powodująca utrwalone ograniczenie przepływu powietrza."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Palenie, narażenie na pyły i gazy oraz predyspozycje genetyczne. Ciężka choroba zwiększa ryzyko niedożywienia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przewlekłe zapalenie oskrzelików i rozedma utrudniają wydech. Duszność podczas jedzenia może ograniczać podaż pokarmu."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Duszność, kaszel, łatwe męczenie się, a przy niedożywieniu chudnięcie i osłabienie mięśni."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Spirometria w diagnostyce POChP. Stan odżywienia oceniaj na podstawie masy ciała, zmian masy i wywiadu żywieniowego."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie POChP, rehabilitacja i indywidualne wsparcie żywieniowe, z odpowiednią podażą energii i białka."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Niedożywienie i utrata masy mięśniowej mogą pogłębiać osłabienie oraz ograniczać tolerancję wysiłku."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Monitoruj masę i spożycie. Proponuj małe, częste posiłki i odpoczynek przed jedzeniem.",
+            "Przy chudnięciu współpracuj z dietetykiem. Dopasuj nawodnienie i produkty do tolerancji oraz chorób współistniejących."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów źródła białka i energii, płyny według ustaleń, unikanie produktów wywołujących wzdęcia i zgłaszanie niezamierzonego chudnięcia."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy5.txt, żywienie, w. 394 i n.",
+        "notatki_interna.md, § 23"
+      ]
+    },
+    {
+      "number": 28,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Przygotowanie pacjenta z astmą oskrzelową do samopielęgnacji.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Astma to przewlekłe zapalenie dróg oddechowych z nadreaktywnością i zmiennym ograniczeniem przepływu powietrza."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Atopia, predyspozycje rodzinne oraz narażenie na alergeny, dym i zanieczyszczenia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Objawy wywołuje m.in. skurcz nadreaktywnych oskrzeli po kontakcie z alergenem lub innym bodźcem."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Nawracające świsty, kaszel, duszność i ucisk w klatce, czasem w nocy lub podczas wysiłku."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Spirometria z próbą rozkurczową. W samokontroli dzienniczek objawów i PEF, jeśli zalecono."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leki kontrolujące zapalenie, zwłaszcza wziewne GKS, oraz lek doraźny zgodnie z indywidualnym planem."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zaostrzenia i niewydolność oddechowa w ciężkim napadzie."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń wiedzę i poproś o pokaz użycia inhalatora. Skoryguj technikę i sprawdź ją ponownie.",
+            "Ustal sposób prowadzenia dzienniczka i przećwicz plan działania przy nasilaniu się objawów, z uwzględnieniem wezwania pomocy."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów znaczenie leczenia kontrolującego, stosowanie leku doraźnego, indywidualne czynniki wyzwalające i regularne kontrole."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy4.txt, astma i PEF",
+        "notatki_interna.md, § 24"
+      ]
+    },
+    {
+      "number": 29,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Znaczenie tlenoterapii domowej u chorego POCHP – zasady, zakres edukacji.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Domowa tlenoterapia to długotrwałe podawanie tlenu u wybranych pacjentów z przewlekłą hipoksemią, m.in. w zaawansowanej POChP."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Palenie i ekspozycja na zanieczyszczenia sprzyjają POChP. Palenie przy tlenie zwiększa ryzyko pożaru."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zaawansowana obturacja i rozedma upośledzają wymianę gazową i mogą prowadzić do przewlekłej hipoksemii."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Duszność, męczliwość i ograniczona tolerancja wysiłku. Objawy stanowią wskazówkę do pomiaru utlenowania."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Kwalifikacja na podstawie pomiaru utlenowania w stanie stabilnym, w tym gazometrii. PaO₂ jest kluczowe. Samo PaCO₂ nie stanowi kryterium hipoksemii."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Tlen według indywidualnego zlecenia, zwykle z koncentratora. Przy ciężkiej przewlekłej hipoksemii leczenie poprawia utlenowanie i może przedłużać przeżycie."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Podrażnienie nosa, ryzyko pożaru i pogorszenie wentylacji przy nieprawidłowym dawkowaniu u części chorych."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Naucz obsługi koncentratora, kaniuli i kontroli przepływu według zlecenia. Monitoruj tolerancję i SpO₂ według planu.",
+            "Wyjaśnij zasady bezpieczeństwa: bez papierosów i otwartego ognia w pobliżu tlenu."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów zalecony czas używania i zakaz samodzielnej zmiany przepływu. Przećwicz reakcję na awarię, pogorszenie oddechu i potrzebę kontroli."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy5.txt, domowa tlenoterapia i kwalifikacja, w. 550 i n.",
+        "notatki_interna.md, § 25. W notatkach wymieniono podwyższone PaCO₂ wśród kryteriów, a slajdy kwalifikację opierają na hipoksemii."
+      ]
+    },
+    {
+      "number": 30,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Opieka nad pacjentem z zespołem złego wchłaniania.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Zespół złego wchłaniania to niedostateczne przyswajanie składników pokarmowych prowadzące do niedoborów."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Choroby jelita cienkiego, resekcja jelita i przewlekłe choroby trzustki zwiększają ryzyko."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Uszkodzenie błony śluzowej, np. w celiakii lub chorobie Crohna, zmniejszona powierzchnia jelita lub niedobór enzymów."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Przewlekła biegunka, czasem tłuszczowa, wzdęcia, chudnięcie, osłabienie i objawy niedokrwistości."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ocena masy i stolców, morfologia, białka, elektrolity i wybrane niedobory. Badania kału oraz diagnostyka przyczynowa według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny, właściwa dla niej dieta, uzupełnienie płynów i niedoborów. W razie potrzeby specjalistyczne leczenie żywieniowe."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Odwodnienie, niedożywienie, niedokrwistość i osteoporoza."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Kontroluj masę, liczbę i charakter stolców, bilans oraz stan skóry. Zapewnij dostęp do toalety.",
+            "Współpracuj przy doborze żywienia i sprawdzaj tolerancję posiłków oraz efekt suplementacji."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów dietę właściwą dla rozpoznania, np. bezglutenową przy celiakii, i zgłaszanie utrzymującej się biegunki lub chudnięcia."
+          ]
+        }
+      ],
+      "sources": [
+        "notatki_interna.md, § 26",
+        "08_pielegniarstwo-internistyczne.md, zaburzenia wchłaniania i badania kału"
+      ]
+    },
+    {
+      "number": 31,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Czynniki ryzyka ChNS: rodzaje, omów wpływ negatywny wpływ nikotyny na układ sercowo naczyniowy.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "ChNS to choroba wynikająca z niedostatecznego ukrwienia mięśnia sercowego, najczęściej na tle miażdżycy."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Modyfikowalne: palenie, wysokie LDL, nadciśnienie, cukrzyca, otyłość i mała aktywność.",
+            "Niemodyfikowalne: wiek, płeć i rodzinne obciążenie przedwczesną chorobą wieńcową."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Nikotyna pobudza układ współczulny, podnosi tętno i ciśnienie, zwęża naczynia i zwiększa zapotrzebowanie serca na tlen.",
+            "Inne składniki dymu nasilają uszkodzenie naczyń i zakrzepicę, a tlenek węgla ogranicza transport tlenu."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Ucisk zamostkowy podczas wysiłku, możliwe promieniowanie, duszność i mniejsza tolerancja wysiłku."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Wywiad, RR, lipidogram i glikemia. EKG i dalsza diagnostyka wieńcowa według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Zaprzestanie palenia, kontrola czynników ryzyka, farmakoterapia i w razie wskazań rewaskularyzacja."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Ostry zespół wieńcowy, zaburzenia rytmu i niewydolność serca."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń palenie i gotowość do zaprzestania. Monitoruj RR, tętno oraz ból i tolerancję wysiłku. Wspieraj realizację uzgodnionego planu."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów wpływ nikotyny i dymu, dostępne wsparcie w zaprzestaniu palenia oraz znaczenie ruchu, diety i kontroli chorób."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny4.txt, w. 26 i n.",
+        "notatki_interna.md, § 27",
+        "06_pielegniarstwo-internistyczne.md, diagnostyka dławicy, w. 248"
+      ]
+    },
+    {
+      "number": 32,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Omów zadania pielęgniarki wobec pacjenta hemodializowanego z powodu przewlekłej niewydolności nerek.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Hemodializa to pozaustrojowe usuwanie produktów przemiany materii i nadmiaru wody z krwi przez dializator."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Cukrzyca, nadciśnienie i choroby kłębuszków zwiększają ryzyko zaawansowanej PChN."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wskazanie stanowi zaawansowana niewydolność z powikłaniami, których nie udaje się wyrównać leczeniem zachowawczym."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Przewodnienie, obrzęki, świąd, osłabienie lub nudności. W trakcie zabiegu możliwe są hipotensja i kurcze."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Oceń masę, RR, bilans i dostęp naczyniowy. Według zlecenia kontroluj m.in. potas, mocznik, kreatyninę i morfologię."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Planowa dializoterapia, leczenie powikłań PChN i ochrona dostępu naczyniowego."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Hipotensja, kurcze, krwawienie, zakażenie lub niedrożność dostępu."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przed: oceń masę, parametry, stan dostępu i drżenie przetoki. Przygotuj stanowisko i pracuj aseptycznie.",
+            "W trakcie: kontroluj RR, tętno, stan chorego i dostęp. Zgłoś duszność, spadek RR lub krwawienie.",
+            "Po: zabezpiecz miejsce wkłucia, oceń hemostazę, masę, RR i stan chorego."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów ochronę ręki z przetoką, kontrolę drżenia, zgłaszanie gorączki i krwawienia oraz indywidualne zalecenia żywieniowe i płynowe."
+          ]
+        }
+      ],
+      "sources": [
+        "11_pielegniarstwo-internistyczne.md, hemodializa, w. 244 i n.",
+        "notatki_interna.md, § 28"
+      ]
+    },
+    {
+      "number": 33,
+      "topics": [
+        "Układ pokarmowy"
+      ],
+      "question": "Rodzaje badań diagnostycznych wykorzystywanych w rozpoznawaniu chorób układu pokarmowego, omów zadania pielęgniarki w przygotowaniu w trakcie i po kolonoskopii.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Kolonoskopia to endoskopia jelita grubego umożliwiająca diagnostykę, biopsję i usunięcie polipów."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Ryzyko proceduralne zwiększają m.in. leki wpływające na krzepnięcie, choroby współistniejące i sedacja."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wskazania obejmują podejrzenie choroby jelita grubego, diagnostykę krwawienia i badania przesiewowe."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Zmiana rytmu wypróżnień, krew w stolcu i bóle brzucha mogą wymagać diagnostyki."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Laboratoryjne: morfologia, CRP, próby wątrobowe, badania kału na krew utajoną, kalprotektynę lub zakażenie.",
+            "Obrazowe: USG, RTG, TK, MR. Endoskopowe: gastroskopia, kolonoskopia, rektoskopia i kapsułka według wskazań. Biopsja do histopatologii."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "W czasie kolonoskopii możliwa jest polipektomia i inne zabiegi endoskopowe."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Krwawienie, perforacja i działania niepożądane sedacji."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przed: wyjaśnij dietę, oczyszczanie jelita i zasady lekowe. Potwierdź zgodę, parametry i przygotuj dostęp według planu.",
+            "W trakcie: pomóż w ułożeniu, monitoruj pacjenta, asystuj i oznacz materiał.",
+            "Po: monitoruj parametry, ból i krwawienie, oceń wybudzenie, pomóż przy pionizacji i przekaż zalecenia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów przygotowanie, opiekę po sedacji oraz pilne zgłoszenie nasilonego bólu, gorączki lub większego krwawienia."
+          ]
+        }
+      ],
+      "sources": [
+        "08_pielegniarstwo-internistyczne.md, badania diagnostyczne, w. 691 i n.",
+        "notatki_interna.md, § 29"
+      ]
+    },
+    {
+      "number": 34,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Rodzaje badań diagnostycznych wykorzystywanych w rozpoznawaniu chorób układu moczowego, omów zadania pielęgniarki w przygotowaniu w trakcie i po biopsji nerki.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Biopsja nerki to pobranie tkanki nerkowej do oceny mikroskopowej."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Zaburzenia krzepnięcia, leki przeciwkrzepliwe i niekontrolowane nadciśnienie zwiększają ryzyko krwawienia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wskazania obejmują wybrane przypadki białkomoczu, krwinkomoczu i upośledzenia funkcji nerek."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Obrzęki, krwiomocz i nadciśnienie mogą towarzyszyć chorobie rozpoznawanej tą metodą."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Badanie ogólne i posiew moczu, kreatynina z eGFR i elektrolity.",
+            "Obrazowanie: USG, TK, MR według wskazań. Badania czynnościowe i inwazyjne: uroflowmetria, urodynamika, cystoskopia i biopsja."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Biopsja pomaga dobrać leczenie do rozpoznania histopatologicznego."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Krwiomocz, krwiak, spadek RR, ból i krwawienie."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przed: potwierdź zgodę, wyniki morfologii i krzepnięcia, RR oraz zalecenia lekowe. Przygotuj dostęp i chorego według procedury.",
+            "W trakcie: pomóż w ułożeniu, asystuj aseptycznie, monitoruj parametry i zabezpiecz materiał.",
+            "Po: zapewnij zalecone leżenie, obserwuj wkłucie, ból, RR, tętno i mocz, zgłoś narastający ból, krwiomocz lub hipotensję."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij ograniczenia wysiłku i pilne zgłaszanie krwiomoczu, silnego bólu lub zasłabnięcia po wypisie."
+          ]
+        }
+      ],
+      "sources": [
+        "10_pielegniarstwo-internistyczne.md, biopsja nerki",
+        "notatki_interna.md, § 30"
+      ]
+    },
+    {
+      "number": 35,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Zadania pielęgniarki w opiece nad pacjentem z gruźlicą, na jakie aspekty edukacji zwrócisz uwagę.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Gruźlica to choroba zakaźna wywoływana przez prątki Mycobacterium tuberculosis, najczęściej obejmująca płuca."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Bliski kontakt z osobą zakaźną, przeludnienie, niedożywienie i osłabiona odporność."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zakażenie następuje drogą powietrzną podczas ekspozycji na chorego wydalającego prątki."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Przewlekły kaszel, nocne poty, gorączka, chudnięcie, osłabienie i czasem krwioplucie."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "RTG klatki i badania mikrobiologiczne plwociny. Pielęgniarka uczy pobrania próbki i bezpiecznie przekazuje materiał."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Wielolekowe leczenie przeciwprątkowe pod nadzorem, zgodnie z ustalonym schematem."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Krwawienie z dróg oddechowych, wyniszczenie, zajęcie innych narządów i lekooporność przy nieskutecznym leczeniu."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Stosuj izolację powietrzną i odpowiednie środki ochrony według procedur. Monitoruj kaszel, plwocinę, oddech, temperaturę i masę ciała.",
+            "Nadzoruj przyjmowanie leków i zgłaszaj podejrzenie działań niepożądanych, np. żółtaczkę lub zaburzenia widzenia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów dokończenie leczenia, zasady izolacji, higienę kaszlu, maski według zaleceń i konieczność oceny osób z kontaktu."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy2.txt, gruźlica",
+        "07_pielegniarstwo-internistyczne.md, w. 829 i n.",
+        "notatki_interna.md, § 31"
+      ]
+    },
+    {
+      "number": 36,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Postępowanie pielęgniarskie wobec pacjenta z atakiem kolki nerkowej.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Kolka nerkowa to ostry ból wywołany przeszkodą w odpływie moczu przez moczowód."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Przebyta kamica, mała podaż płynów, predyspozycje rodzinne i zaburzenia metaboliczne."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Najczęściej złóg przesuwający się w moczowodzie i utrudniający odpływ moczu."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Silny ból lędźwiowy promieniujący do pachwiny, niepokój, nudności i możliwy krwiomocz. Gorączka, dreszcze lub bezmocz wymagają pilnej oceny."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Badanie moczu, kreatynina i obrazowanie według zlecenia. Oceń lokalizację oraz dynamikę bólu."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Zlecona analgezja i leczenie współistniejących objawów. W razie zakażonej przeszkody lub innych wskazań pilne leczenie urologiczne."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Wodonercze, zakażenie, urosepsa i ostre uszkodzenie nerek."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Zmierz parametry, oceń ból i ostatnią mikcję. Podaj zlecone leki, zapewnij wygodną pozycję i sprawdź efekt.",
+            "Obserwuj diurezę i temperaturę, pobierz zlecone próbki i zgłoś objawy alarmowe. Jeśli zalecono, zabezpiecz wydalony złóg do analizy."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów kontrolę urologiczną, profilaktykę nawrotów i pilny kontakt przy gorączce, bezmoczu lub nieustępującym bólu."
+          ]
+        }
+      ],
+      "sources": [
+        "10_pielegniarstwo-internistyczne.md, kamica nerkowa, w. 16 i n.",
+        "notatki_interna.md, § 14"
+      ]
+    },
+    {
+      "number": 37,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Pacjent z nadciśnieniem tętniczym, problemy pielęgniarskie oraz zakresy edukacji.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Nadciśnienie tętnicze to utrwalone podwyższenie ciśnienia krwi w tętnicach."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Wiek, obciążenie rodzinne, nadwaga, nadmiar soli i alkoholu oraz mała aktywność."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Najczęściej nadciśnienie pierwotne o wieloczynnikowym podłożu. Wtórne może wynikać np. z choroby nerek lub zaburzeń hormonalnych."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Często bezobjawowe. Możliwe bóle głowy i zawroty."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Powtarzane prawidłowo wykonane pomiary, pomiary domowe lub ABPM. Według wskazań kreatynina, elektrolity, glikemia, profil lipidowy i EKG."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Zmiana stylu życia, ograniczenie soli i farmakoterapia dopasowana do pacjenta."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Udar, zawał, niewydolność serca i przewlekła choroba nerek."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Podwyższone RR i ryzyko powikłań → monitoruj ciśnienie, zgłaszaj istotne zmiany i obserwuj tolerancję leczenia.",
+            "Trudności z samokontrolą i regularnym leczeniem → naucz techniki pomiaru, sprawdź wykonanie, omów oznaczanie wyników i przeszkody w przyjmowaniu leków."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów dzienniczek RR, regularne leki, mniej soli, aktywność i masę ciała. Wyjaśnij, że nagły ból w klatce, duszność lub objawy neurologiczne wymagają pilnej pomocy."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny9.txt, nadciśnienie tętnicze",
+        "notatki_interna.md, § 32"
+      ]
+    },
+    {
+      "number": 38,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Potencjalne problemy pielęgnacyjne pacjenta dializowanego otrzewnowo.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Dializa otrzewnowa wykorzystuje otrzewną jako błonę do usuwania produktów przemiany materii i nadmiaru wody."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Cewnik i przerwanie aseptyki zwiększają ryzyko zakażeń. Upośledzona diureza zwiększa ryzyko zaburzeń nawodnienia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zaawansowana przewlekła choroba nerek, m.in. w przebiegu cukrzycy lub nadciśnienia, może wymagać dializoterapii."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Mętny dializat, ból brzucha i gorączka sugerują zapalenie otrzewnej. Ból lub wyciek przy ujściu cewnika i trudny odpływ wymagają zgłoszenia."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Oceń ujście cewnika, wygląd dializatu, bilans i masę. Według zlecenia badanie dializatu, elektrolity i albumina."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Wymiany według planu nefrologicznego. Przy powikłaniach interwencja zespołu dializacyjnego."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zapalenie otrzewnej, zakażenie ujścia, niedrożność lub wyciek, zaburzenia płynowe i niedożywienie."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Ryzyko infekcji → kontroluj aseptykę i ujście. Przy mętnym odpływie lub bólu pilnie skontaktuj się z ośrodkiem.",
+            "Nieprawidłowy odpływ lub bilans → monitoruj objętości, RR, masę i obrzęki. Zgłoś zmianę.",
+            "Ryzyko niedożywienia lub trudności z samodzielną dializą → oceń odżywienie, technikę i wsparcie domowe."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Przećwicz aseptykę, pielęgnację ujścia, zapisy wymian i kontakt z ośrodkiem przy objawach zakażenia lub problemach z odpływem."
+          ]
+        }
+      ],
+      "sources": [
+        "11_pielegniarstwo-internistyczne.md, dializa otrzewnowa, w. 294 i n.",
+        "notatki_interna.md, § 33"
+      ]
+    },
+    {
+      "number": 39,
+      "topics": [
+        "Nerki i układ moczowy"
+      ],
+      "question": "Zadania pielęgniarki wobec pacjenta z objawami dyzurycznymi.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Dyzuria oznacza ból, pieczenie lub dyskomfort przy oddawaniu moczu."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Nawracające ZUM, przeszkoda w odpływie moczu, kamica i cewnik."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Często zapalenie pęcherza lub cewki, czasem podrażnienie, kamica albo przeszkoda w drogach moczowych."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Pieczenie, częstomocz, parcie i tkliwość podbrzusza. Gorączka, ból lędźwiowy lub zatrzymanie moczu wymagają pilnej oceny."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ustal czas trwania, objawy towarzyszące i objętość moczu. Pobierz mocz do badania ogólnego i na posiew według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczynowe według zlecenia, np. antybiotyk przy określonym zakażeniu bakteryjnym."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zakażenie górnych dróg moczowych, urosepsa lub zaleganie moczu, zależnie od przyczyny."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń ból, temperaturę, diurezę i wygląd moczu. Zapewnij intymność i dostęp do toalety.",
+            "Naucz pobrania próbki ze środkowego strumienia, wykonaj zlecenia i zgłoś gorączkę, krwiomocz lub brak mikcji."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów odpowiednie nawodnienie, jeśli dozwolone, regularne opróżnianie pęcherza, higienę krocza i objawy alarmowe."
+          ]
+        }
+      ],
+      "sources": [
+        "10_pielegniarstwo-internistyczne.md, ZUM, w. 341–359 i n.",
+        "notatki_interna.md, § 34"
+      ]
+    },
+    {
+      "number": 40,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Zakres opieki pielęgniarki z zaburzeniami rytmu serca.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Arytmia to zaburzenie częstości, regularności lub przewodzenia rytmu serca."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Choroby strukturalne i niedokrwienne serca, zaburzenia elektrolitowe, choroby tarczycy oraz niektóre leki."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Nieprawidłowe tworzenie lub przewodzenie impulsów może prowadzić do bradyarytmii albo tachyarytmii."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Kołatanie, osłabienie, zawroty, duszność, ból lub omdlenie. Niektóre arytmie są bezobjawowe."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "EKG, telemetria lub Holter zależnie od objawów. Według zlecenia elektrolity i diagnostyka przyczynowa."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Korekta przyczyny. Zależnie od rytmu leki, kardiowersja, ablacja lub stymulacja. W migotaniu przedsionków ocenia się wskazania do antykoagulacji."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Omdlenie i uraz, mały rzut serca, udar w migotaniu przedsionków lub zatrzymanie krążenia w groźnych arytmiach."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Monitoruj EKG, tętno, RR, SpO₂, świadomość i objawy. Zapisz epizod i zgłoś niestabilność.",
+            "Zapobiegaj upadkom, realizuj zlecenia i przygotuj chorego do procedury zgodnie z rozpoznaniem."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów samokontrolę tętna, znaczenie leków, zasady bezpieczeństwa i zgłaszanie omdlenia, duszności lub bólu."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny12.txt, podział, objawy i diagnostyka arytmii",
+        "notatki_interna.md, § 17–18"
+      ]
+    },
+    {
+      "number": 41,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Potencjalne problemy pielęgnacyjne pacjenta z niewydolnością lewokomorową serca.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Niewydolność lewokomorowa oznacza upośledzone pompowanie lub napełnianie lewej komory, które może powodować zastój płucny."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Nadciśnienie, choroba wieńcowa, przebyty zawał i choroby zastawek."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Uszkodzenie, przeciążenie lub zaburzony rozkurcz lewej komory zwiększają ciśnienie w krążeniu płucnym."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Duszność wysiłkowa i w pozycji leżącej, duszność nocna, kaszel i zmęczenie. Różowa pienista plwocina sugeruje obrzęk płuc."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ocena SpO₂ i oddechu, EKG, echo, RTG klatki i BNP lub NT-proBNP według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny i niewydolności serca. Przy zastoju zlecone diuretyki, a przy hipoksemii tlenoterapia według wskazań."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Obrzęk płuc, niewydolność oddechowa i hipoperfuzja."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Duszność i ryzyko hipoksemii → unieś tułów, monitoruj SpO₂ i oddech, zgłoś ostre pogorszenie.",
+            "Mała tolerancja wysiłku → zaplanuj odpoczynek i pomoc przy czynnościach.",
+            "Ryzyko przewodnienia → kontroluj masę, bilans i reakcję na zlecone leczenie."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów samokontrolę objawów i masy, zalecone leki oraz potrzebę szybkiej reakcji na pogorszenie oddychania."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny8.txt, niewydolność serca i zastój płucny",
+        "notatki_interna.md, § 15 i 35"
+      ]
+    },
+    {
+      "number": 42,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Problemy pielęgnacyjne pacjenta z niewydolnością prawokomorową serca.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Niewydolność prawokomorowa to upośledzenie pracy prawej komory, prowadzące przede wszystkim do zastoju żylnego w krążeniu obwodowym."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Niewydolność lewej komory, nadciśnienie płucne, przewlekłe choroby płuc i choroby zastawek."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przeciążenie lub uszkodzenie prawej komory podwyższa ciśnienie żylne."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Obrzęki zależne od pozycji, poszerzenie żył szyjnych, powiększenie wątroby, wodobrzusze i męczliwość."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Wywiad i ocena cech zastoju, echo, EKG oraz kontrola kreatyniny i elektrolitów przy leczeniu."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie przyczyny oraz zlecone leki moczopędne przy przewodnieniu."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Nasilenie wodobrzusza i obrzęków, uszkodzenie skóry i pogorszenie funkcji narządów przy zastoju."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Obrzęki i przewodnienie → waż codziennie, prowadź bilans, oceniaj diurezę i odpowiedź na leczenie.",
+            "Ryzyko uszkodzeń skóry → kontroluj miejsca ucisku i pielęgnuj skórę.",
+            "Męczliwość lub gorszy apetyt → dostosuj aktywność, oceń spożycie i zapewnij pomoc."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów obserwację obrzęków i masy, przyjmowanie leków oraz indywidualne zalecenia dotyczące płynów i soli."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny8.txt, niewydolność serca",
+        "notatki_interna.md, § 15 i 35"
+      ]
+    },
+    {
+      "number": 43,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Zapalenie płuc, przedstaw potencjalne problemy pacjenta.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Zapalenie płuc to stan zapalny miąższu płucnego, najczęściej spowodowany zakażeniem."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Starszy wiek, palenie, POChP, choroby przewlekłe i ryzyko aspiracji."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zakażenie bakteryjne, wirusowe lub inne. Aspiracja może prowadzić do zapalenia zachłystowego."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Gorączka, kaszel, plwocina, duszność i ból opłucnowy. U starszych możliwe splątanie."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Ocena częstości oddechu i SpO₂, RTG klatki, morfologia i CRP. Badania mikrobiologiczne według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leczenie zależne od przyczyny, antybiotyk przy wskazaniach i leczenie wspomagające."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Niewydolność oddechowa, wysięk opłucnowy, ropniak lub sepsa."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Duszność i zaleganie wydzieliny → monitoruj oddech i SpO₂, ułóż z uniesionym tułowiem i wspieraj odkrztuszanie.",
+            "Gorączka, ból i ryzyko odwodnienia → mierz temperaturę i natężenie bólu, kontroluj płyny i realizuj zlecenia.",
+            "Osłabienie i lęk → zapewnij pomoc, odpoczynek i informacje o leczeniu."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów leczenie, ćwiczenia oddechowe, zaprzestanie palenia i objawy wymagające ponownej oceny."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy2.txt, zapalenie płuc",
+        "07_pielegniarstwo-internistyczne.md, w. 375–381",
+        "notatki_interna.md, § 36"
+      ]
+    },
+    {
+      "number": 44,
+      "topics": [
+        "Układ oddechowy"
+      ],
+      "question": "Badania diagnostyczne w chorobach układu oddechowego, omów przygotowanie chorego do spirometrii.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Spirometria to nieinwazyjny pomiar objętości i przepływu powietrza przy manewrach oddechowych."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Świeża odma, krwioplucie, świeży zawał lub niedawny zabieg mogą wymagać odroczenia po ocenie."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wskazania to m.in. podejrzenie lub monitorowanie astmy i POChP."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Przewlekła duszność, kaszel i świsty są częstymi wskazaniami do diagnostyki oddechowej."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Czynnościowe: spirometria (FEV₁, FVC i ich stosunek), pletyzmografia i próby wysiłkowe.",
+            "Obrazowe: RTG, TK i USG opłucnej.",
+            "Laboratoryjne i inne: gazometria, badania plwociny, pulsoksymetria, bronchoskopia z pobraniem materiału."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Nie dotyczy"
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Możliwe przemijające zawroty głowy lub kaszel po forsownym manewrze."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Sprawdź przeciwwskazania, aktualne leki oraz zalecenia dotyczące inhalatorów, palenia, wysiłku i dużego posiłku przed badaniem.",
+            "Posadź chorego, przygotuj ustnik i klips na nos. Pokaż głęboki wdech i szybki, silny, możliwie długi wydech. Obserwuj tolerancję badania."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij cel i technikę oraz sposób przygotowania. Zalecone przerwy w lekach ustala pracownia lub lekarz."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_oddechowy3.txt, badania czynnościowe i spirometria, w. 45 i n.",
+        "notatki_interna.md, § 37"
+      ]
+    },
+    {
+      "number": 45,
+      "topics": [
+        "Cukrzyca"
+      ],
+      "question": "Zasady żywienia chorego z cukrzycą.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Cukrzyca to przewlekła hiperglikemia związana z nieprawidłowym wydzielaniem lub działaniem insuliny."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "W typie 2: nadmierna masa ciała, mała aktywność i obciążenie rodzinne."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Niedobór insuliny w typie 1, a w typie 2 insulinooporność i upośledzenie jej wydzielania."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Pragnienie, wielomocz, zmęczenie, niewyraźne widzenie lub niezamierzone chudnięcie."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Glikemia na czczo, HbA1c lub OGTT według wskazań. Pomiary domowe pomagają ocenić wpływ posiłków."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Plan żywienia dopasuj do typu cukrzycy, leków, masy ciała i aktywności. Rozłóż węglowodany między posiłki, a przy insulinie posiłkowej dopasuj jej podanie do ilości węglowodanów według planu leczenia.",
+            "Wybieraj produkty bogate w błonnik i wodę zamiast napojów słodzonych. Ogranicz cukry dodane i nadmiar tłuszczów nasyconych."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Niedopasowanie posiłku do insuliny może sprzyjać hipo- lub hiperglikemii. Przewlekłe złe wyrównanie zwiększa ryzyko powikłań."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń sposób żywienia i zapis pomiarów, w tym zależność od posiłków. Wspólnie zaplanuj zmiany i sprawdź, czy pacjent potrafi dopasować porcje do zaleceń."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Przećwicz czytanie etykiet, rozpoznawanie źródeł węglowodanów i planowanie posiłków. Omów postępowanie przy hipoglikemii."
+          ]
+        }
+      ],
+      "sources": [
+        "13_pielegniarstwo-internistyczne.md, § 13.2.2–13.2.3 i § 13.3.4",
+        "notatki_interna.md, § 38, obraz kliniczny"
+      ]
+    },
+    {
+      "number": 46,
+      "topics": [
+        "Hematologia"
+      ],
+      "question": "Problemy pielęgnacyjne chorego z białaczką w trakcie chemioterapii.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Białaczki to nowotwory układu krwiotwórczego, w których nieprawidłowe komórki mogą wypierać prawidłowe krwiotworzenie."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Niektórym białaczkom sprzyjają wcześniejsza chemio- lub radioterapia i starszy wiek. W trakcie leczenia neutropenia zwiększa podatność na zakażenia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zmiany w komórkach krwiotwórczych prowadzą do ich niekontrolowanego namnażania. Chemioterapia może dodatkowo hamować czynność szpiku."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Gorączka, osłabienie, bladość, wybroczyny i krwawienia. Po cytostatykach także nudności, wymioty i bolesne zmiany błon śluzowych."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Morfologia z rozmazem, ocena szpiku i badania ustalające typ białaczki. Podczas leczenia śledź neutrofile, Hb, płytki i elektrolity według zlecenia."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Schemat dobrany do typu białaczki i leczenie wspomagające, m.in. leki przeciwwymiotne oraz preparaty krwi według wskazań."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Zakażenie i sepsa w neutropenii, krwawienie, zapalenie błon śluzowych i zaburzenia metaboliczne."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Ryzyko zakażenia → stosuj aseptykę i monitoruj temperaturę. Gorączkę w neutropenii zgłoś natychmiast.",
+            "Ryzyko krwawienia i osłabienie → obserwuj skórę, śluzówki i parametry, ogranicz urazy i asekuruj.",
+            "Nudności, zapalenie śluzówek i niedożywienie → zapewnij higienę jamy ustnej, oceń spożycie, wykonuj zlecenia i wspieraj chorego."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów higienę rąk i jamy ustnej oraz pilne zgłaszanie gorączki, krwawienia i trudności w przyjmowaniu płynów."
+          ]
+        }
+      ],
+      "sources": [
+        "hematologia8.txt, diagnostyka, zakażenia i chemioterapia AML",
+        "hematologia4.txt, wymioty po chemioterapii",
+        "notatki_interna.md, § 39–40"
+      ]
+    },
+    {
+      "number": 47,
+      "topics": [
+        "Hematologia"
+      ],
+      "question": "Rola pielęgniarki w opiece nad pacjentem z niedokrwistością z niedoboru żelaza.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Niedokrwistość z niedoboru żelaza to spadek stężenia hemoglobiny wskutek niedostatecznych zasobów żelaza."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Obfite miesiączki, przewlekła utrata krwi z przewodu pokarmowego, zaburzenia wchłaniania i większe zapotrzebowanie."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Utrata krwi, zbyt mała podaż lub upośledzone wchłanianie ograniczają wytwarzanie hemoglobiny."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Bladość, męczliwość, zawroty, duszność wysiłkowa, zajady i łamliwość paznokci."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Morfologia z Hb i MCV, ferrytyna, a według wskazań parametry gospodarki żelazem i badania w poszukiwaniu utraty krwi."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Ustal i lecz przyczynę niedoboru. Preparaty żelaza doustnie lub dożylnie według wskazań."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Spadek tolerancji wysiłku, ryzyko upadków przy zawrotach i pogorszenie objawów przy utrzymującym się krwawieniu."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Zbierz wywiad o diecie, krwawieniach i tolerancji wysiłku. Oceń parametry i asekuruj przy zawrotach głowy.",
+            "Podawaj żelazo według zlecenia, monitoruj tolerancję i wyniki kontroli. Obserwuj objawy dalszej utraty krwi."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij zasady przyjmowania żelaza, działania niepożądane, źródła żelaza w diecie i znaczenie kontroli wyników oraz przyczyny niedoboru."
+          ]
+        }
+      ],
+      "sources": [
+        "hematologia5.txt, niedokrwistość z niedoboru żelaza, w. 68 i n.",
+        "09_pielegniarstwo-internistyczne.md, niedokrwistości",
+        "notatki_interna.md, § 41"
+      ]
+    },
+    {
+      "number": 48,
+      "topics": [
+        "Endokrynologia"
+      ],
+      "question": "Potencjalne problemy pacjenta z nadczynnością tarczycy.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Nadczynność tarczycy oznacza nadmierną produkcję i wydzielanie hormonów tarczycowych."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Choroba autoimmunologiczna, wole guzkowe i u predysponowanych ekspozycja na nadmiar jodu."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przeciwciała pobudzające receptor TSH w chorobie Gravesa–Basedowa lub autonomiczne wydzielanie hormonów przez guzki."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Tachykardia, kołatanie, drżenie, potliwość, nietolerancja ciepła, niepokój i chudnięcie. W chorobie Gravesa–Basedowa możliwe dolegliwości oczne."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "TSH, fT4 i fT3 oraz przeciwciała zależnie od podejrzenia. EKG przy kołataniu lub zaburzeniach rytmu."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Tyreostatyki, radiojod lub operacja zależnie od przyczyny, a u wybranych leczenie objawowe."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Arytmia, niewydolność krążenia, utrata masy kostnej i przełom tarczycowy."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Kołatanie i tachykardia → monitoruj tętno, RR i tolerancję wysiłku.",
+            "Potliwość i chudnięcie → kontroluj temperaturę, nawodnienie, spożycie i masę, zapewnij komfort cieplny.",
+            "Lęk lub dolegliwości oczne → zapewnij wsparcie i obserwuj wpływ objawów na funkcjonowanie."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów regularne leczenie i kontrole. Pilnie zgłoś gorączkę z nasilonym kołataniem, splątanie lub istotne działania niepożądane leków."
+          ]
+        }
+      ],
+      "sources": [
+        "12_pielegniarstwo-internistyczne.md, w. 251 i n., nadczynność tarczycy",
+        "notatki_interna.md, § 42"
+      ]
+    },
+    {
+      "number": 49,
+      "topics": [
+        "Endokrynologia"
+      ],
+      "question": "Potencjalne problemy pacjenta z niedoczynnością tarczycy.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Niedoczynność tarczycy to stan niedostatecznego działania hormonów tarczycy."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Autoimmunologiczne zapalenie tarczycy, przebyta operacja lub radiojod i niektóre leki."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Zmniejszone wydzielanie hormonów po uszkodzeniu tarczycy, rzadziej zaburzenia przysadki."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Zmęczenie, senność, nietolerancja zimna, sucha skóra, przyrost masy ciała, zaparcia i spowolnienie."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "TSH i fT4. W pierwotnej jawnej niedoczynności typowe są podwyższone TSH i obniżone fT4."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Lewotyroksyna według zlecenia i kontrola skuteczności leczenia."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Nasilenie bradykardii, zaburzenia funkcjonowania oraz w ciężkich przypadkach przełom hipometaboliczny."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Zmęczenie i nietolerancja zimna → zapewnij komfort cieplny oraz stopniowanie aktywności.",
+            "Zaparcia → obserwuj rytm wypróżnień, wspieraj ruch i odpowiednią podaż płynów, jeśli dozwolona.",
+            "Sucha skóra, obrzęki i zmiany masy → oceń skórę, wagę i podstawowe parametry."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów regularne przyjmowanie lewotyroksyny zgodnie z zaleceniami, kontrolę TSH i pilne zgłaszanie narastającej senności lub splątania."
+          ]
+        }
+      ],
+      "sources": [
+        "12_pielegniarstwo-internistyczne.md, w. 237–249, opieka od w. 373",
+        "notatki_interna.md, § 43"
+      ]
+    },
+    {
+      "number": 50,
+      "topics": [
+        "Cukrzyca"
+      ],
+      "question": "Zasady zapobiegania stopie cukrzycowej.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Stopa cukrzycowa obejmuje owrzodzenie, zakażenie lub uszkodzenie tkanek stopy u osoby z cukrzycą, związane z neuropatią lub niedokrwieniem."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Utrata czucia ochronnego, choroba tętnic, deformacje, źle dopasowane obuwie i przebyte owrzodzenie."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Niezauważony uraz lub przewlekły ucisk przy neuropatii, często z niedokrwieniem i gorszym gojeniem."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Modzele, pęknięcia, otarcia, pęcherze, zmiana koloru lub temperatury i rany. Brak bólu nie wyklucza urazu."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Regularna ocena skóry, deformacji, obuwia, tętna i czucia ochronnego. W gabinecie możliwa ocena monofilamentem."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Profilaktyka przez kontrolę cukrzycy i ochronę stóp. Zmiany wymagają oceny oraz odciążenia lub leczenia według wskazań."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Owrzodzenie, zakażenie, martwica i amputacja."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oglądaj stopy codziennie, również podeszwy i przestrzenie międzypalcowe. Myj i dokładnie osuszaj.",
+            "Oceń dopasowanie butów i naucz sprawdzania ich wnętrza przed założeniem. Nową ranę, zaczerwienienie lub obrzęk zgłoś szybko."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Naucz używać lusterka, unikać chodzenia boso, ogrzewania termoforem i samodzielnego usuwania modzeli. Omów regularne kontrole i zgłaszanie zmian."
+          ]
+        }
+      ],
+      "sources": [
+        "13_pielegniarstwo-internistyczne.md, w. 266–289 i n.",
+        "notatki_interna.md, § 44"
+      ]
+    },
+    {
+      "number": 51,
+      "topics": [
+        "Układ kostno-stawowy"
+      ],
+      "question": "Zadania pielęgniarki wobec pacjenta z RZS.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "RZS to przewlekła autoimmunologiczna choroba zapalna, która uszkadza stawy i może obejmować inne narządy."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Predyspozycja genetyczna i czynniki środowiskowe, w tym palenie."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przewlekłe zapalenie błony maziowej powoduje postępujące uszkodzenie stawów."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Symetryczny ból i obrzęk małych stawów rąk lub stóp, poranna sztywność i ograniczenie funkcji."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Badanie stawów, CRP lub OB, RF, anty-CCP oraz obrazowanie według wskazań."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Leki modyfikujące przebieg choroby, np. metotreksat, dobierane przez reumatologa. Uzupełniająco leczenie objawowe i rehabilitacja."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Deformacje, niepełnosprawność, zmiany pozastawowe i działania niepożądane leczenia."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń ból, obrzęk, sztywność, zakres ruchów i samodzielność. Podawaj zlecone leki, obserwuj ich efekt i działania niepożądane.",
+            "Wspieraj ćwiczenia, ochronę stawów, korzystanie z pomocy i odpoczynek w nasileniu objawów."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów regularne leczenie i badania kontrolne, ochronę stawów, ruch dostosowany do stanu oraz zgłaszanie objawów zakażenia lub działań niepożądanych."
+          ]
+        }
+      ],
+      "sources": [
+        "14_pielegniarstwo-internistyczne.md, § 14.1 i 14.7",
+        "notatki_interna.md, § 45"
+      ]
+    },
+    {
+      "number": 52,
+      "topics": [
+        "Układ kostno-stawowy"
+      ],
+      "question": "Zadania pielęgniarki wobec pacjenta z ZZSK.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "ZZSK to przewlekła choroba zapalna obejmująca głównie stawy krzyżowo-biodrowe i kręgosłup."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Predyspozycja rodzinna i częste powiązanie z HLA-B27."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Przewlekły proces zapalny u osoby predysponowanej może prowadzić do przebudowy i usztywnienia kręgosłupa."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Zapalny ból pleców, sztywność poranna, poprawa po ruchu i ograniczenie ruchomości. Możliwe zapalenie błony naczyniowej oka."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Wywiad i pomiar ruchomości, obrazowanie stawów krzyżowo-biodrowych, CRP lub OB, a według wskazań HLA-B27."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Regularne ćwiczenia i fizjoterapia, NLPZ oraz leczenie biologiczne według wskazań."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Usztywnienie kręgosłupa, ograniczenie ruchomości klatki piersiowej i powikłania oczne."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Oceń ból, ruchomość, postawę, oddychanie i samodzielność. Podawaj zlecone leki i oceniaj ich tolerancję.",
+            "Wspieraj ćwiczenia ruchowe, posturalne i oddechowe oraz pomoc w czynnościach z ograniczoną sprawnością."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Przećwicz zalecone ćwiczenia i zasady ergonomii. Omów potrzebę pilnej konsultacji przy bolesnym, zaczerwienionym oku lub światłowstręcie."
+          ]
+        }
+      ],
+      "sources": [
+        "14_pielegniarstwo-internistyczne.md, § 14.2 i 14.7",
+        "notatki_interna.md, § 46"
+      ]
+    },
+    {
+      "number": 53,
+      "topics": [
+        "Układ kostno-stawowy"
+      ],
+      "question": "Dna moczanowa – potencjalne problemy pacjenta i metody ich rozwiązywania.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Dna moczanowa to zapalenie stawów wywołane odkładaniem kryształów moczanu sodu."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Hiperurykemia, przewlekła choroba nerek, alkohol, otyłość i niektóre diuretyki."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Nadmierne stężenie moczanów, często wskutek ograniczonego wydalania, sprzyja krystalizacji i zapaleniu."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Nagły silny ból, obrzęk, zaczerwienienie i tkliwość, typowo pierwszego stawu śródstopno-paliczkowego."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Rozpoznanie potwierdzają kryształy w płynie stawowym. Stężenie kwasu moczowego wspomaga ocenę."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Napad: zlecona kolchicyna, NLPZ lub GKS zależnie od wskazań. Przewlekle leki obniżające stężenie kwasu moczowego według planu."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Nawroty, guzki dnawe, uszkodzenie stawów i kamica nerkowa."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Ostry ból → oceń natężenie, odciąż staw, zastosuj zimny okład z ochroną skóry i podaj zlecony lek.",
+            "Ograniczenie samodzielności → pomóż w poruszaniu i czynnościach codziennych.",
+            "Ryzyko nawrotów → oceń realizację zaleceń i omów czynniki wyzwalające."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Omów regularne stosowanie leczenia przewlekłego, ograniczenie alkoholu, podrobów i słodzonych napojów oraz zgłaszanie nawrotów."
+          ]
+        }
+      ],
+      "sources": [
+        "14_pielegniarstwo-internistyczne.md, § 14.4, w. 546–601"
+      ]
+    },
+    {
+      "number": 54,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Zasady przygotowania pacjenta do implantacji układu stymulującego serca.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Stały stymulator serca podaje impulsy elektryczne, gdy własny rytm jest za wolny albo przewodzenie niewystarczające."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Choroba układu przewodzącego zwiększa prawdopodobieństwo wskazań. Aktywne zakażenie zwiększa ryzyko implantacji."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wskazania obejmują wybrane objawowe bradyarytmie i istotne bloki przewodzenia po ocenie odwracalnych przyczyn."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Omdlenia, zawroty głowy, wysiłkowe osłabienie i duszność zależne od bradyarytmii."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Sprawdź zapis EKG i zlecone badania krwi, m.in. morfologię, elektrolity i krzepnięcie. Oceń parametry i cechy zakażenia."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Implantacja układu stymulującego w znieczuleniu miejscowym, z sedacją według wskazań."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Krwiak, zakażenie, odma i przemieszczenie elektrody."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przed: zweryfikuj zgodę, wyniki, alergie, plan leków przeciwkrzepliwych lub przeciwpłytkowych, zasady pozostawania na czczo i dostęp żylny. Przygotuj skórę i podaj zleconą profilaktykę antybiotykową.",
+            "W trakcie: asystuj i monitoruj parametry. Po zabiegu kontroluj rytm, ranę i ból, przygotuj do kontroli urządzenia i zleconego obrazowania."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij przebieg, pielęgnację rany, zalecenia dotyczące ruchu, kartę urządzenia oraz termin kontroli."
+          ]
+        }
+      ],
+      "sources": [
+        "ukl_krwionosny12.txt, elektrostymulacja serca, w. 841 i n."
+      ]
+    },
+    {
+      "number": 55,
+      "topics": [
+        "Układ krążenia"
+      ],
+      "question": "Koronografia – przygotowania pacjenta do zabiegu oraz postępowanie po nim.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Koronarografia to inwazyjne obrazowanie tętnic wieńcowych po podaniu środka kontrastowego."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Ryzyko zwiększają upośledzenie czynności nerek, wcześniejsza reakcja na kontrast i skłonność do krwawienia."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Wskazania obejmują ostry zespół wieńcowy lub uzasadnione podejrzenie istotnych zwężeń wymagających oceny."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Ból zamostkowy, duszność i inne objawy niedokrwienia mogą prowadzić do kwalifikacji."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Przed zabiegiem sprawdź EKG, kreatyninę, jonogram, morfologię i parametry krzepnięcia według zlecenia."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Badanie pozwala ustalić potrzebę rewaskularyzacji. Według wskazań w tej samej sesji można wykonać PCI."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Krwawienie, krwiak, niedokrwienie kończyny, reakcja na kontrast i pogorszenie czynności nerek."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Przed: potwierdź zgodę, wywiad dotyczący kontrastu i leków, wyniki oraz zalecenia żywieniowe. Zabezpiecz dostęp dożylny i przygotuj miejsce nakłucia.",
+            "W trakcie: asystuj i monitoruj stan. Po zabiegu obserwuj RR, tętno, diurezę, miejsce dostępu i ukrwienie kończyny.",
+            "Po dostępie promieniowym kontroluj opaskę według protokołu. Po udowym pilnuj zaleconego ułożenia kończyny i obserwuj pachwinę."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Wyjaśnij ograniczenia ruchu zależne od miejsca wkłucia oraz pilne zgłoszenie krwawienia, narastającego bólu, drętwienia lub zimna kończyny."
+          ]
+        }
+      ],
+      "sources": [
+        "06_pielegniarstwo-internistyczne.md, „Koronarografia”, w. 774–799",
+        "ukl_krwionosny13.txt, OZW"
+      ]
+    },
+    {
+      "number": 56,
+      "topics": [
+        "Cukrzyca"
+      ],
+      "question": "Zasady monitorowania glikemii u pacjenta z cukrzycą.",
+      "sections": [
+        {
+          "heading": "Definicja schorzenia",
+          "bullets": [
+            "Monitorowanie glikemii to regularna ocena stężenia glukozy glukometrem lub za pomocą systemu monitorowania glukozy."
+          ]
+        },
+        {
+          "heading": "Czynniki ryzyka",
+          "bullets": [
+            "Ryzyko nieprawidłowych wartości zależy m.in. od insulinoterapii, posiłków, wysiłku i choroby towarzyszącej."
+          ]
+        },
+        {
+          "heading": "Przyczyny",
+          "bullets": [
+            "Niedopasowanie insuliny lub innych leków do podaży węglowodanów i aktywności może prowadzić do wahań glukozy."
+          ]
+        },
+        {
+          "heading": "Objawy",
+          "bullets": [
+            "Hipoglikemia: poty, drżenie, głód lub splątanie. Hiperglikemia: pragnienie, wielomocz i osłabienie."
+          ]
+        },
+        {
+          "heading": "Metody diagnostyki (parametry biochemiczne istotne w diagnostyce)",
+          "bullets": [
+            "Glukometr mierzy glukozę we krwi włośniczkowej, sensor pokazuje wartości i trendy glukozy śródtkankowej. HbA1c ocenia wyrównanie w dłuższym okresie."
+          ]
+        },
+        {
+          "heading": "Leczenie",
+          "bullets": [
+            "Reaguj według indywidualnego planu. Wyniki pomagają zespołowi dopasować leczenie, żywienie i wysiłek."
+          ]
+        },
+        {
+          "heading": "Powikłania",
+          "bullets": [
+            "Ciężka hipoglikemia, kwasica ketonowa lub inne ostre powikłania ciężkiej hiperglikemii."
+          ]
+        },
+        {
+          "heading": "Zasady monitorowania i postępowanie pielęgniarskie",
+          "bullets": [
+            "Ustal harmonogram odpowiedni do leczenia, np. przed posiłkami, po posiłku lub przed snem według wskazań. Dodatkowe pomiary mogą być potrzebne przy objawach, wysiłku i chorobie.",
+            "Naucz mycia i osuszania rąk przed pomiarem oraz zapisywania wyniku, posiłku i leku. Przy rozbieżności odczytu sensora z objawami potwierdź glukometrem zgodnie z instrukcją urządzenia."
+          ]
+        },
+        {
+          "heading": "Obszary edukacji",
+          "bullets": [
+            "Przećwicz obsługę sprzętu, odczyt trendów, zgłaszanie powtarzających się odchyleń i reakcję na objawy hipo- lub hiperglikemii."
+          ]
+        }
+      ],
+      "sources": [
+        "13_pielegniarstwo-internistyczne.md, w. 146–158 i § 13.4.2, „Oznaczenie hemoglobiny glikowanej”",
+        "notatki_interna.md, § 5 i 21"
+      ]
+    }
+  ]
+}

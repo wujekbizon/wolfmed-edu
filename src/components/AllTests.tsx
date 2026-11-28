@@ -8,6 +8,7 @@ import LearningPaginationControls from '@/components/LearningPaginationControls'
 import PracticeQuestionCard from '@/components/PracticeQuestionCard'
 import PracticeCompanion from '@/components/learning/PracticeCompanion'
 import LearningDeckHeader from '@/components/learning/LearningDeckHeader'
+import LearningDeckLayout from '@/components/learning/LearningDeckLayout'
 import WolfekDock from '@/components/learning/WolfekDock'
 import LearningCardFilters from '@/components/learning/LearningCardFilters'
 import ResetLearningProgressButton from '@/components/learning/ResetLearningProgressButton'
@@ -24,12 +25,22 @@ export default function AllTests(props: LearningDeckProps) {
     Brak dostępu do tej kategorii.{' '}
     <Link href="/panel/nauka" className="underline">Wróć do kategorii</Link>
   </p>
-  return <section className="w-full max-w-[1500px] space-y-6 pb-24 min-[1025px]:pb-4">
-    <LearningDeckHeader count={props.questions.length} actions={deck.session &&
-      <ResetLearningProgressButton userId={props.userId} category={props.category}
-        session={deck.session} onReset={(view) => { deck.update(view); deck.changeFilter('all') }} />} />
-    {deck.error && <p role="alert">Nie udało się odświeżyć postępu. Sprawdź połączenie lub dostęp.</p>}
-    <div id="learning-card-feed" className={`relative flex min-w-0 flex-col gap-4 scroll-mt-6 ${!props.premium ? '' : wolfekHidden ? 'min-[1025px]:pr-24' : 'min-[1025px]:pr-[380px]'}`}>
+  return <LearningDeckLayout premium={props.premium} wolfekHidden={wolfekHidden}
+    header={<>
+      <LearningDeckHeader count={props.questions.length} actions={deck.session &&
+        <ResetLearningProgressButton userId={props.userId} category={props.category}
+          session={deck.session} onReset={(view) => { deck.update(view); deck.changeFilter('all') }} />} />
+      {deck.error && <p role="alert">Nie udało się odświeżyć postępu. Sprawdź połączenie lub dostęp.</p>}
+    </>}
+    companion={props.premium && <WolfekDock userId={props.userId} questionId={deck.question?.id} session={deck.companion} reaction={deck.reaction}>
+      {(minimize, smallTalkIndex) => <>
+        <PracticeCompanion key={deck.question?.id ?? 'welcome'} userId={props.userId} category={props.category}
+          session={deck.companion} premium={props.premium} onSaved={deck.update}
+          onContinue={deck.continueToNextCard}
+          canContinue={deck.canContinue}
+          onMinimize={minimize} smallTalkIndex={smallTalkIndex} reaction={deck.reaction} />
+      </>}
+    </WolfekDock>}>
       <div className="learning-card-toolbar">
         <LearningCardFilters value={deck.filter} counts={deck.filterCounts} onChange={deck.changeFilter} />
         <div className="learning-search-field">
@@ -50,15 +61,5 @@ export default function AllTests(props: LearningDeckProps) {
         {props.premium && deck.question?.id === question.id && <div id={`learning-wolfek-${question.id}`} className="learning-wolfek-slot" />}
       </Fragment>)}
       <LearningPaginationControls totalPages={deck.totalPages} currentPage={deck.page} setCurrentPage={deck.changePage} />
-    </div>
-    {props.premium && <WolfekDock userId={props.userId} questionId={deck.question?.id} session={deck.companion} reaction={deck.reaction}>
-      {(minimize, smallTalkIndex) => <>
-        <PracticeCompanion key={deck.question?.id ?? 'welcome'} userId={props.userId} category={props.category}
-          session={deck.companion} premium={props.premium} onSaved={deck.update}
-          onContinue={deck.continueToNextCard}
-          canContinue={deck.canContinue}
-          onMinimize={minimize} smallTalkIndex={smallTalkIndex} reaction={deck.reaction} />
-      </>}
-    </WolfekDock>}
-  </section>
+  </LearningDeckLayout>
 }

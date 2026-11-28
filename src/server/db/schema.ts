@@ -15,6 +15,7 @@ import {
 } from "drizzle-orm/pg-core"
 import { relations, sql } from "drizzle-orm"
 import type { PracticeItem, PracticeView } from '@/types/learningPracticeTypes'
+import type { OpenQuestionData, OpenQuestionMeta } from '@/types/openQuestionTypes'
 import type { TestSessionMode, TestSessionProgress, TestSessionQuestionIds } from '@/types/testTypes'
 import type { Diagnoza } from "@/types/diagnozyTypes"
 import type {
@@ -258,6 +259,20 @@ export const tests = createTable("tests", {
   createdAt: timestamp("createdAt").defaultNow(),
   updatedAt: timestamp("updatedAt"),
 })
+
+export const openQuestions = createTable('open_questions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  meta: jsonb('meta').$type<OpenQuestionMeta>().notNull(),
+  data: jsonb('data').$type<OpenQuestionData>().notNull(),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+  updatedAt: timestamp('updatedAt').defaultNow().notNull(),
+}, (table) => [
+  uniqueIndex('open_questions_course_category_number_uq').on(
+    sql`(${table.meta}->>'course')`,
+    sql`(${table.meta}->>'category')`,
+    sql`((${table.meta}->>'number')::integer)`,
+  ),
+])
 
 export const learningPracticeSessions = createTable('learning_practice_sessions', {
   id: uuid('id').primaryKey().defaultRandom(),
