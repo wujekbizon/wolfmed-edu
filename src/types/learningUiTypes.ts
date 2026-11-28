@@ -12,6 +12,15 @@ export interface LearningDeckProps {
   initialSession: PracticeView | null
   premium: boolean
 }
+export type LearningDeckLayoutProps = {
+  header: ReactNode
+  children: ReactNode
+  companion?: ReactNode
+  premium: boolean
+  wolfekHidden: boolean
+  loading?: boolean
+}
+
 export interface LearningDeckNavigationProps {
   questions: LearningQuestionCardData[]
   filtered: LearningQuestionCardData[]
