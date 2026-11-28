@@ -7,9 +7,13 @@ export type OpenQuestionMeta = {
   topics: string[]
 }
 
+export type OpenQuestionSection = { heading: string } & (
+  { bullets: string[]; paragraphs?: never } | { paragraphs: string[]; bullets?: never }
+)
+
 export type OpenQuestionData = {
   question: string
-  sections: { heading: string; bullets: string[] }[]
+  sections: OpenQuestionSection[]
   sources: string[]
 }
 

@@ -7,6 +7,6 @@ export function filterOpenQuestions(questions: OpenQuestion[], search: string, t
     matchesSearchTerms([
       String(meta.number),
       data.question,
-      ...data.sections.flatMap(({ heading, bullets }) => [heading, ...bullets]),
+      ...data.sections.flatMap(({ heading, bullets, paragraphs }) => [heading, ...(paragraphs ?? bullets)]),
     ], search))
 }

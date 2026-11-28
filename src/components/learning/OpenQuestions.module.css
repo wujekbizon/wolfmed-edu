@@ -33,6 +33,7 @@
 .answerHeader h2 { margin: 12px 0 0; font-size: clamp(21px, 2.2cqw, 30px); font-weight: 600; line-height: 1.32; letter-spacing: -.025em; color: #302734; }
 .answer { max-width: 84ch; font-size: 16px; line-height: 1.7; color: #504752; }
 .answer section + section { margin-top: 22px; }
+.answerParagraphs p + p { margin-top: 14px; }
 .answer h3 { color: #342b35; font-size: 15px; font-weight: 650; margin-bottom: 4px; }
 .answer ul { list-style: disc; padding-left: 1.2em; }
 .answer li + li { margin-top: 5px; }
