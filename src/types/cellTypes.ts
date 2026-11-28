@@ -1,3 +1,12 @@
+import type { CellsSnapshot } from '@/helpers/cellsConcurrency'
+import type { EssayResources } from './essayTypes'
+
+export type CellListProps = {
+  isPremium?: boolean
+  initialCells: CellsSnapshot | null
+  essayResources: EssayResources
+}
+
 export type CellTypes = "note" | "rag" | "draw" | "test" | "flashcard" | "plan" | "media" | "mindmap" | "essay"
 
 export interface Cell {

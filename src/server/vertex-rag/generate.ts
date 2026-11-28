@@ -1,6 +1,6 @@
 import 'server-only'
 import { MEMORY_ANSWER_SYSTEM } from '@/constants/memoryAnswerPrompt'
-import { FunctionCallingConfigMode } from '@google/genai'
+import { FunctionCallingConfigMode, ThinkingLevel } from '@google/genai'
 import { SYSTEM_PROMPT, buildGroundedPrompt, getNoDataFoundMessage } from '@/helpers/rag-prompts'
 import { formatContextChunks } from '@/helpers/formatContextChunks'
 import type { RetrievedContext, SourceRef } from '@/types/retrievalTypes'
@@ -15,9 +15,7 @@ import type { ModelTokenUsage, TutorContextMessage } from '@/types/memoryTypes'
 import type { GroundedAnswerOptions } from '@/types/groundedAnswerTypes'
 import { formatPracticeTutorContext } from '@/helpers/formatPracticeTutorContext'
 
-// Thinking is ON by default for gemini-3.5-flash-lite and reasoning tokens bill at
-// the (8×) output rate. None of the RAG paths need it, so disable everywhere.
-const NO_THINKING = { thinkingBudget: 0 } as const
+const FLASH_LITE_25_THINKING = { thinkingBudget: 0 } as const
 
 // Persona first (fully static, prompt-cache friendly), then the per-student
 // memory block (Path A: active policies + preferences) when provided.
@@ -42,7 +40,7 @@ export async function answerFromMemory(
     config: {
       systemInstruction: MEMORY_ANSWER_SYSTEM,
       maxOutputTokens: 256,
-      thinkingConfig: NO_THINKING,
+      thinkingConfig: FLASH_LITE_25_THINKING,
     },
   })
   const usage = getModelTokenUsage(response.usageMetadata)
@@ -78,10 +76,11 @@ export async function generateGroundedAnswer(
       return { answer: getNoDataFoundMessage(), sources: [] }
     }
 
-    const ai = getGoogleAI()
+    const model = 'gemini-3.5-flash-lite'
+    const ai = getGoogleAI(model)
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash-lite',
+      model,
       contents: [buildGroundedPrompt({
         question,
         contextText: formatContextChunks(context.chunks),
@@ -93,7 +92,7 @@ export async function generateGroundedAnswer(
       ].filter(Boolean).join('\n\n'),
       config: {
         systemInstruction: composeSystemInstruction(options.memoryPrefix),
-        thinkingConfig: NO_THINKING,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
         ...(options.maxOutputTokens ? { maxOutputTokens: options.maxOutputTokens } : {}),
       },
     })
@@ -214,7 +213,7 @@ ${content}
             allowedFunctionNames: [toolName]
           }
         },
-        thinkingConfig: NO_THINKING
+        thinkingConfig: FLASH_LITE_25_THINKING
       }
     })
 
@@ -259,7 +258,7 @@ Please provide a brief confirmation message to the user about what was created.`
       contents: finalPrompt,
       config: {
         systemInstruction: SYSTEM_PROMPT,
-        thinkingConfig: NO_THINKING
+        thinkingConfig: FLASH_LITE_25_THINKING
       }
     })
 

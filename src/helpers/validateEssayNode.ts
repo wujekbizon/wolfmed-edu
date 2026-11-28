@@ -5,7 +5,7 @@ export function validateEssayNode(value: unknown, depth = 0, budget = { count: 0
   if (depth > 30 || budget.count > 5000 || !value || typeof value !== 'object') throw new Error('Dokument ma zbyt złożoną strukturę.')
   const node = value as EssayLexicalNode
   if (node.type === 'text' && typeof node.text !== 'string') throw new Error('Nieprawidłowy tekst dokumentu.')
-  if (!['root', 'paragraph', 'heading', 'text', 'linebreak', 'tab', 'list', 'listitem', 'quote', 'link', 'code'].includes(node.type)) {
+  if (!['root', 'paragraph', 'heading', 'text', 'linebreak', 'tab', 'list', 'listitem', 'quote', 'link', 'code', 'table', 'tablerow', 'tablecell'].includes(node.type)) {
     throw new Error('Dokument zawiera element, którego nie można zapisać w PDF.')
   }
   if (node.text !== undefined && (typeof node.text !== 'string' || node.text.length > 50_000)) throw new Error('Nieprawidłowy tekst dokumentu.')

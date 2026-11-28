@@ -29,40 +29,6 @@ export const LIB_TABLE = 'lib_chunks'
 
 export type LibrarySourceType = 'note' | 'material'
 
-// ── Material extraction ─────────────────────────────────────────────────────
-// 'unindexable' and 'not_indexed' are terminal: a video has no text layer and
-// never will, and a basic-plan upload is deliberately never read. 'failed' is
-// retryable. The cron selects 'pending' and 'failed' by name, so a terminal
-// status is excluded by construction.
-export type MaterialIndexStatus = 'pending' | 'indexed' | 'unindexable' | 'failed' | 'not_indexed'
-
-// Basic plans include the 20 MB of storage the course was sold with, but not the
-// Gemini call that reads a PDF. Set at upload rather than skipped silently: left
-// as 'pending' the cron would extract it within a day, and the cost would arrive
-// detached from the upload that caused it.
-export const UNINDEXED_STATUS: MaterialIndexStatus = 'not_indexed'
-
-// PDF and TXT yield text. The uploader also accepts video/mp4 and
-// application/json; both are marked unindexable on arrival.
-export const EXTRACTABLE_MIME_TYPES = ['application/pdf', 'text/plain'] as const
-
-// Gemini reads the file once at upload. Flash rather than Flash-Lite: this runs
-// a single time per material and has to cope with scanned pages, where the
-// cheaper model loses text a student would expect to find.
-export const EXTRACTION_MODEL = 'gemini-3.5-flash-lite'
-
-// A 4 MB PDF (the uploader's ceiling) of dense text lands well inside this.
-export const EXTRACTION_MAX_OUTPUT_TOKENS = 32_000
-
-// Shorter than this and the file yielded nothing usable — an image-only page
-// the model could not read, or an empty document. Marked failed, not indexed,
-// so it is visible rather than silently searchable-as-nothing.
-export const MIN_EXTRACTED_CHARS = 40
-
-// How many stalled materials one backstop run picks up. Bounded so a run cannot
-// exceed the function timeout.
-export const EXTRACTION_SWEEP_BATCH = 5
-
 // ── Embedding ───────────────────────────────────────────────────────────────
 // Chunks are written with a null embedding and filled afterwards. How many one
 // pass handles.

@@ -91,7 +91,7 @@ Every AI feature (tutor, mind map, tests, flashcards, plans, lectures, `/command
 
 | Tier | Source | Notes |
 |---|---|---|
-| 1. Curriculum (corpus) | Vertex AI RAG corpus, global | `src/server/vertex-rag/retrieve.ts` → `retrieveContexts()`. Distance-based (lower = better). A corpus "miss" (`isCorpusMiss`, threshold `CORPUS_MISS_DISTANCE = 0.34` in `constants/rag.ts`) drops the **whole** source rather than keep its least-bad chunks. |
+| 1. Curriculum (corpus) | Shared regional Vertex AI RAG corpus | `src/server/vertex-rag/retrieve.ts` → `retrieveContexts()`. Distance-based (lower = better). A corpus "miss" (`isCorpusMiss`, threshold `CORPUS_MISS_DISTANCE = 0.34` in `constants/rag.ts`) drops the **whole** source rather than keep its least-bad chunks. |
 | 2. Personal library | The student's own notes/materials | `src/server/library/retrieve.ts` → `retrieveLibrary()`. Similarity-based (higher = better), trigram + HNSW vector search over `libChunks`. Gated by `mode === 'canonical_with_personal'` and the `ENABLE_IMPLICIT_PERSONAL_RETRIEVAL` flag. |
 | 3. Attachments (`@resource`) | One explicitly picked note/material | `getAttachedSourceText()` — returns the **whole** source, not sampled chunks, when `mode === 'explicit_resource'`. |
 | 4. Student memory | Facts/episodes/preferences about the student, never subject content | `src/server/memory/` — routed separately via constrained semantic intent, never enters or rewrites a retrieval query. |
@@ -103,6 +103,22 @@ Key mechanics inside `retrieveContext()`:
 - Query text for the personal library is stripped of filler (`stripQueryFiller`) before searching — prose wrappers measurably hurt `word_similarity` matches (documented inline in `context.ts`).
 
 See root `CLAUDE.md` → "🔒 Retrieval rules" for the full non-negotiable list this implementation encodes, and [`21-server-actions.md`](./21-server-actions.md) / the panel-learning docs for which features call `retrieveContext()` with which mode.
+
+## Vertex AI models and locations
+
+Routing in this branch, checked 2026-11-17. The local `.env` sets `GOOGLE_CLOUD_LOCATION=us-central1`. The live Vercel Production value was unavailable for this check. The production column describes how this code routes when deployed.
+
+| Call | Model or service | Local dev | Production |
+|---|---|---|---|
+| Grounded tutor and Wolfek answers, study tools, mind maps, essay generation, PDF extraction | `gemini-3.5-flash-lite` | `global` | `global` |
+| Tutor intent classification, memory answers, tool dispatch and tool confirmation | `gemini-2.5-flash-lite` | `us-central1` | `GOOGLE_CLOUD_LOCATION` |
+| Personal library and student memory embeddings | `gemini-embedding-001`, 768 dimensions | `us-central1` | `GOOGLE_CLOUD_LOCATION` |
+| Curriculum corpus retrieval, ingestion, and management | Vertex AI RAG Engine. Corpus embedding model comes from the corpus configuration and is recorded in `rag_config.embedding_model`. | `us-central1` | `GOOGLE_CLOUD_LOCATION` |
+
+- `getGoogleAI(model)` selects the global endpoint for 3.5 Flash-Lite. These calls use `ThinkingLevel.MINIMAL` with default sampling. `global` lets Google select the processing location.
+- `getGoogleAI()` and the RAG REST client use `GOOGLE_CLOUD_LOCATION`, with a fallback of `europe-west3` if unset or empty. To confirm the live production value, check the Production scope in Vercel and compare it with the location in the configured corpus resource name. Keep this setting aligned with the corpus. Global generation routing is independent of it.
+- New curriculum corpora default to `text-multilingual-embedding-002` in `src/server/vertex-rag/corpus.ts`. The deployed corpus configuration determines the actual model.
+- 2.5 Flash-Lite remains in the code for the listed calls. Google Cloud lists its Vertex retirement separately from Gemini Developer API availability. [Vertex model lifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions) · [Vertex endpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations)
 
 ## Directory map for AI/RAG subsystems
 
@@ -139,7 +155,7 @@ Ten more files, one level deeper than the modules above — the actual implement
 - **`preferences.ts`** — `getPreferences`, `getPreferencesMap`, `upsertPreference(s)`. Backs `memoryPrefix` (see root `CLAUDE.md` → Data Sources tier 4) — preferences carry a `PreferenceSource` (`'user_stated' | 'llm_inferred' | 'admin_set'`) distinguishing what the student typed from what the model inferred.
 
 **`src/server/vertex-rag/`** (the curriculum-corpus client — tier 1 in the Data Sources table):
-- **`client.ts`** — `getAccessToken()`, `getGoogleAI()`, `vertexFetch(path, options)`, `vertexUploadFetch(...)`. The shared low-level HTTP/auth client every other `vertex-rag/*.ts` file calls through — exports `PROJECT_ID`/`LOCATION` (env-driven, with a hardcoded fallback project/region for local dev).
+- **`client.ts`** — shared Vertex HTTP/auth and Gen AI SDK client. See [Vertex AI models and locations](#vertex-ai-models-and-locations) for endpoint selection.
 - **`ingest.ts`** — `uploadFiles(...)`, `importFilesFromGcs(...)`, `listCorpusFiles(corpusName)`. The admin corpus-upload path behind `/admin/rag` (see [`13-pages-admin.md`](./13-pages-admin.md)) — pushes documents into the Vertex File Search Store.
 - **`errors.ts`** — `parseGoogleApiError(error)`. Normalizes Vertex/Google API error shapes into a plain `Error` with a readable message, used by the corpus-management actions to surface something better than a raw API error to the admin UI.
 

@@ -8,5 +8,6 @@ export const NAUKA_LIBRARY_TABS = [
   { id: 'notes', label: 'Notatki' },
   { id: 'flashcards', label: 'Fiszki' },
   { id: 'materials', label: 'Materiały' },
+  { id: 'works', label: 'Moje prace' },
   { id: 'lectures', label: 'Wykłady' },
 ] as const

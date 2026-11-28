@@ -21,8 +21,8 @@ export default function EssaySectionRow({ section, index, count, onChange, onMov
           </div>
         </details>
       </div>
-      <details className="px-2">
-        <summary className="cursor-pointer text-xs text-zinc-500">{section.description || 'Dodaj opis części'}</summary>
+      <details className="group px-2">
+        <summary className="cursor-pointer break-words text-xs text-zinc-600"><span className="group-open:hidden">{section.description || 'Dodaj opis części'}</span><span className="hidden group-open:inline">Zwiń opis części</span></summary>
         <div className="mt-2">
           <Label htmlFor={id} label="Zakres części" />
           <Textarea id={id} value={section.description} onChange={(event) => onChange({ ...section, description: event.target.value })} disabled={disabled} />

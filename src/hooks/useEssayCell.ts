@@ -33,12 +33,13 @@ export function useEssayCell(cell: Cell) {
     }
     const previous = parseEssayCellContent(current.content)
     if (!previous) return
-    const next = result.documentId ? result : {
+    const generated = Boolean(result.documentId) && result.gaps.length === 0
+    const next = generated ? result : {
       ...result, editorContent: previous.editorContent, documentId: previous.documentId,
-      documentTopic: previous.documentTopic, sources: previous.sources,
+      documentTopic: previous.documentTopic, cover: previous.cover, sources: previous.sources,
     }
     store.updateCell(cell.id, JSON.stringify(next))
-    setStep(result.gaps.length || !result.documentId ? 'plan' : 'text')
+    if (generated) setStep('text')
   }, [cell.id])
   return { draft, step, setStep, update, applyResult }
 }

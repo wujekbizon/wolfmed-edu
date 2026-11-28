@@ -48,3 +48,21 @@ test('Redis failure preserves existing fail-open behavior and logs the error', a
   assert.equal(result.remaining, 5)
   assert.equal(errors.length, 1)
 })
+
+for (const backend of ['Redis', 'in-memory'] as const) {
+  test(`${backend}: essay retries leave the 20-attempt window unchanged`, async () => {
+    const day = 86_400_000
+    const start = day * 2
+    let now = start
+    const check = loadRateLimiter(backend === 'Redis' ? createMemoryRedis() : null, { now: () => now })
+    for (let i = 0; i < 20; i++) assert.equal((await check('essay-user', 'essay:generate')).success, true)
+    now += day / 2
+    for (let i = 0; i < 10; i++) {
+      const blocked = await check('essay-user', 'essay:generate')
+      assert.equal(blocked.success, false)
+      assert.equal(blocked.reset, start + day)
+    }
+    now = start + day
+    assert.equal((await check('essay-user', 'essay:generate')).remaining, 19)
+  })
+}

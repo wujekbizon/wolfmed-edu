@@ -13,7 +13,6 @@ import { stripQueryFiller } from '@/helpers/stripQueryFiller'
 import { dedupeContextSources } from '@/helpers/dedupeContextSources'
 import { readCorpus } from './readCorpus'
 import { readPersonal } from './readPersonal'
-import { readExplicitMaterials } from './readExplicitMaterials'
 import type { RetrieveContextOptions, RetrievedContext } from '@/types/retrievalTypes'
 
 const EMPTY: RetrievedContext = { chunks: [], sources: [], hasCanonical: false }
@@ -23,6 +22,7 @@ export async function retrieveContext({
   query,
   mode,
   attachmentSourceIds,
+  attachmentNoteIds,
   limit = RAG_TOP_K,
   corpusRelevance = 'distance',
 }: RetrieveContextOptions): Promise<RetrievedContext> {
@@ -34,9 +34,12 @@ export async function retrieveContext({
   }
 
   if (mode === 'canonical_with_explicit_resources') {
-    const attached = await readExplicitMaterials(userId, attachmentSourceIds ?? [])
+    const attached = await getAttachedSourceText(userId, [], {
+      materialIds: attachmentSourceIds ?? [],
+      noteIds: attachmentNoteIds ?? [],
+    })
     const corpus = await readCorpus(query.trim(), RAG_TOP_K, 'distance', true)
-    const chunks = [...attached, ...corpus.slice(0, limit)]
+    const chunks = [...attached.chunks, ...corpus.slice(0, limit)]
     return { chunks, sources: dedupeContextSources(chunks), hasCanonical: corpus.length > 0 }
   }
 

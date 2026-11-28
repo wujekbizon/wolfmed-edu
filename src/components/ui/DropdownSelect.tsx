@@ -4,19 +4,7 @@ import { useId } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { useDropdownSelect } from '@/hooks/useDropdownSelect'
 import DropdownSelectOptions from '@/components/ui/DropdownSelectOptions'
-import type { SelectOption } from '@/types/uiTypes'
-
-interface DropdownSelect {
-  id?: string
-  options: SelectOption[]
-  value: string | null
-  onSelect: (value: string) => void
-  placeholder?: string
-  ariaLabel: string
-  name?: string
-  disabled?: boolean
-  className?: string
-}
+import type { DropdownSelectProps } from '@/types/uiTypes'
 
 export default function DropdownSelect({
   id: fieldId,
@@ -28,7 +16,7 @@ export default function DropdownSelect({
   name,
   disabled,
   className,
-}: DropdownSelect) {
+}: DropdownSelectProps) {
   const id = useId()
   const listId = `${id}-listbox`
   const optionId = (index: number) => `${id}-option-${index}`

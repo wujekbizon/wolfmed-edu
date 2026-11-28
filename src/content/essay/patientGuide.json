@@ -1,0 +1,15 @@
+{
+  "sections": [
+    { "title": "Dane pacjenta", "fields": ["Oznaczenie pacjenta", "Wiek", "Tryb przyjęcia", "Rozpoznanie medyczne", "Dotychczasowa sytuacja zdrowotna"] },
+    { "title": "Funkcjonowanie organizmu", "fields": ["Układ krążenia", "Układ oddechowy", "Stan świadomości i kontakt", "Wzrok i słuch", "Ból", "Odżywianie", "Wydalanie", "Stan skóry"] },
+    { "title": "Samoobsługa", "fields": ["Higiena osobista", "Kąpiel", "Ubieranie", "Spożywanie posiłków", "Korzystanie z WC", "Przemieszczanie się"] },
+    { "title": "Stan psychiczny i sytuacja społeczna", "fields": ["Nastrój", "Nastawienie", "Warunki mieszkaniowe", "Wsparcie bliskich"] },
+    { "title": "Obserwacja", "fields": ["Data", "Ocena stanu pacjenta", "Uwagi"] }
+  ],
+  "examples": [
+    { "Wiek": "42 lata", "Tryb przyjęcia": "Planowy", "Nastrój": "Spokojny", "Stan świadomości i kontakt": "Kontakt słowny dobry", "Warunki mieszkaniowe": "Mieszka z rodziną", "Wsparcie bliskich": "Rodzina dostępna" },
+    { "Wiek": "67 lat", "Tryb przyjęcia": "Planowy", "Nastrój": "Zaniepokojenie", "Ubieranie": "Potrzebuje pomocy", "Warunki mieszkaniowe": "Mieszka samodzielnie" },
+    { "Wiek": "55 lat", "Nastrój": "Spokojny", "Spożywanie posiłków": "Samodzielnie", "Wzrok i słuch": "Nosi okulary", "Wsparcie bliskich": "Wsparcie partnera" },
+    { "Wiek": "74 lata", "Nastrój": "Spokojny", "Przemieszczanie się": "Korzysta z laski", "Higiena osobista": "Potrzebuje pomocy", "Wsparcie bliskich": "Pomoc córki" }
+  ]
+}

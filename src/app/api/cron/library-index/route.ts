@@ -4,7 +4,7 @@ import { inArray, asc } from 'drizzle-orm'
 import { NextResponse } from 'next/server'
 import { syncMaterialChunks } from '@/server/library/sync-material'
 import { embedPendingChunks } from '@/server/library/embed-pending'
-import { EXTRACTION_SWEEP_BATCH } from '@/server/library/config'
+import { EXTRACTION_SWEEP_BATCH } from '@/constants/materialPreparation'
 
 // Backstop, not the main path. Extraction normally runs straight after upload
 // via after(); this catches the cases that path cannot: the function torn down

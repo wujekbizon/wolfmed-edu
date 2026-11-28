@@ -75,12 +75,12 @@ export async function getAccessToken(): Promise<string> {
 // Shared @google/genai client in Vertex mode. Only attach googleAuthOptions when
 // a service-account key is actually present; otherwise pass nothing and let the
 // SDK use ADC (matches the original working setup exactly).
-export function getGoogleAI(): GoogleGenAI {
+export function getGoogleAI(model?: string): GoogleGenAI {
   const credentials = getCredentials()
   return new GoogleGenAI({
     vertexai: true,
     project: PROJECT_ID,
-    location: LOCATION,
+    location: model === 'gemini-3.5-flash-lite' ? 'global' : LOCATION,
     ...(credentials ? { googleAuthOptions: { scopes: SCOPES, projectId: PROJECT_ID, credentials } } : {}),
   })
 }

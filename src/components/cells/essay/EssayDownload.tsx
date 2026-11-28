@@ -10,7 +10,7 @@ import Button from '@/components/ui/Button'
 import FormError from '@/components/FormError'
 import type { EssayDownloadProps } from '@/types/essayUiTypes'
 
-export default function EssayDownload({ draft }: EssayDownloadProps) {
+export default function EssayDownload({ topic, editorContent, sources, cover }: EssayDownloadProps) {
   const [state, action, pending] = useActionState(downloadEssayPdfAction, EMPTY_FORM_STATE)
   const handled = useRef(0)
   const fallback = useToastMessage(state)
@@ -26,8 +26,8 @@ export default function EssayDownload({ draft }: EssayDownloadProps) {
   }, [state])
   return (
     <form action={action}>
-      <input type="hidden" name="document" value={JSON.stringify({ topic: draft.documentTopic || draft.brief.topic, editorContent: draft.editorContent, sources: draft.sources })} />
-      <Button type="submit" disabled={pending || !draft.editorContent}>{pending ? <LoaderCircle className="size-4 animate-spin" /> : <Download className="size-4" />}{pending ? 'Przygotowywanie PDF...' : 'Pobierz PDF'}</Button>
+      <input type="hidden" name="document" value={JSON.stringify({ topic, editorContent, sources, cover })} />
+      <Button type="submit" disabled={pending || !editorContent}>{pending ? <LoaderCircle className="size-4 animate-spin" /> : <Download className="size-4" />}{pending ? 'Przygotowywanie PDF...' : 'Pobierz PDF'}</Button>
       <FormError formState={state} />
       {fallback}
     </form>

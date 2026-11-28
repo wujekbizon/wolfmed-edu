@@ -26,8 +26,14 @@ export function createMemoryRedis(): TestRedis {
       const key = keys[0]!
       trim(key, 0, Number(args[0]))
       const count = get(key).size
+      const limit = Number(args[4])
+      if (count >= limit) {
+        assert.match(script, /ZRANGE/)
+        const scores = [...get(key).values()].sort((a, b) => a - b)
+        return [count, scores[count - limit]!]
+      }
       get(key).set(String(args[2]), Number(args[1]))
-      return count
+      return [count, 0]
     },
   }
 }

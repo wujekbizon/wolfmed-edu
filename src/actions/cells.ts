@@ -14,6 +14,7 @@ export async function saveCellsAction(
 ): Promise<FormState> {
   const { userId } = await auth()
   if (!userId) throw new Error("Unauthorized")
+  if (formData.get("ownerId") !== userId) return toFormState("ERROR", "Konto się zmieniło. Odśwież stronę.")
 
   const rateLimit = await checkRateLimit(userId, "cells:update")
   if (!rateLimit.success) {
@@ -84,14 +85,14 @@ export async function saveCellsAction(
   }
 }
 
-export const syncCellsAction = async (): Promise<{
+export const syncCellsAction = async (ownerId: string): Promise<{
   success: boolean
   data?: UserCellsList
   error?: string
 }> => {
   try {
     const { userId } = await auth()
-    if (!userId) return { success: false, error: "Unauthorized" }
+    if (!userId || ownerId !== userId) return { success: false, error: "Konto się zmieniło. Odśwież stronę." }
 
     const fetchedCells = await getUserCellsList(userId)
     if (!fetchedCells) {

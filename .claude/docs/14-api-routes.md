@@ -43,9 +43,13 @@ Both are `POST`, Clerk-auth-checked (`auth()`, `401` if no `userId`), and scope 
 
 ## `/api/uploadthing` — File upload endpoint
 
-`src/app/api/uploadthing/route.ts` — a 5-line wrapper: `createRouteHandler({ router: ourFileRouter })` from the `uploadthing` package. The actual router is `./core.ts` (44 lines), with two upload endpoints:
+`src/app/api/uploadthing/route.ts` exposes the router from `core.ts`.
 
-- **`materialUploader`** — accepts `pdf` (max 4 MB), `video/mp4` (max 8 MB), `application/json` (max 1 MB), one file each. Its `.middleware()` runs **before the file is even accepted**: requires `auth()`, then calls `getUserStorageUsage(userId)` and throws `UploadThingError` if `storageUsed >= storageLimit`. This is a **second, earlier quota gate** in addition to the one inside `uploadMaterialAction`'s own DB transaction (see [`32-flows-learning-content.md`](./32-flows-learning-content.md) → Flow 2) — UploadThing itself refuses oversized-for-quota uploads before they finish transferring, and the action's transactional check is the authoritative backstop in case of a race between the two. `.onUploadComplete()` deliberately does nothing — the comment notes the `materials` row and its indexing are created by `uploadMaterialAction`, called by the client once the upload resolves, not by this hook.
+- **`materialUploader`** accepts PDF (4 MB), TXT (1 MB), MP4 (8 MB), and JSON (1 MB).
+- **`essayMaterialUploader`** accepts PDF (4 MB) and TXT (1 MB).
+
+Both material routes authenticate and check for a full quota in middleware. The server callback returns a signed upload receipt for the subsequent **Zapisz materiał** action. The save transaction checks the final storage usage.
+
 - **`lectureAudio`** — accepts `audio/mpeg` up to 32 MB. Simpler: just an `auth()` check, `.onUploadComplete()` returns `{ url, key }` for the caller (`generateLectureAction`, see [`33-flows-ai-tutor.md`](./33-flows-ai-tutor.md)) to persist.
 
 ## `/api/rag/progress` — SSE progress stream

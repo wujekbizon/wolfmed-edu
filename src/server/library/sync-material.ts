@@ -2,10 +2,12 @@ import 'server-only'
 import { eq } from 'drizzle-orm'
 import { db } from '@/server/db/index'
 import { materials } from '@/server/db/schema'
-import { extractDocumentText, isExtractable } from './extract'
+import { extractDocumentText } from './extract'
+import { isExtractableMaterial } from '@/helpers/isExtractableMaterial'
 import { indexSource, removeSourceChunks } from './index-source'
 import { embedPendingChunks } from './embed-pending'
-import { MIN_EXTRACTED_CHARS, type MaterialIndexStatus } from './config'
+import { MIN_EXTRACTED_CHARS } from '@/constants/materialPreparation'
+import type { MaterialIndexStatus } from '@/types/materialsTypes'
 import { claimMaterialPreparation } from './claimMaterialPreparation'
 
 async function setStatus(
@@ -41,7 +43,7 @@ export async function syncMaterialChunks(userId: string, materialId: string): Pr
 
     // Video has no text layer and never will. Terminal, so the backstop skips it
     // rather than retrying a file that cannot succeed.
-    if (!isExtractable(material.type)) {
+    if (!isExtractableMaterial(material.type)) {
       await setStatus(materialId, 'unindexable')
       return
     }

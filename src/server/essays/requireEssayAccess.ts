@@ -12,8 +12,14 @@ export async function requireEssayAccess(course?: string, bucket?: string) {
   if (course && !enrollments.some((entry) => entry.courseSlug === course && hasAccessToTier(entry.accessTier, 'premium'))) {
     throw new Error('Generowanie pracy wymaga Premium dla wybranego kierunku.')
   }
-  if (bucket && !(await checkRateLimit(userId, bucket)).success) {
-    throw new Error('Osiągnięto limit żądań. Spróbuj ponownie później.')
+  if (bucket) {
+    const limit = await checkRateLimit(userId, bucket)
+    if (!limit.success) {
+      const retryAt = new Intl.DateTimeFormat('pl-PL', {
+        dateStyle: 'short', timeStyle: 'medium', timeZone: 'Europe/Warsaw',
+      }).format(Math.ceil(limit.reset / 1000) * 1000)
+      throw new Error(`Osiągnięto limit żądań. Spróbuj ponownie od ${retryAt} (czas polski).`)
+    }
   }
   return userId
 }

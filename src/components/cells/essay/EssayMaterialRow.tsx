@@ -13,7 +13,7 @@ import SubmitButton from '@/components/SubmitButton'
 import FormError from '@/components/FormError'
 import type { EssayMaterialRowProps } from '@/types/essayUiTypes'
 
-export default function EssayMaterialRow({ material, course, selected, onToggle }: EssayMaterialRowProps) {
+export default function EssayMaterialRow({ material, course, selected, disabled, onToggle }: EssayMaterialRowProps) {
   const [state, action] = useActionState(prepareEssayMaterialAction, EMPTY_FORM_STATE)
   const fallback = useToastMessage(state)
   const queryClient = useQueryClient()
@@ -23,7 +23,7 @@ export default function EssayMaterialRow({ material, course, selected, onToggle 
   }, [state, queryClient])
   return (
     <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 p-2">
-      <Checkbox checked={selected} onChange={onToggle} label={material.title} />
+      <Checkbox checked={selected} disabled={disabled} onChange={onToggle} label={material.title} />
       <div className="px-3 pb-2">
         <Button size="sm" variant="ghost" onClick={() => material.type === 'application/pdf' ? openPdfModal(material.url, material.title) : void openTextModal(material.url, material.title)}>Podgląd</Button>
         <p className="text-xs text-zinc-500">{material.ready ? 'Gotowy do użycia' : material.indexStatus === 'pending' ? 'Przygotowywanie materiału...' : 'Materiał wymaga przygotowania'}</p>

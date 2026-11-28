@@ -1,10 +1,12 @@
 import 'server-only'
+import { ThinkingLevel } from '@google/genai'
 import { getGoogleAI } from '@/server/vertex-rag/client'
 import {
-  EXTRACTABLE_MIME_TYPES,
   EXTRACTION_MAX_OUTPUT_TOKENS,
   EXTRACTION_MODEL,
-} from './config'
+  MATERIAL_EXTRACTION_TIMEOUT_MS,
+  MATERIAL_TXT_MAX_BYTES,
+} from '@/constants/materialPreparation'
 
 const EXTRACTION_PROMPT = `Przepisz CAŁY tekst z tego dokumentu.
 
@@ -14,10 +16,6 @@ ZASADY:
 - Nie streszczaj, nie komentuj, nie dodawaj nic od siebie.
 - Nie pisz wstępu ani podsumowania — zwróć wyłącznie treść dokumentu.
 - Pomiń numery stron, nagłówki i stopki powtarzane na każdej stronie.`
-
-export function isExtractable(mimeType: string): boolean {
-  return (EXTRACTABLE_MIME_TYPES as readonly string[]).includes(mimeType)
-}
 
 /**
  * Reads a document's text with Gemini, once, at upload.
@@ -31,20 +29,26 @@ export async function extractDocumentText(
   fileUrl: string,
   mimeType: string
 ): Promise<string> {
-  const signal = AbortSignal.timeout(120_000)
+  const signal = AbortSignal.timeout(MATERIAL_EXTRACTION_TIMEOUT_MS)
   const response = await fetch(fileUrl, { signal })
   if (!response.ok) {
     throw new Error(`Nie udało się pobrać pliku (${response.status})`)
   }
+  return extractDocumentBytes(await response.arrayBuffer(), mimeType, signal)
+}
 
+export async function extractDocumentBytes(
+  bytes: ArrayBuffer,
+  mimeType: string,
+  signal = AbortSignal.timeout(MATERIAL_EXTRACTION_TIMEOUT_MS),
+): Promise<string> {
   if (mimeType === 'text/plain') {
-    const bytes = await response.arrayBuffer()
-    if (bytes.byteLength > 1024 * 1024) throw new Error('Plik TXT przekracza limit 1 MB.')
+    if (bytes.byteLength > MATERIAL_TXT_MAX_BYTES) throw new Error('Plik TXT przekracza limit 1 MB.')
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/^\uFEFF/, '').trim()
   }
 
-  const base64 = Buffer.from(await response.arrayBuffer()).toString('base64')
-  const ai = getGoogleAI()
+  const base64 = Buffer.from(bytes).toString('base64')
+  const ai = getGoogleAI(EXTRACTION_MODEL)
 
   const result = await ai.models.generateContent({
     model: EXTRACTION_MODEL,
@@ -57,9 +61,7 @@ export async function extractDocumentText(
     config: {
       maxOutputTokens: EXTRACTION_MAX_OUTPUT_TOKENS,
       abortSignal: signal,
-      // Transcription, not composition — nothing here benefits from sampling.
-      temperature: 0,
-      thinkingConfig: { thinkingBudget: 0 },
+      thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
     },
   })
 

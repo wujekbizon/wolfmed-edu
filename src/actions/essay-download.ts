@@ -10,7 +10,7 @@ export async function downloadEssayPdfAction(_state: FormState, data: FormData):
   try {
     await requireEssayAccess(undefined, 'essay:download')
     const input = EssayDownloadSchema.parse(JSON.parse(String(data.get('document') ?? '{}')))
-    const pdf = await renderEssayPdf(input.topic, input.editorContent, input.sources)
+    const pdf = await renderEssayPdf(input.topic, input.editorContent, input.sources, input.cover)
     return { ...toFormState('SUCCESS', ''), values: { pdf } }
   } catch (error) {
     return fromErrorToFormState(error)

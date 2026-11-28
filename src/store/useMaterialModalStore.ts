@@ -59,12 +59,6 @@ export const useMaterialModalStore = create<MaterialModalState>((set, get) => ({
   closeTextModal: () => set({ textModal: { isOpen: false, content: '' } }),
 
   uploadModal: { isOpen: false },
-  openEssayUploadModal: (cellId) => set({
-    uploadModal: { isOpen: true, cellId },
-    pdfModal: { isOpen: false, src: '' },
-    videoModal: { isOpen: false, src: '' },
-    textModal: { isOpen: false, content: '' },
-  }),
   openUploadModal: () => set({
     uploadModal: { isOpen: true },
     pdfModal: { isOpen: false, src: '' },

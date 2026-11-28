@@ -1,7 +1,8 @@
-import type { FormState } from './actionTypes'
 import type { SourceRef } from './retrievalTypes'
+import type { ESSAY_GUIDE_MODES } from '@/constants/essay'
 
 export type EssayCourse = 'pielegniarstwo' | 'opiekun-medyczny'
+export type WrittenWorkSummary = { id: string; title: string; course: string; kind: string; updatedAt: Date }
 export type EssayStep = 'brief' | 'plan' | 'text'
 export type EssayBrief = {
   course: string
@@ -10,19 +11,23 @@ export type EssayBrief = {
   requirements: string
   additional: string
   materialIds: string[]
+  noteIds?: string[]
+  patientCount?: number | undefined
+  patientGuide?: typeof ESSAY_GUIDE_MODES[number] | undefined
 }
+export type EssayTable = string[][]
+export type EssayCover = Partial<Record<'institution' | 'faculty' | 'course' | 'author' | 'supervisor', string | undefined>>
+export type EssayDocumentSection = { title: string; paragraphs: string[]; tables?: EssayTable[]; headingLevel?: 'h3'; tablesWithoutHeader?: boolean }
 export type EssaySection = { id: string; title: string; description: string; words: number }
 export type EssayDraft = {
   schemaVersion: 1
   brief: EssayBrief
   sections: EssaySection[]
-  targetWords: number
-  outlineBrief: string
-  materialFingerprint: string
   editorContent: string
   documentId: string
+  savedInLibrary?: boolean | undefined
   documentTopic: string
-  outlineSources: SourceRef[]
+  cover?: EssayCover | undefined
   sources: SourceRef[]
   gaps: string[]
 }
@@ -35,25 +40,8 @@ export type EssayMaterial = {
   ready: boolean
   retryable: boolean
 }
-export type EssayResources = { userId: string; courses: EssayCourse[]; materials: EssayMaterial[] }
-export type EssayBriefProps = {
-  draft: EssayDraft
-  onChange: (brief: EssayBrief) => void
-  onResult: (input: string, draft: EssayDraft) => void
-}
-export type EssayFieldProps = {
-  brief: EssayBrief
-  onChange: (brief: EssayBrief) => void
-  state: FormState
-  disabled: boolean
-  id: string
-}
-export type EssayPlanProps = {
-  draft: EssayDraft
-  onChange: (sections: EssaySection[]) => void
-  onResult: (input: string, draft: EssayDraft) => void
-  onBack: () => void
-}
+export type EssayNote = { id: string; title: string }
+export type EssayResources = { userId: string; courses: EssayCourse[] }
 export type EssayLexicalNode = {
   type: string
   text?: string
@@ -61,5 +49,6 @@ export type EssayLexicalNode = {
   tag?: string
   url?: string
   listType?: string
+  headerState?: number
   children?: EssayLexicalNode[]
 }

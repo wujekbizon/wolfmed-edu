@@ -1,4 +1,4 @@
-import { ApiError, type GenerateContentConfig } from '@google/genai'
+import { ApiError, ThinkingLevel, type GenerateContentConfig } from '@google/genai'
 import { buildSystemPrompt } from '@/lib/mindmap/prompts'
 import { MINDMAP_MODEL, MINDMAP_MAX_OUTPUT_TOKENS } from '@/constants/mindmapGeneration'
 import { MINDMAP_RESPONSE_SCHEMA } from '@/constants/mindmapResponseSchema'
@@ -12,8 +12,7 @@ export function createMindMapModelGenerator(
   const config: GenerateContentConfig = {
     systemInstruction: buildSystemPrompt(),
     responseMimeType: 'application/json',
-    temperature: 0.4,
-    thinkingConfig: { thinkingBudget: 0 },
+    thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
     maxOutputTokens: MINDMAP_MAX_OUTPUT_TOKENS,
     abortSignal: signal,
   }

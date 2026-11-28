@@ -10,11 +10,11 @@ export function loadRateLimiter(redis: unknown, options: LimiterOptions = {}): C
   source = source.replace(importLine, '')
   assert.doesNotMatch(source, /^import\s/m, 'Unexpected limiter dependency')
   if (options.mode === 'old') {
-    const start = source.indexOf('    const count = await redis.eval<unknown[], number>(')
+    const start = source.indexOf('    const [count, blockedScore] = await redis.eval')
     const end = source.indexOf('    const remaining', start)
     assert.ok(start >= 0 && end > start, 'Update legacy comparison after limiter refactor')
     const legacy = readFileSync(new URL('../rateLimit/fixtures/legacyRedisBlock.txt', import.meta.url), 'utf8')
-    source = source.slice(0, start) + legacy + '\n\n' + source.slice(end)
+    source = source.slice(0, start) + legacy + '\n    const blockedScore = now\n\n' + source.slice(end)
   }
   if (options.prefix) {
     const key = '`ratelimit:${userId}:${action}`'

@@ -29,5 +29,8 @@ export function parseGoogleApiError(error: unknown): Error {
   if (code === 503 || googleStatus === 'UNAVAILABLE') {
     return new Error('Baza wiedzy jest chwilowo niedostępna. Spróbuj ponownie za chwilę.')
   }
+  if ((code === 404 || googleStatus === 'NOT_FOUND') && /publisher model/i.test(message)) {
+    return new Error('Model AI jest niedostępny. Skontaktuj się z administratorem.')
+  }
   return new Error(message)
 }
