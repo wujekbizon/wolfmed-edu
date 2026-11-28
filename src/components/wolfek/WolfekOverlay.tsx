@@ -16,7 +16,7 @@ export default function WolfekOverlay({ anchorId, inlineAnchorId, variant = 'lea
   const focusPanel = useRef(false)
   const { host, inline } = useWolfekPortalTarget(inlineAnchorId)
   const { panel, x, y, compact, ready } = useFloatingPanelPosition(
-    anchorId, !visible || !mobileOpen, mounted, variant === 'panel', !inline, inlineAnchorId ? 1025 : 1280,
+    anchorId, !visible || !mobileOpen, mounted, variant === 'panel', !inline, inlineAnchorId ? 1025 : 1280, !inlineAnchorId,
   )
   const minimized = !visible || (!inline && compact && !mobileOpen)
   useEffect(() => {

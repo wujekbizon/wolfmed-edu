@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { animate, useMotionValue, useReducedMotion } from 'framer-motion'
 
 export function useFloatingPanelPosition(
-  anchorId: string | undefined, minimized: boolean, mounted: boolean, bottomMobilePanel = false, enabled = true, compactBreakpoint = 1280,
+  anchorId: string | undefined, minimized: boolean, mounted: boolean, bottomMobilePanel = false, enabled = true, compactBreakpoint = 1280, animateEntrance = true,
 ) {
   const panel = useRef<HTMLDivElement>(null)
   const x = useMotionValue(0)
@@ -47,7 +47,7 @@ export function useFloatingPanelPosition(
       const nextY = small ? bottom - panelHeight : Math.max(top, Math.min(box?.top ?? top, bottom - panelHeight))
       movement?.stop()
       x.set(Math.max(12, left))
-      if (first && !reduced && !small) movement = animate(y, nextY, { duration: 0.3, ease: 'easeOut' })
+      if (first && animateEntrance && !reduced && !small) movement = animate(y, nextY, { duration: 0.3, ease: 'easeOut' })
       else y.set(nextY)
       first = false
       setReady(true)
@@ -78,6 +78,6 @@ export function useFloatingPanelPosition(
       window.visualViewport?.removeEventListener('resize', schedule)
       window.visualViewport?.removeEventListener('scroll', schedule)
     }
-  }, [anchorId, minimized, mounted, reduced, x, y, bottomMobilePanel, enabled, compactBreakpoint])
+  }, [anchorId, minimized, mounted, reduced, x, y, bottomMobilePanel, enabled, compactBreakpoint, animateEntrance])
   return { panel, x, y, compact, ready }
 }
