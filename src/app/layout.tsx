@@ -11,6 +11,7 @@ import { CookieConsentBanner } from './_components/cookies'
 import GoogleAnalyticsHead from './_components/GoogleAnalyticsHead'
 import GoogleAnalyticsNoscript from './_components/GoogleAnalyticsNoscript'
 import GoogleAnalytics from './_components/GoogleAnalytics'
+import { SITE_DESCRIPTION, SITE_OPEN_GRAPH, SITE_ORIGIN } from '@/constants/siteMetadata'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -18,8 +19,9 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: 'Wolfmed Edukacja - Innowacyjna platforma edukacyjna',
-  description: 'Edukacja medyczna, testy opiekuna medycznego i kursy',
+  description: SITE_DESCRIPTION,
   keywords:
     'edukacja, opiekun, testy, kursy, egzamin, szkolenie-zawodowe, medyczna',
   authors: { name: 'WESA', url: 'https://wesa.vercel.app/' },
@@ -38,14 +40,7 @@ export const metadata: Metadata = {
       'max-snippet': -1
     }
   },
-  openGraph: {
-    title: 'Wolfmed Edukacja',
-    description: 'Edukacja medyczna, testy opiekuna medycznego i kursy',
-    url: 'https://wolfmed-edukacja.pl/',
-    siteName: 'Wolfmed Edukacja',
-    locale: 'pl_PL',
-    type: 'website'
-  }
+  openGraph: SITE_OPEN_GRAPH,
 }
 
 export default function RootLayout({
@@ -56,7 +51,6 @@ export default function RootLayout({
   return (
     <html lang='pl' data-scroll-behavior='smooth'>
       <head>
-        <link rel='canonical' href='https://wolfmed-edukacja.pl/' />
         <GoogleAnalyticsHead />
       </head>
       <body className={`${poppins.className} bg-[#fcf2f1] scrollbar-webkit`}>

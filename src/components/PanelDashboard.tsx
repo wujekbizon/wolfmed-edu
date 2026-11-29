@@ -19,11 +19,13 @@ import DynamicBoardSkeleton from '@/components/skeletons/DynamicBoardSkeleton'
 import PanelWolfekSection from '@/components/wolfek/PanelWolfekSection'
 import ContinueLearningSection from '@/components/ContinueLearningSection'
 import ContinueLearningSkeleton from '@/components/ContinueLearningSkeleton'
+import { PANEL_COPY } from '@/constants/siteMetadata'
 
 export default function PanelDashboard() {
   return (
     <section className="h-full w-full">
       <div className="flex h-full w-full flex-col items-center gap-8">
+        <p className="container mx-auto px-4 text-sm text-zinc-600">{PANEL_COPY.intro}</p>
         <Suspense fallback={<DynamicBoardSkeleton />}>
           <DynamicBoard />
         </Suspense>

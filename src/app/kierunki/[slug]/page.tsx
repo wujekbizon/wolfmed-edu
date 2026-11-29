@@ -3,6 +3,7 @@ import SimplePathLayout from '@/app/_components/SimplePathLayout'
 import RichPathLayout from '@/app/_components/RichPathLayout'
 import { careerPathsData } from '@/constants/careerPathsData'
 import { getCourseSubjectTitles } from '@/helpers/getCourseSubjectTitles'
+import { getPublicPageMetadata } from '@/helpers/getPublicPageMetadata'
 import { getCoursePricingContext } from '@/server/payments/getCoursePricingContext'
 import type {
   LifetimeUpgradeOfferKey,
@@ -25,10 +26,10 @@ export async function generateMetadata({
   const data = careerPathsData[slug]
   if (!data) return { title: 'Program nie znaleziony' }
 
-  return {
+  return getPublicPageMetadata(`/kierunki/${slug}`, {
     title: `${data.title} | Edukacja Medyczna`,
-    description: data.description
-  }
+    description: data.description,
+  })
 }
 
 const layoutComponents = {

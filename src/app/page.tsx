@@ -7,6 +7,9 @@ import About from "./_components/About"
 import EducationPathsSection from "./_components/EducationalPaths"
 import Testimonials from "./_components/Testimonials"
 import FloatingInstagram from "@/components/FloatingInstagram"
+import { getPublicPageMetadata } from '@/helpers/getPublicPageMetadata'
+
+export const metadata = getPublicPageMetadata('/')
 
 export const dynamic = 'force-static'
 export default function HomePage() {

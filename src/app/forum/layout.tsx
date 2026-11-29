@@ -1,4 +1,7 @@
 import { requireUser } from '@/helpers/requireUser'
+import { NO_INDEX } from '@/constants/siteMetadata'
+
+export const metadata = { robots: NO_INDEX }
 
 export default async function ForumLayout({ children }: { children: React.ReactNode }) {
   await requireUser()
