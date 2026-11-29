@@ -1,23 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import postgres from 'postgres'
-import { z } from 'zod'
+import { openQuestionBankSchema } from '../src/server/learning/openQuestionBankSchema'
 import { CATEGORY_METADATA } from '../src/constants/categoryMetadata'
-
-const nonEmptyText = z.string().trim().min(1)
-const bankSchema = z.object({
-  course: nonEmptyText,
-  category: nonEmptyText,
-  questions: z.array(z.object({
-    number: z.number().int().positive().max(2_147_483_647),
-    topics: z.array(nonEmptyText).min(1),
-    question: nonEmptyText,
-    sections: z.array(z.object({
-      heading: nonEmptyText,
-      bullets: z.array(nonEmptyText).min(1),
-    })).min(1),
-    sources: z.array(nonEmptyText),
-  })).min(1),
-})
 
 const [mode, inputFile, ...extra] = process.argv.slice(2)
 if (mode !== '--apply' || extra.length) {
@@ -25,7 +9,7 @@ if (mode !== '--apply' || extra.length) {
 }
 
 const bankFile = inputFile ?? new URL('../data/pielegniarstwo-internistyczne.json', import.meta.url)
-const bank = bankSchema.parse(JSON.parse(await readFile(bankFile, 'utf8')))
+const bank = openQuestionBankSchema.parse(JSON.parse(await readFile(bankFile, 'utf8')))
 if (CATEGORY_METADATA[bank.category]?.course !== bank.course) {
   throw new Error(`Unknown category for course ${bank.course}: ${bank.category}`)
 }

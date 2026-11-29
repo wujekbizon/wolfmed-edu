@@ -17,10 +17,12 @@ export default function OpenQuestionReader({ item, onBack }: OpenQuestionReaderP
     </header>
     <div className={styles.answerScroll} role="region" aria-label="Opracowanie odpowiedzi" tabIndex={0}>
       <div className={styles.answer}>
-        {data.sections.map(({ heading, bullets }) => <section key={heading}>
-          <h3>{heading}</h3>
-          {bullets.length === 1 ? <p>{bullets[0]}</p> :
-            <ul>{bullets.map((bullet, i) => <li key={i}>{bullet}</li>)}</ul>}
+        {data.sections.map((section) => <section key={section.heading}>
+          <h3>{section.heading}</h3>
+          {section.paragraphs ? <div className={styles.answerParagraphs}>
+            {section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+          </div> : section.bullets.length === 1 ? <p>{section.bullets[0]}</p> :
+            <ul>{section.bullets.map((bullet, i) => <li key={i}>{bullet}</li>)}</ul>}
         </section>)}
         {data.sources.length > 0 && <footer><details>
           <summary>Źródła ({data.sources.length})</summary>
