@@ -174,7 +174,7 @@ One-off and setup scripts, run via `pnpm run <name>` (see root `CLAUDE.md` → D
 | `test:diagnozy` | `test-diagnozy.ts` | Diagnozy content/grading test harness. |
 | `tests:replace-category` | `replace-category.ts` | Bulk category-rename tooling over existing test data. |
 
-Not wired to a `package.json` script but present in the directory: `seed-diagnozy.ts`, `seed-pielegniarstwo-tests.ts`, `sync-clerk-metadata.ts`, `export-users.ts`, `generateProcedureSlugs.ts`, `fix_duplicates.py`, and a small cluster of `.mjs` mannequin-geometry tools (`apply-body-zones`, `bake-mannequin-zones`, `measure-mannequin`, `prune-mannequin`, `suggest-body-zones` — see `scripts/MANNEQUIN.md` for that subsystem specifically) used to prep the 3D mannequin asset consumed by the diagnozy exam (see [`31-flows-testing.md`](./31-flows-testing.md) → Flow 5). Run any of these directly with `tsx scripts/<name>.ts` (or `python3` for the one `.py` file).
+Not wired to a `package.json` script but present in the directory: `seed-diagnozy.ts`, `seed-pielegniarstwo-tests.ts`, `export-users.ts`, `generateProcedureSlugs.ts`, `fix_duplicates.py`, and a small cluster of `.mjs` mannequin-geometry tools (`apply-body-zones`, `bake-mannequin-zones`, `measure-mannequin`, `prune-mannequin`, `suggest-body-zones` — see `scripts/MANNEQUIN.md` for that subsystem specifically) used to prep the 3D mannequin asset consumed by the diagnozy exam (see [`31-flows-testing.md`](./31-flows-testing.md) → Flow 5). Run any of these directly with `tsx scripts/<name>.ts` (or `python3` for the one `.py` file).
 
 ## Where to look next
 
