@@ -465950,7 +465950,8 @@
           "isCorrect": true
         },
         {
-          "option": "Wyłącznie zaburzeniami mowy."
+          "option": "Wyłącznie zaburzeniami mowy.",
+           "isCorrect": false
         }
       ]
     },

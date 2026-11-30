@@ -1,8 +1,8 @@
 /**
- * Step 1: Export all users from DB into a local JSON file.
+ * Export all users from DB into a local JSON file.
  *
  * Queries wolfmed_users and wolfmed_course_enrollments, then writes
- * scripts/users-export.json — inspect this file before running step 2.
+ * scripts/users-export.json.
  *
  * Run with:
  *   npx tsx scripts/export-users.ts
@@ -54,7 +54,6 @@ async function exportUsers() {
   console.log(`  Without courses:       ${output.length - enrolled.length}`)
   console.log(`---`)
   console.log(`Saved to: scripts/users-export.json`)
-  console.log(`Review the file before running: npx tsx scripts/sync-clerk-metadata.ts`)
 
   await sql.end()
 }

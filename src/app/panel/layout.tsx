@@ -12,6 +12,9 @@ import SettingsModal from '@/components/SettingsModal'
 import MobileAIFloat from '@/components/MobileAIFloat'
 import type { NotesType } from '@/types/notesTypes'
 import { hasAccessToTier } from '@/helpers/accessTiers'
+import { NO_INDEX } from '@/constants/siteMetadata'
+
+export const metadata = { robots: NO_INDEX }
 
 async function PanelAccessContent({ children }: { children: React.ReactNode }) {
   const { userId } = await requireUser()

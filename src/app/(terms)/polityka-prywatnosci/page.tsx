@@ -1,5 +1,8 @@
 import Policy from '@/app/_components/Policy'
 import TermsHeader from '@/components/TermsHeader'
+import { getPublicPageMetadata } from '@/helpers/getPublicPageMetadata'
+
+export const metadata = getPublicPageMetadata('/polityka-prywatnosci')
 
 export const dynamic = 'force-static'
 
