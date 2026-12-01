@@ -53,9 +53,12 @@ export default function EgzaminRunner() {
   return (
     <div ref={topRef}>
       <div className="flex items-center justify-between gap-3 mb-4">
-        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-          {step ? step.label : 'Wykonanie na fantomie'}
-        </h2>
+        <div>
+          <p className="text-xs font-medium text-[#6d577c]">Krok {stepIndex + 1} z {stepCount}</p>
+          <h2 className="mt-1 text-xl font-semibold tracking-tight text-zinc-800">
+            {step ? step.label : 'Wykonanie na fantomie'}
+          </h2>
+        </div>
         <EgzaminTimer
           key={startedAt}
           durationMinutes={EXAM_DURATION_MINUTES}

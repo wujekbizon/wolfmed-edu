@@ -5,6 +5,11 @@ import {
   StringListOrGroupedSchema,
 } from '@/server/schema'
 
+export type DiagnozaStudySection = {
+  title: string
+  content: React.ReactNode
+}
+
 export type Diagnoza = z.infer<typeof DiagnozaSchema>
 export type DiagnozyFile = z.infer<typeof DiagnozyFileSchema>
 export type StringListOrGrouped = z.infer<typeof StringListOrGroupedSchema>

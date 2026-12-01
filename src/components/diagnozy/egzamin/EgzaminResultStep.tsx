@@ -36,7 +36,7 @@ export default function EgzaminResultStep({
   return (
     <Card className="p-4">
       <div className="flex items-center justify-between gap-2 mb-3">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+        <h3 className="text-base font-semibold text-zinc-800">
           {step.label}
         </h3>
         <span className="text-sm font-semibold text-zinc-700 tabular-nums">

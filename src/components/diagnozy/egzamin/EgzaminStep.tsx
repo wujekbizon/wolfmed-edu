@@ -14,8 +14,8 @@ export default function EgzaminStep({
   onToggle: (option: string) => void
 }) {
   return (
-    <div role="group" aria-label={step.label}>
-      <p className="text-sm leading-relaxed text-zinc-600 mb-1">{step.prompt}</p>
+    <div className="rounded-2xl border border-[#e5dce9] bg-white p-4 shadow-sm sm:p-6" role="group" aria-label={step.label}>
+      <p className="text-lg font-semibold leading-snug text-zinc-800 mb-2">{step.prompt}</p>
       <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400 mb-4" aria-live="polite">
         {step.multi
           ? `Wiele odpowiedzi · wybrano ${chosen.length}`
@@ -29,10 +29,10 @@ export default function EgzaminStep({
             <label
               key={option}
               className={`relative flex items-start gap-3 p-3.5 rounded-2xl cursor-pointer ring-1
-                transition-all duration-200
+                has-focus-visible:outline-2 has-focus-visible:outline-purple-700 transition-colors
                 ${
                   isChosen
-                    ? 'bg-rose-50/40 ring-rose-400/40 shadow-[0_12px_28px_-16px_rgba(190,24,93,0.3)]'
+                    ? 'bg-[#f3edf8] ring-[#baa4ca]'
                     : 'bg-white ring-zinc-900/[0.06] hover:ring-zinc-900/[0.12] hover:shadow-[0_12px_24px_-16px_rgba(16,24,40,0.2)]'
                 }`}
             >
@@ -49,7 +49,7 @@ export default function EgzaminStep({
                   ${step.multi ? 'rounded-md' : 'rounded-full'}
                   ${
                     isChosen
-                      ? 'bg-rose-500 text-white shadow-[0_4px_10px_-4px_rgba(244,63,94,0.8)]'
+                      ? 'bg-[#725585] text-white'
                       : 'bg-zinc-50 ring-1 ring-zinc-900/[0.08]'
                   }`}
               >

@@ -11,14 +11,17 @@ export default function DiagnozaContentSkeleton() {
 
       <div className="h-9 w-52 rounded-full bg-zinc-200 mb-6" />
 
-      <div className="flex flex-col gap-4">
-        {[...Array(3)].map((_, index) => (
-          <div key={index} className="rounded-2xl border border-zinc-200 bg-white p-4">
-            <div className="h-4 w-32 rounded bg-zinc-200 mb-3" />
-            <div className="h-3 w-full rounded bg-zinc-200 mb-2" />
-            <div className="h-3 w-4/5 rounded bg-zinc-200" />
-          </div>
-        ))}
+      <div className="grid min-w-0 overflow-hidden rounded-2xl border border-[#e5dce9] bg-white lg:grid-cols-[minmax(16rem,30%)_minmax(0,1fr)]">
+        <div className="grid grid-cols-2 gap-3 border-b border-[#e5dce9] bg-[#fbf9fc] p-5 lg:grid-cols-1 lg:border-r lg:border-b-0">
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className="h-6 w-full rounded-md bg-zinc-100" />
+          ))}
+        </div>
+        <div className="space-y-4 p-6">
+          <div className="h-6 w-40 rounded bg-zinc-200" />
+          <div className="h-4 w-full rounded bg-zinc-100" />
+          <div className="h-4 w-4/5 rounded bg-zinc-100" />
+        </div>
       </div>
     </div>
   )

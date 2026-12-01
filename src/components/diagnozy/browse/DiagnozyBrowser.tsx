@@ -55,7 +55,7 @@ export default function DiagnozyBrowser({
   const grouped = criteria.sort === 'section-asc' || criteria.sort === 'section-desc'
 
   return (
-    <div>
+    <div className="@container">
       <DiagnozyToolbar criteria={criteria} chapters={chapters} onChange={onChange} />
 
       <p className="text-xs text-zinc-400 mb-4" aria-live="polite">

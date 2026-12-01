@@ -1,27 +1,16 @@
-import { ChevronDown } from 'lucide-react'
+import DiagnozaWorkspaceHeading from './DiagnozaWorkspaceHeading'
 
-export default function StudySection({
-  title,
-  defaultOpen = true,
-  children,
-}: {
+export default function StudySection({ id, title, children }: {
+  id: string
   title: string
-  defaultOpen?: boolean
   children: React.ReactNode
 }) {
   return (
-    <details
-      open={defaultOpen}
-      className="group bg-white border border-zinc-200 rounded-2xl overflow-hidden"
-    >
-      <summary
-        className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none
-          text-sm font-bold text-zinc-800 uppercase tracking-wide hover:bg-zinc-50 transition-colors"
-      >
-        {title}
-        <ChevronDown className="w-4 h-4 text-zinc-400 transition-transform group-open:rotate-180" />
-      </summary>
-      <div className="px-4 pb-4 pt-1">{children}</div>
-    </details>
+    <article aria-labelledby={id} className="min-w-0 overflow-hidden rounded-b-2xl @min-[54rem]:flex @min-[54rem]:max-h-[max(18rem,calc(100dvh-14rem))] @min-[54rem]:flex-col @min-[54rem]:rounded-bl-none @min-[54rem]:rounded-tr-2xl">
+      <DiagnozaWorkspaceHeading id={id} title={title} />
+      <div key={title} role="region" aria-labelledby={id} tabIndex={0} className="break-words px-5 py-6 leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#725585] sm:px-8 @min-[54rem]:min-h-0 @min-[54rem]:overflow-y-auto @min-[54rem]:scrollbar-thin">
+        {children}
+      </div>
+    </article>
   )
 }

@@ -1,29 +1,30 @@
-import StudySection from '@/components/diagnozy/StudySection'
+import DiagnozaStudyReader from './DiagnozaStudyReader'
 import StringListOrGrouped from '@/components/diagnozy/StringListOrGrouped'
 import InterwencjeTable from '@/components/diagnozy/InterwencjeTable'
+import { DIAGNOZA_ETIOLOGIA_LABELS } from '@/constants/diagnozaStudy'
 import type { Diagnoza } from '@/types/diagnozyTypes'
 
-const ETIOLOGIA_LABELS = [
-  ['patofizjologiczne', 'Patofizjologiczne'],
-  ['zwiazaneZLeczeniem', 'Związane z leczeniem'],
-  ['sytuacyjne', 'Sytuacyjne'],
-  ['rozwojowe', 'Rozwojowe'],
-] as const
-
 export default function DiagnozaStudyView({ diagnoza }: { diagnoza: Diagnoza }) {
-  return (
-    <div className="flex flex-col gap-4 max-w-3xl">
-      <StudySection title="Definicja">
+  return <DiagnozaStudyReader sections={[
+    {
+      title: 'Definicja',
+      content: (
         <p className="text-sm text-zinc-600">{diagnoza.definicja}</p>
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Cechy charakteryzujące">
+    {
+      title: 'Cechy charakteryzujące',
+      content: (
         <StringListOrGrouped data={diagnoza.cechyCharakteryzujace} />
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Czynniki etiologiczne / ryzyka">
+    {
+      title: 'Czynniki etiologiczne / ryzyka',
+      content: (
         <div className="space-y-4">
-          {ETIOLOGIA_LABELS.map(([key, label]) =>
+          {DIAGNOZA_ETIOLOGIA_LABELS.map(([key, label]) =>
             diagnoza.czynnikiEtiologiczne[key].length > 0 ? (
               <div key={key}>
                 <h4 className="text-sm font-semibold text-zinc-700 mb-1.5">{label}</h4>
@@ -32,9 +33,12 @@ export default function DiagnozaStudyView({ diagnoza }: { diagnoza: Diagnoza }) 
             ) : null
           )}
         </div>
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Kryteria rozpoznawania">
+    {
+      title: 'Kryteria rozpoznawania',
+      content: (
         <div className="space-y-4">
           <div>
             <h4 className="text-sm font-semibold text-zinc-700 mb-1.5">Subiektywne</h4>
@@ -45,31 +49,46 @@ export default function DiagnozaStudyView({ diagnoza }: { diagnoza: Diagnoza }) 
             <StringListOrGrouped data={diagnoza.kryteriaRozpoznawania.obiektywne} />
           </div>
         </div>
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Opis przypadku">
+    {
+      title: 'Opis przypadku',
+      content: (
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-zinc-700">
           {diagnoza.opisPrzypadku}
         </div>
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Diagnoza pielęgniarska">
+    {
+      title: 'Diagnoza pielęgniarska',
+      content: (
         <p className="text-sm text-zinc-700 font-medium bg-rose-50 border border-rose-200 rounded-xl p-4">
           {diagnoza.diagnozaPielegniarska}
         </p>
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Cele opieki">
+    {
+      title: 'Cele opieki',
+      content: (
         <StringListOrGrouped data={diagnoza.celeOpieki} />
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Interwencje pielęgniarskie">
+    {
+      title: 'Interwencje pielęgniarskie',
+      content: (
         <InterwencjeTable interwencje={diagnoza.interwencje} />
-      </StudySection>
+      ),
+    },
 
-      <StudySection title="Oczekiwane wyniki opieki">
+    {
+      title: 'Oczekiwane wyniki opieki',
+      content: (
         <p className="text-sm text-zinc-600">{diagnoza.oczekiwaneWyniki}</p>
-      </StudySection>
-    </div>
-  )
+      ),
+    },
+  ]} />
 }

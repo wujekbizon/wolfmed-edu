@@ -21,7 +21,7 @@ export default function BodyZonePicker({
           className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer
             ${
               assignedZone === zone
-                ? 'bg-rose-500 text-white'
+                ? 'bg-[#efe8f4] text-[#5c456f] ring-1 ring-[#cbb9dc]'
                 : 'bg-zinc-100/80 text-zinc-600 hover:bg-zinc-200/80 hover:text-zinc-800'
             }`}
         >

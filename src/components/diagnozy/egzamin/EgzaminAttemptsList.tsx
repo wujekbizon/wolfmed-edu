@@ -35,7 +35,7 @@ export default function EgzaminAttemptsList({
             className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold tabular-nums ${
               attempt.passed
                 ? 'bg-emerald-50 text-emerald-600'
-                : 'bg-rose-50 text-rose-500'
+                : 'bg-rose-50 text-rose-700'
             }`}
           >
             {attempt.score}%

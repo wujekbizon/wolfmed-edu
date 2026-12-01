@@ -13,7 +13,7 @@ export default function EgzaminScoreCard({
   timeSpent: number
 }) {
   return (
-    <div className="rounded-2xl p-6 text-center bg-white ring-1 ring-zinc-900/[0.06] shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+    <div className="rounded-2xl p-6 text-center bg-linear-to-br from-white to-[#f3edf8] ring-1 ring-zinc-900/[0.06] shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
       <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400 mb-2">
         Wynik egzaminu
       </p>
@@ -26,7 +26,7 @@ export default function EgzaminScoreCard({
       </p>
       <span
         className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium ${
-          passed ? 'bg-emerald-50 text-emerald-600' : 'bg-zinc-100 text-zinc-600'
+          passed ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-700'
         }`}
       >
         {passed

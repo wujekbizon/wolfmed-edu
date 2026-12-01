@@ -1,5 +1,8 @@
 'use client'
 
+import Button from '@/components/ui/Button'
+import Card from '@/components/ui/Card'
+import { EXAM_DURATION_MINUTES } from '@/constants/diagnozyEgzamin'
 import { LoaderCircle, Play } from 'lucide-react'
 
 export default function EgzaminStart({
@@ -10,23 +13,16 @@ export default function EgzaminStart({
   onStart: () => void
 }) {
   return (
-    <div className="flex flex-col items-start gap-3">
-      <button
-        type="button"
-        onClick={onStart}
-        disabled={loading}
-        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-xl
-          text-white bg-rose-500 hover:bg-rose-600 cursor-pointer transition-all
-          shadow-[0_10px_22px_-10px_rgba(244,63,94,0.9)]
-          disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none"
-      >
-        {loading ? (
-          <LoaderCircle className="w-4 h-4 animate-spin" />
-        ) : (
-          <Play className="w-4 h-4" />
-        )}
+    <Card variant="elevated" className="p-5 sm:p-8">
+      <h2 className="text-xl font-semibold text-zinc-800">Przypadek kliniczny</h2>
+      <p className="my-4 max-w-2xl leading-relaxed text-zinc-600">
+        Przeczytaj wylosowany przypadek i zaplanuj opiekę. Wśród odpowiedzi są także elementy innych diagnoz.
+        Wskaż na fantomie miejsca wykonania wybranych interwencji. Po {EXAM_DURATION_MINUTES} minutach egzamin zostanie oceniony automatycznie.
+      </p>
+      <Button onClick={onStart} disabled={loading}>
+        {loading ? <LoaderCircle size={16} className="animate-spin" /> : <Play size={16} />}
         Rozpocznij egzamin
-      </button>
-    </div>
+      </Button>
+    </Card>
   )
 }
