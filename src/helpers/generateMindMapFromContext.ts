@@ -18,9 +18,7 @@ export async function generateMindMapFromContext(
     const prompt = feedback ? `${base}\n\nPopraw błędy formatu: ${feedback}` : base
     const text = await generate(prompt)
     try {
-      const result = parseMindMapGeneration(text ?? '')
-      console.info('[mindmap] generation', { attempt, status: result.status, durationMs: Date.now() - started })
-      return result
+      return parseMindMapGeneration(text ?? '')
     } catch (error) {
       feedback = error instanceof ZodError
         ? error.issues.slice(0, 6).map((issue) => `${issue.path.join('.')}: ${issue.message}`).join('; ')

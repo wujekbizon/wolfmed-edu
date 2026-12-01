@@ -25,17 +25,7 @@ export async function readCorpus(
         label: context.sourceDisplayName ?? 'Baza wiedzy',
         score: context.score,
       }))
-    const chunks = selectCorpusChunks(candidates, relevance)
-    const scores = candidates.flatMap((chunk) => chunk.score === undefined ? [] : [chunk.score])
-    console.info('[retrieval] corpus selection', {
-      query,
-      relevance,
-      retrieved: contexts.length,
-      nonempty: candidates.length,
-      selected: chunks.length,
-      bestDistance: scores.length ? Math.min(...scores) : null,
-    })
-    return chunks
+    return selectCorpusChunks(candidates, relevance)
   } catch (error) {
     console.error('[retrieval] Corpus search failed:', error)
     if (relevance === 'model' || strict || signal?.aborted) {

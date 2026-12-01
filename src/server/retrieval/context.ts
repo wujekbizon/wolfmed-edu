@@ -8,7 +8,6 @@ import {
 } from '@/server/library/config'
 import { getAttachedSourceText } from '@/server/library/attached-source'
 import { reciprocalRankFusion } from '@/helpers/reciprocalRankFusion'
-import { logRetrievalScores } from '@/helpers/logRetrievalScores'
 import { stripQueryFiller } from '@/helpers/stripQueryFiller'
 import { dedupeContextSources } from '@/helpers/dedupeContextSources'
 import { readCorpus } from './readCorpus'
@@ -56,7 +55,6 @@ export async function retrieveContext({
     RRF_K
   )
   const chunks = [...reserved, ...contested].slice(0, limit)
-  logRetrievalScores(subject, personalQuery, corpusChunks, personalChunks, chunks)
 
   return {
     chunks,
