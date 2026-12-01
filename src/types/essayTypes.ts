@@ -1,9 +1,8 @@
 import type { SourceRef } from './retrievalTypes'
-import type { ESSAY_GUIDE_MODES } from '@/constants/essay'
 
 export type EssayCourse = 'pielegniarstwo' | 'opiekun-medyczny'
 export type WrittenWorkSummary = { id: string; title: string; course: string; kind: string; updatedAt: Date }
-export type EssayStep = 'brief' | 'plan' | 'text'
+export type EssayStep = 'brief' | 'text'
 export type EssayBrief = {
   course: string
   kind: string
@@ -12,17 +11,13 @@ export type EssayBrief = {
   additional: string
   materialIds: string[]
   noteIds?: string[]
-  patientCount?: number | undefined
-  patientGuide?: typeof ESSAY_GUIDE_MODES[number] | undefined
 }
 export type EssayTable = string[][]
 export type EssayCover = Partial<Record<'institution' | 'faculty' | 'course' | 'author' | 'supervisor', string | undefined>>
 export type EssayDocumentSection = { title: string; paragraphs: string[]; tables?: EssayTable[]; headingLevel?: 'h3'; tablesWithoutHeader?: boolean }
-export type EssaySection = { id: string; title: string; description: string; words: number }
 export type EssayDraft = {
   schemaVersion: 1
   brief: EssayBrief
-  sections: EssaySection[]
   editorContent: string
   documentId: string
   savedInLibrary?: boolean | undefined

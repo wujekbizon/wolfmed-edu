@@ -15,7 +15,7 @@ export function useEssayCell(cell: Cell) {
     if (parsed && !parsed.brief.course) parsed.brief.course = courses[0] ?? ''
     return parsed
   }, [cell.content, courses])
-  const [step, setStep] = useState<EssayStep>(() => draft?.editorContent ? 'text' : draft?.sections.length ? 'plan' : 'brief')
+  const [step, setStep] = useState<EssayStep>(() => draft?.editorContent ? 'text' : 'brief')
   const update = useCallback((changes: Partial<EssayDraft>) => {
     const store = useCellsStore.getState()
     const current = store.data[cell.id]

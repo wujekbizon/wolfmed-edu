@@ -15,13 +15,17 @@ function isShortRow(row: EssayLexicalNode, budget: number) {
   })
 }
 
-export default function EssayPdfBlock({ node, inTable }: EssayPdfNodeProps) {
+export default function EssayPdfBlock({ node, inTable, tableHeading }: EssayPdfNodeProps) {
   if (node.type === 'table') {
     const rows = node.children ?? []
     const keepHeader = rows.length >= 2 && rows[0]?.children?.some((cell) => cell.headerState) &&
       rows.slice(0, 2).every((row) => isShortRow(row, 250))
+    const keepTable = tableHeading && rows.length <= 6 && rows.every((row) => isShortRow(row, 220))
+    const keepFirstRow = tableHeading && rows[0] && isShortRow(rows[0], 800)
+    const leadingRows = keepTable ? rows.length : keepHeader ? 2 : keepFirstRow ? 1 : 0
+    const heading = tableHeading && <EssayPdfBlock node={tableHeading} />
     const renderRow = (row: EssayLexicalNode, index: number) => (
-      <View key={index} style={styles.tableRow} wrap={!isShortRow(row, 800)}>
+      <View key={index} style={index === 0 ? [styles.tableRow, styles.tableFirstRow] : styles.tableRow} wrap={!isShortRow(row, 800)}>
         {row.children?.map((cell, cellIndex) => (
           <View key={cellIndex} style={cell.headerState ? [styles.tableCell, styles.tableHeader] : styles.tableCell}>
             {cell.children?.map((block, blockIndex) => <EssayPdfBlock key={blockIndex} node={block} inTable />)}
@@ -31,8 +35,8 @@ export default function EssayPdfBlock({ node, inTable }: EssayPdfNodeProps) {
     )
     return (
       <View style={styles.table}>
-        {keepHeader && <View wrap={false}>{rows.slice(0, 2).map(renderRow)}</View>}
-        {rows.slice(keepHeader ? 2 : 0).map(renderRow)}
+        {leadingRows > 0 ? <View wrap={false}>{heading}{rows.slice(0, leadingRows).map(renderRow)}</View> : heading}
+        {rows.slice(leadingRows).map((row, index) => renderRow(row, index + leadingRows))}
       </View>
     )
   }
@@ -52,9 +56,8 @@ export default function EssayPdfBlock({ node, inTable }: EssayPdfNodeProps) {
     for (let index = 0; index < children.length; index++) {
       const child = children[index]!
       const next = children[index + 1]
-      if (child.type === 'heading' && next?.type === 'table' && next.children &&
-          next.children.length <= 6 && next.children.every((row) => isShortRow(row, 220))) {
-        blocks.push(<View key={index} wrap={false}><EssayPdfBlock node={child} /><EssayPdfBlock node={next} /></View>)
+      if (child.type === 'heading' && next?.type === 'table') {
+        blocks.push(<EssayPdfBlock key={index} node={next} tableHeading={child} />)
         index++
       } else {
         blocks.push(<EssayPdfBlock key={index} node={child} />)

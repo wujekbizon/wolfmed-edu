@@ -3,6 +3,10 @@ import type { EssayPdfCoverProps } from '@/types/essayUiTypes'
 import { essayPdfStyles as styles } from './styles'
 
 export default function EssayPdfCover({ topic, cover, fontFamily }: EssayPdfCoverProps) {
+  const author = cover.author?.trim()
+  const supervisor = cover.supervisor?.trim()
+  const showAuthor = author && !/^(?:autor(?:ka)?|(?:nazwisko i imię|imię i nazwisko)(?: (?:autora|autorki|studenta|studentki))?)[ .:…_-]*$/iu.test(author)
+  const showSupervisor = supervisor && !/^(?:prowadzący|prowadząca|promotor(?:ka)?|(?:prof\.?\s+)?dr\.?(?:\s+hab\.?)?(?:\s+n\.?\s+med\.?)?|prof\.?|mgr\.?)[ .:…_-]*$/iu.test(supervisor)
   return (
     <Page size="A4" style={[styles.page, { fontFamily }]}>
       <View style={styles.cover}>
@@ -12,11 +16,11 @@ export default function EssayPdfCover({ topic, cover, fontFamily }: EssayPdfCove
           {cover.course && <Text style={styles.coverLine}>{cover.course}</Text>}
         </View>
         <View>
-          {cover.author && <Text style={styles.coverLine}>{cover.author}</Text>}
+          {showAuthor && <Text style={styles.coverLine}>{author}</Text>}
           <Text style={styles.coverTitle}>{topic}</Text>
         </View>
         <View>
-          {cover.supervisor && <Text style={styles.coverLine}>{`Prowadzący\n${cover.supervisor}`}</Text>}
+          {showSupervisor && <Text style={styles.coverLine}>{`Prowadzący\n${supervisor}`}</Text>}
         </View>
       </View>
       <View fixed style={styles.footer}>

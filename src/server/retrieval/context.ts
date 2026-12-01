@@ -25,22 +25,17 @@ export async function retrieveContext({
   attachmentNoteIds,
   limit = RAG_TOP_K,
   corpusRelevance = 'distance',
+  signal,
+  strictCorpus = false,
 }: RetrieveContextOptions): Promise<RetrievedContext> {
   if (corpusRelevance === 'model' && mode !== 'canonical_only') {
     throw new Error('Model relevance requires canonical_only retrieval')
   }
   if (mode === 'explicit_resource') {
-    return getAttachedSourceText(userId, attachmentSourceIds ?? [])
-  }
-
-  if (mode === 'canonical_with_explicit_resources') {
-    const attached = await getAttachedSourceText(userId, [], {
-      materialIds: attachmentSourceIds ?? [],
-      noteIds: attachmentNoteIds ?? [],
-    })
-    const corpus = await readCorpus(query.trim(), RAG_TOP_K, 'distance', true)
-    const chunks = [...attached.chunks, ...corpus.slice(0, limit)]
-    return { chunks, sources: dedupeContextSources(chunks), hasCanonical: corpus.length > 0 }
+    const materialIds = attachmentSourceIds ?? []
+    return attachmentNoteIds === undefined
+      ? getAttachedSourceText(userId, materialIds)
+      : getAttachedSourceText(userId, [], { materialIds, noteIds: attachmentNoteIds })
   }
 
   const subject = query.trim()
@@ -49,7 +44,7 @@ export async function retrieveContext({
   const wantsPersonal = mode === 'canonical_with_personal' && ENABLE_IMPLICIT_PERSONAL_RETRIEVAL
   const personalQuery = stripQueryFiller(subject)
   const [corpusChunks, personalChunks] = await Promise.all([
-    readCorpus(subject, RAG_TOP_K, corpusRelevance),
+    readCorpus(subject, RAG_TOP_K, corpusRelevance, strictCorpus, signal),
     wantsPersonal ? readPersonal(userId, personalQuery) : Promise.resolve([]),
   ])
 

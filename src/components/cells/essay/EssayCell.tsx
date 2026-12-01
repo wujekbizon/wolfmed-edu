@@ -8,13 +8,12 @@ import { useEssayCell } from '@/hooks/useEssayCell'
 import { useEssayActionResult } from '@/hooks/useEssayActionResult'
 import { useToastMessage } from '@/hooks/useToastMessage'
 import { useCellsStore } from '@/store/useCellsStore'
-import { ESSAY_ATTACHMENT_FIELD, ESSAY_FORM_ATTACHMENT_FIELD, ESSAY_TABS } from '@/constants/essay'
+import { ESSAY_ATTACHMENT_FIELD, ESSAY_TABS } from '@/constants/essay'
 import TabNavigation from '@/components/ui/TabNavigation'
 import TabPanel from '@/components/ui/TabPanel'
 import ResizableComponent from '@/components/Resizable'
 import EssayBriefForm from './EssayBriefForm'
 import EssayAttachments from './EssayAttachments'
-import EssayPlan from './EssayPlan'
 import EssayText from './EssayText'
 import type { EssayCellProps } from '@/types/essayUiTypes'
 import type { EssayStep } from '@/types/essayTypes'
@@ -24,31 +23,22 @@ import { CellWorkspaceVisibleContext } from '@/context/CellEditorsMountContext'
 export default function EssayCell({ cell }: EssayCellProps) {
   const { draft, step, setStep, update, applyResult } = useEssayCell(cell)
   const [files, setFiles] = useState<File[]>([])
-  const [selectedForm, setSelectedForm] = useState<File | null>(null)
   const workspaceVisible = useContext(CellWorkspaceVisibleContext)
   if (!workspaceVisible && files.length) {
     setFiles([])
-    setSelectedForm(null)
   }
   useEffect(() => {
     const clearRestoredFiles = (event: PageTransitionEvent) => {
       if (event.persisted) {
         setFiles([])
-        setSelectedForm(null)
       }
     }
     window.addEventListener('pageshow', clearRestoredFiles)
     return () => window.removeEventListener('pageshow', clearRestoredFiles)
   }, [])
-  const changeFiles = (next: File[]) => {
-    setFiles(next)
-    if (selectedForm && !next.includes(selectedForm)) setSelectedForm(null)
-  }
   const [state, action, pending] = useActionState<FormState, FormData>((previous, data) => {
     if (workspaceVisible) {
       for (const file of files) data.append(ESSAY_ATTACHMENT_FIELD, file)
-      const index = selectedForm ? files.indexOf(selectedForm) : -1
-      if (index >= 0) data.set(ESSAY_FORM_ATTACHMENT_FIELD, String(index))
     }
     return generateEssayAction(previous, data)
   }, EMPTY_FORM_STATE)
@@ -83,10 +73,7 @@ export default function EssayCell({ cell }: EssayCellProps) {
             </ul>
           )}
           <TabPanel id={id} tabId="brief" active={step === 'brief'}>
-            <EssayBriefForm {...form} attachments={<EssayAttachments files={files} onChange={changeFiles} selectedForm={selectedForm} onSelectForm={setSelectedForm} disabled={pending} />} onChange={(brief) => update({ brief, gaps: [] })} onPlan={() => setStep('plan')} visible={workspaceVisible && step === 'brief'} />
-          </TabPanel>
-          <TabPanel id={id} tabId="plan" active={step === 'plan'}>
-            <EssayPlan {...form} onChange={(sections) => update({ sections, gaps: [] })} onBack={() => setStep('brief')} />
+            <EssayBriefForm {...form} attachments={<EssayAttachments files={files} onChange={setFiles} disabled={pending} />} onChange={(brief) => update({ brief, gaps: [] })} visible={workspaceVisible && step === 'brief'} />
           </TabPanel>
           <TabPanel id={id} tabId="text" active={step === 'text'}>
             {step === 'text' && <EssayText draft={draft} onChange={(editorContent) => update({ editorContent })} />}

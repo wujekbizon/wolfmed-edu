@@ -7,7 +7,7 @@ Implementation added 2026-11-17. Greg owns manual verification and requested ski
 - Add a Premium `essay` Cell named **Praca pisemna** in Pracownia AI.
 - Support `pielegniarstwo` and `opiekun-medyczny`, with access checked for the selected course.
 - Collect course, topic, work type, optional required sections/existing outline, and optional additional instructions.
-- Generate from **Wymagania** or edit a preset in the optional **Plan** tab. Open successful work in **Treść**.
+- Generate from **Wymagania**. Open successful work in **Treść**.
 - Gemini chooses a length based on the requirements and supplied sources within the existing limit.
 - Generate from the corpus, explicitly selected PDF/TXT materials, and saved notes. Explain missing evidence and allow the user to add sources or revise scope.
 - Successful generations automatically appear in Biblioteka → Moje prace. Cell drafts use the existing Save/Sync flow. Library edits update the saved work by its ID.
@@ -50,13 +50,13 @@ Use React Query for material filtering/search/status refresh with user-scoped ke
 
 ## Draft representation and saving
 
-Store a `schemaVersion: 1` essay payload in `Cell.content` containing the brief, selected file and note IDs, optional plan with stable section IDs, Lexical JSON, and document source references. Existing Cells retain their saved plans and documents. Retain the generated document title when requirements are later edited.
+Store a `schemaVersion: 1` essay payload in `Cell.content` containing the brief, selected file and note IDs, Lexical JSON, and document source references. Older cells retain their documents and ignore obsolete outline data. Retain the generated document title when requirements are later edited.
 
 Derive the visible workflow stage from saved content. Pending network state is transient. Treat an empty new Cell as a valid empty draft. Preserve older Cell payloads through the current parsing/hydration flow. Reject malformed essay content with a recoverable error that retains the draft.
 
 Extend the Cell enum and validate essay payloads on the server at save and action boundaries. Reuse board version checks, dirty tracking, local persistence, and explicit Save/Sync. Flush editor changes before save/export snapshots. Restoring local or server state must retain the full brief, outline, text, and sources.
 
-Apply a generation result only if the initiating Cell still exists and its submitted snapshot matches the current content. Edits to the brief, sources, or plan retain the existing document until generation succeeds.
+Apply a generation result only if the initiating Cell still exists and its submitted snapshot matches the current content. Edits to the brief or sources retain the existing document until generation succeeds.
 
 A PDF download captures the current editor snapshot. Edits made while rendering continue to update the draft.
 
@@ -68,9 +68,9 @@ Return `{ id, title, type, indexStatus }` from a successful upload while preserv
 
 For older or failed owned materials, expose an explicit **Przygotuj materiał** action using the existing preparation pipeline and a fresh Premium check. This also handles pre-upgrade `not_indexed` files selected by a now-eligible user. Concurrent retries must share a claimed attempt and avoid duplicate extraction.
 
-Use `canonical_with_explicit_resources` in `retrieveContext`. Include the full text of every selected owned note and eligible file without a relevance filter. Use the corpus as the trusted reference where it covers the topic.
+Use `explicit_resource` in `retrieveContext` to load the full text of selected owned notes and eligible files. Use `canonical_only` for clinical background if the first generation pass requests it.
 
-The corpus is currently shared globally. The course determines access and writing context. The single RAG query contains the main topic. The picker selects up to ten files and saved notes combined. The shared AI Asystent attachment reader checks ownership and reads selected note text from Lexical content. Empty, deleted, or inaccessible notes produce an explicit error. Note previews open the existing note page in a new tab. Older saved Cells without note IDs default to an empty selection.
+The corpus is currently shared globally. The course determines access and writing context. When needed, the single RAG query uses a clinical phrase taken from the work topic and a predefined area such as complications. Case text, attachments and requirements stay out of the search query. The picker selects up to ten files and saved notes combined. The shared AI Asystent attachment reader checks ownership and reads selected note text from Lexical content. Empty, deleted, or inaccessible notes produce an explicit error. Note previews open the existing note page in a new tab. Older saved Cells without note IDs default to an empty selection.
 
 Retain existing relevance thresholds and ranking behavior. Add an explicit error policy for the essay retrieval path so a corpus outage surfaces as temporary unavailability. Existing callers retain their current policy. Validate the extension through normal `retrieveContext` entry points.
 
@@ -78,11 +78,12 @@ Check the combined source size before calling Gemini. Ask the user to reduce the
 
 ## Generation pipeline
 
-1. `generateEssayAction` validates the submission and checks Premium access and the generation rate limit. Search the corpus once for the topic and load the full text of selected notes and files. A corpus miss can proceed with user sources. Empty usable context returns a gap before the model call.
-2. A single Gemini 3.5 Flash-Lite request receives the template, requirements, optional plan, and all source text. It returns the complete work or specific gaps. Treat supplied material as data within the grounding policy.
-3. Validate response structure, length, patient tables, and approved section order locally. Match any reported corpus source names to the retrieved names. Convert the result to Lexical and show the matching corpus names through `SourceChip`. A failed request or invalid response preserves the existing document and can be retried by the user.
+1. `generateEssayAction` validates the submission, checks Premium access and charges the generation rate limit once. It loads the case, guide, selected notes and files once.
+2. The first Gemini 3.5 Flash-Lite request receives the template, requirements, and user-supplied sources. It returns a complete work, specific gaps, or a request for missing clinical background. Patient facts come from the case only. Missing patient facts cannot trigger RAG.
+3. If the first response requests background, run at most one corpus search. A miss returns the gaps. A hit allows one final Gemini request with the original inputs and the added excerpts. Both passes and the search share a deadline.
+4. Validate and assemble only completed works. Match reported sources to the supplied or retrieved names, convert the result to Lexical, then save it to **Moje prace**. A failed or incomplete request preserves the existing document.
 
-Starting engineering budgets are a 3,000-word generation ceiling, eight outline sections, and 200,000 characters of combined source context. These are provisional implementation defaults, not an asserted academic average. Gemini chooses a target within those bounds. Put budgets, model name, output tokens, and cancellation deadlines in feature constants. Validate the caps and generation latency before release and tune from measurements.
+Starting engineering budgets are a 3,000-word generation ceiling, eight narrative sections, and 200,000 characters of combined source context. Gemini chooses a target within those bounds. Put budgets, model name, output tokens, and cancellation deadlines in feature constants. Validate the caps and generation latency before release and tune from measurements.
 
 Use bounded request lifetimes, explicit provider cancellation, and route duration compatible with the deployed environment. Pending UI uses the existing neutral-loading pattern. A timeout or invalid result retains the user's input and existing work. Persist successful results through the ordinary Cell save flow.
 
@@ -117,8 +118,7 @@ PDF download renders the current editor snapshot and returns it to the browser. 
 Use three views named **Wymagania**, **Plan**, and **Treść**. Combine source selection with the brief so users can prepare a work on one screen. Keep a single primary action at the bottom of each preparation view.
 
 - The header shows **Praca pisemna** and the current save state. Reuse the outer Cell Save/Sync/fullscreen controls. Distinguish a local draft from a successful server save.
-- **Wymagania** collects the course, work type, topic, optional requirements, additional information, and source selection. Selected sources show preparation status and a remove action. **Napisz pracę** generates directly. **Edytuj plan (opcjonalnie)** opens Plan.
-- **Plan** opens with the work type's preset or the saved plan. Users can edit section titles and descriptions, reorder sections, add or remove them, and restore the preset. **Zatwierdź i napisz** uses the displayed plan.
+- **Wymagania** collects the course, work type, topic, optional requirements, additional information, and source selection. Selected sources show preparation status and a remove action. **Napisz pracę** generates directly.
 - Missing source coverage appears in Wymagania and Plan. Users can add sources, change the scope, or retry while keeping their existing document.
 - **Treść** gives most space to the existing Lexical editor and toolbar. Put word count and **Pobierz PDF** below it, with source names in an expandable **Źródła** area. Keep the outline accessible through its view. Generation and manual edits mark the board dirty until Save succeeds.
 - Show pending feedback in the initiating action, prevent repeated submission while it is pending, and retain entered values. Successful stage transitions move focus to the new view heading. Announce errors and save state accessibly.
@@ -140,7 +140,7 @@ The interactive design preview uses illustrative content to exercise brief, outl
 
 1. Open Pracownia AI, add Praca pisemna, enter a topic and optional requirements, and generate from Wymagania. Confirm the work appears in Moje prace.
 2. Exercise corpus-only, selected PDF, selected TXT, and missing/irrelevant source paths. Check uploaded files attach to the originating Cell and preparation states refresh.
-3. Edit section titles/order/descriptions, approve the plan, generate text, and check required topics and source names against the underlying documents.
+3. Generate text from **Wymagania** and check required topics and source names against the underlying documents.
 4. Edit text in Lexical, save the board, reload, and download the current document. Check Polish characters, bold/italic, headings, lists, page breaks, and source names.
 5. Exercise multiple Cells, fullscreen/mobile widths, two-tab Save/Sync conflicts, input changes during generation, source deletion, and entitlement expiry.
 6. Run the repository's type checks, lint, tests, and production build manually, then verify deployed PDF font tracing and live-provider latency.

@@ -223955,7 +223955,8 @@
           "isCorrect": false
         },
         {
-          "option": "samodzielnej zmiany opatrunków i drenażu ran, włączając w to najbliższą rodzinę chorego."
+          "option": "samodzielnej zmiany opatrunków i drenażu ran, włączając w to najbliższą rodzinę chorego.",
+          "isCorrect": false
         }
       ]
     },
@@ -223984,7 +223985,8 @@
           "isCorrect": false
         },
         {
-          "option": "Raz w miesiącu na rutynową kontrolę, niezależnie od objawów."
+          "option": "Raz w miesiącu na rutynową kontrolę, niezależnie od objawów.",
+          "isCorrect": false
         }
       ]
     },
@@ -224013,7 +224015,8 @@
           "isCorrect": true
         },
         {
-          "option": "Raz w roku."
+          "option": "Raz w roku.",
+          "isCorrect": false
         }
       ]
     },
@@ -224042,7 +224045,8 @@
           "isCorrect": false
         },
         {
-          "option": "Nie ma takiej konieczności, jeśli stan zdrowia jest stabilny."
+          "option": "Nie ma takiej konieczności, jeśli stan zdrowia jest stabilny.",
+          "isCorrect": false
         }
       ]
     },
@@ -224071,7 +224075,8 @@
           "isCorrect": false
         },
         {
-          "option": "Surowe jaja, ryby wędzone, mięso smażone, warzywa surowe."
+          "option": "Surowe jaja, ryby wędzone, mięso smażone, warzywa surowe.",
+          "isCorrect": false
         }
       ]
     },
@@ -224100,7 +224105,8 @@
           "isCorrect": false
         },
         {
-          "option": "Gotowane zupy, warzywa na parze, chude mięso drobiowe, kasze gotowane."
+          "option": "Gotowane zupy, warzywa na parze, chude mięso drobiowe, kasze gotowane.",
+          "isCorrect": false
         }
       ]
     },
@@ -224129,7 +224135,8 @@
           "isCorrect": true
         },
         {
-          "option": "Unikanie warzyw i owoców bogatych w błonnik, zastępując je produktami wysoko przetworzonymi."
+          "option": "Unikanie warzyw i owoców bogatych w błonnik, zastępując je produktami wysoko przetworzonymi.",
+          "isCorrect": false
         }
       ]
     },
@@ -224158,7 +224165,8 @@
           "isCorrect": false
         },
         {
-          "option": "Wodę mineralną, herbatę ziołową, sucharki, chrupki ryżowe."
+          "option": "Wodę mineralną, herbatę ziołową, sucharki, chrupki ryżowe.",
+          "isCorrect": false
         }
       ]
     },
@@ -224187,7 +224195,8 @@
           "isCorrect": false
         },
         {
-          "option": "Od 30 do 50 SPF."
+          "option": "Od 30 do 50 SPF.",
+          "isCorrect": false
         }
       ]
     },
@@ -224306,7 +224315,8 @@
           "isCorrect": false
         },
         {
-          "option": "Jest badaniem przesiewowym dla wszystkich pacjentów z podejrzeniem chorób krwiotwórczych."
+          "option": "Jest badaniem przesiewowym dla wszystkich pacjentów z podejrzeniem chorób krwiotwórczych.",
+          "isCorrect": false
         }
       ]
     },
@@ -224335,7 +224345,8 @@
           "isCorrect": true
         },
         {
-          "option": "Strukturę zrębu szpiku kostnego."
+          "option": "Strukturę zrębu szpiku kostnego.",
+          "isCorrect": false
         }
       ]
     },
@@ -224364,7 +224375,8 @@
           "isCorrect": false
         },
         {
-          "option": "Z mostka."
+          "option": "Z mostka.",
+          "isCorrect": false
         }
       ]
     },
@@ -224393,7 +224405,8 @@
           "isCorrect": true
         },
         {
-          "option": "Jest intensywny i długotrwały."
+          "option": "Jest intensywny i długotrwały.",
+          "isCorrect": false
         }
       ]
     },
@@ -224422,7 +224435,8 @@
           "isCorrect": false
         },
         {
-          "option": "Na pobraniu fragmentu szpiku kostnego w celu oceny jedynie zawartości tłuszczu."
+          "option": "Na pobraniu fragmentu szpiku kostnego w celu oceny jedynie zawartości tłuszczu.",
+          "isCorrect": false
         }
       ]
     },
@@ -224451,7 +224465,8 @@
           "isCorrect": false
         },
         {
-          "option": "Do momentu ustąpienia znieczulenia miejscowego, zwykle około 30 minut."
+          "option": "Do momentu ustąpienia znieczulenia miejscowego, zwykle około 30 minut.",
+          "isCorrect": false
         }
       ]
     },
@@ -224480,7 +224495,8 @@
           "isCorrect": true
         },
         {
-          "option": "Opaskę uciskową na ramię."
+          "option": "Opaskę uciskową na ramię.",
+          "isCorrect": false
         }
       ]
     },
@@ -224509,7 +224525,8 @@
           "isCorrect": true
         },
         {
-          "option": "Służy wyłącznie do monitorowania odpowiedzi na leczenie."
+          "option": "Służy wyłącznie do monitorowania odpowiedzi na leczenie.",
+          "isCorrect": false
         }
       ]
     },
@@ -224538,7 +224555,8 @@
           "isCorrect": false
         },
         {
-          "option": "Krew z żyły udowej."
+          "option": "Krew z żyły udowej.",
+          "isCorrect": false
         }
       ]
     },
@@ -224567,7 +224585,8 @@
           "isCorrect": false
         },
         {
-          "option": "Do badania elektrolitów i enzymów wątrobowych."
+          "option": "Do badania elektrolitów i enzymów wątrobowych.",
+          "isCorrect": false
         }
       ]
     },
@@ -224596,7 +224615,8 @@
           "isCorrect": false
         },
         {
-          "option": "Zawsze wymaga pozostania na czczo przez co najmniej 12 godzin."
+          "option": "Zawsze wymaga pozostania na czczo przez co najmniej 12 godzin.",
+          "isCorrect": false
         }
       ]
     },
@@ -224625,7 +224645,8 @@
           "isCorrect": true
         },
         {
-          "option": "Do diagnozowania infekcji wirusowych i bakteryjnych węzłów chłonnych."
+          "option": "Do diagnozowania infekcji wirusowych i bakteryjnych węzłów chłonnych.",
+          "isCorrect": false
         }
       ]
     },
@@ -224654,7 +224675,8 @@
           "isCorrect": false
         },
         {
-          "option": "Wymaga hospitalizacji tylko w przypadku podejrzenia złośliwości."
+          "option": "Wymaga hospitalizacji tylko w przypadku podejrzenia złośliwości.",
+          "isCorrect": false
         }
       ]
     },
@@ -224713,7 +224735,8 @@
           "isCorrect": true
         },
         {
-          "option": "Rodzajem biopsji służącej do pobierania próbek tkanek z podejrzanych zmian."
+          "option": "Rodzajem biopsji służącej do pobierania próbek tkanek z podejrzanych zmian.",
+          "isCorrect": false
         }
       ]
     },
@@ -224742,7 +224765,8 @@
           "isCorrect": false
         },
         {
-          "option": "Głównie do oceny unaczynienia narządów wewnętrznych."
+          "option": "Głównie do oceny unaczynienia narządów wewnętrznych.",
+          "isCorrect": false
         }
       ]
     },
@@ -224771,7 +224795,8 @@
           "isCorrect": false
         },
         {
-          "option": "2 godziny."
+          "option": "2 godziny.",
+          "isCorrect": false
         }
       ]
     },
@@ -224830,7 +224855,8 @@
           "isCorrect": true
         },
         {
-          "option": "Nie ma to żadnego znaczenia dla wyników badania."
+          "option": "Nie ma to żadnego znaczenia dla wyników badania.",
+          "isCorrect": false
         }
       ]
     },
@@ -224859,7 +224885,8 @@
           "isCorrect": false
         },
         {
-          "option": "Fosforan amonowo-magnezowy (struwit), odpowiedzialny za większość nawrotów."
+          "option": "Fosforan amonowo-magnezowy (struwit), odpowiedzialny za większość nawrotów.",
+          "isCorrect": false
         }
       ]
     },
@@ -224918,7 +224945,8 @@
           "isCorrect": false
         },
         {
-          "option": "Zwiększone wydalanie magnezu."
+          "option": "Zwiększone wydalanie magnezu.",
+          "isCorrect": false
         }
       ]
     },
@@ -224947,7 +224975,8 @@
           "isCorrect": true
         },
         {
-          "option": "Częste spożywanie owoców cytrusowych i suplementacja witaminy C."
+          "option": "Częste spożywanie owoców cytrusowych i suplementacja witaminy C.",
+          "isCorrect": false
         }
       ]
     },
@@ -224976,7 +225005,8 @@
           "isCorrect": false
         },
         {
-          "option": "Infekcje dróg moczowych bakteriami ureazododatnymi."
+          "option": "Infekcje dróg moczowych bakteriami ureazododatnymi.",
+          "isCorrect": false
         }
       ]
     },
@@ -225005,7 +225035,8 @@
           "isCorrect": false
         },
         {
-          "option": "Nadmierne spożycie wapnia w diecie."
+          "option": "Nadmierne spożycie wapnia w diecie.",
+          "isCorrect": false
         }
       ]
     },
@@ -225034,7 +225065,8 @@
           "isCorrect": true
         },
         {
-          "option": "Bezpośrednio tworzą kryształy fosforanu amonowo-magnezowego."
+          "option": "Bezpośrednio tworzą kryształy fosforanu amonowo-magnezowego.",
+          "isCorrect": false
         }
       ]
     },
@@ -225093,7 +225125,8 @@
           "isCorrect": false
         },
         {
-          "option": "Ból w klatce piersiowej promieniujący do lewego ramienia i duszność."
+          "option": "Ból w klatce piersiowej promieniujący do lewego ramienia i duszność.",
+          "isCorrect": false
         }
       ]
     },
@@ -225122,7 +225155,8 @@
           "isCorrect": false
         },
         {
-          "option": "W prawym podżebrzu, promieniując do prawej łopatki."
+          "option": "W prawym podżebrzu, promieniując do prawej łopatki.",
+          "isCorrect": false
         }
       ]
     },
@@ -225181,7 +225215,8 @@
           "isCorrect": true
         },
         {
-          "option": "Ból jest odczuwalny tylko podczas oddawania moczu."
+          "option": "Ból jest odczuwalny tylko podczas oddawania moczu.",
+          "isCorrect": false
         }
       ]
     },
@@ -225210,7 +225245,8 @@
           "isCorrect": false
         },
         {
-          "option": "Żółtaczka i powiększenie wątroby."
+          "option": "Żółtaczka i powiększenie wątroby.",
+          "isCorrect": false
         }
       ]
     },
@@ -225239,7 +225275,8 @@
           "isCorrect": false
         },
         {
-          "option": "Jako jednorodna, anechogeniczna przestrzeń."
+          "option": "Jako jednorodna, anechogeniczna przestrzeń.",
+          "isCorrect": false
         }
       ]
     },
@@ -225298,7 +225335,8 @@
           "isCorrect": false
         },
         {
-          "option": "Zbudowane ze struwitu (często słabo cieniujące, ale kwas moczowy jest niecieniujący)."
+          "option": "Zbudowane ze struwitu (często słabo cieniujące, ale kwas moczowy jest niecieniujący).",
+          "isCorrect": false
         }
       ]
     },
@@ -225327,7 +225365,8 @@
           "isCorrect": false
         },
         {
-          "option": "Około 5%."
+          "option": "Około 5%.",
+          "isCorrect": false
         }
       ]
     },
@@ -225386,7 +225425,8 @@
           "isCorrect": false
         },
         {
-          "option": "Po pierwszym epizodzie kolki nerkowej, niezależnie od innych czynników."
+          "option": "Po pierwszym epizodzie kolki nerkowej, niezależnie od innych czynników.",
+          "isCorrect": false
         }
       ]
     },
@@ -225415,7 +225455,8 @@
           "isCorrect": false
         },
         {
-          "option": "Na długotrwałej profilaktyce i zmianie diety."
+          "option": "Na długotrwałej profilaktyce i zmianie diety.",
+          "isCorrect": false
         }
       ]
     },
@@ -225444,7 +225485,8 @@
           "isCorrect": false
         },
         {
-          "option": "Opioidowe leki przeciwbólowe i benzodiazepiny."
+          "option": "Opioidowe leki przeciwbólowe i benzodiazepiny.",
+          "isCorrect": false
         }
       ]
     },
@@ -225473,7 +225515,8 @@
           "isCorrect": false
         },
         {
-          "option": "Pacjent, u którego kamień ma średnicę mniejszą niż 6 mm."
+          "option": "Pacjent, u którego kamień ma średnicę mniejszą niż 6 mm.",
+          "isCorrect": false
         }
       ]
     },
@@ -225502,7 +225545,8 @@
           "isCorrect": false
         },
         {
-          "option": "Niewydolność wątroby i trzustki."
+          "option": "Niewydolność wątroby i trzustki.",
+          "isCorrect": false
         }
       ]
     },
@@ -225531,7 +225575,8 @@
           "isCorrect": false
         },
         {
-          "option": "Tylko profilaktyka dietetyczna bez interwencji w przypadku istniejących złogów."
+          "option": "Tylko profilaktyka dietetyczna bez interwencji w przypadku istniejących złogów.",
+          "isCorrect": false
         }
       ]
     },
@@ -225560,7 +225605,8 @@
           "isCorrect": false
         },
         {
-          "option": "Są poddawane litotrypsji falami wstrząsowymi (ESWL) w pierwszej kolejności."
+          "option": "Są poddawane litotrypsji falami wstrząsowymi (ESWL) w pierwszej kolejności.",
+          "isCorrect": false
         }
       ]
     },
@@ -225589,7 +225635,8 @@
           "isCorrect": false
         },
         {
-          "option": "Tylko obserwacja i leczenie objawowe."
+          "option": "Tylko obserwacja i leczenie objawowe.",
+          "isCorrect": false
         }
       ]
     },

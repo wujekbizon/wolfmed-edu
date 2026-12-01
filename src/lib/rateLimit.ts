@@ -9,7 +9,7 @@ interface RateLimitConfig {
 }
 
 const RATE_LIMITS: Record<string, RateLimitConfig> = {
-  'essay:generate': { interval: 24 * 60 * 60 * 1000, maxRequests: 20 },
+  'essay:generate': { interval: 24 * 60 * 60 * 1000, maxRequests: 15 },
   'essay:download': { interval: 60 * 60 * 1000, maxRequests: 30 },
   'essay:library': { interval: 60 * 60 * 1000, maxRequests: 60 },
   'material:prepare': { interval: 60 * 60 * 1000, maxRequests: 5 },

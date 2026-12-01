@@ -24,10 +24,12 @@ export function prepareEssaySections(
     }
     const plans = (section.carePlans ?? []).map((plan, index): EssayPreparedCarePlan => {
       const prefix = multiplePatients ? `Pacjent ${plan.patient} · ` : ''
+      const completedEvidence = [plan.completedInterventionsEvidence, plan.completedInterventions]
+        .find((excerpt) => hasEssayCaseEvidence(excerpt, caseRecords))
       return {
         ...plan,
         title: prefix + (plan.title || `${problemLabel} ${index + 1}`),
-        completedInterventions: hasEssayCaseEvidence(plan.completedInterventions, caseRecords) ? plan.completedInterventions : '',
+        completedInterventions: completedEvidence ?? '',
         evaluation: plan.evaluation && hasEssayCaseEvidence(plan.evaluationEvidence, caseRecords)
           ? plan.evaluation
           : 'Brak udokumentowanych danych do oceny.',

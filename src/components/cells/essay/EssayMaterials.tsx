@@ -47,7 +47,7 @@ export default function EssayMaterials({ brief, onChange, visible }: EssayMateri
   return (
     <section className="min-w-0 space-y-4 wrap-anywhere" aria-label="Źródła pracy">
       <h3 className="font-semibold text-zinc-800">Materiały i notatki do pracy</h3>
-      <div className="flex flex-wrap items-center gap-2 rounded-xl bg-linear-to-br from-zinc-800 to-zinc-950 p-4 text-sm text-white"><BookOpen className="size-4 shrink-0 text-rose-300" />Baza wiedzy Wolfmed<span className="ml-auto text-xs text-rose-200">Uwzględniona</span></div>
+      <div className="flex flex-wrap items-center gap-2 rounded-xl bg-linear-to-br from-zinc-800 to-zinc-950 p-4 text-sm text-white"><BookOpen className="size-4 shrink-0 text-rose-300" />Baza wiedzy Wolfmed<span className="ml-auto text-xs text-rose-200">W razie potrzeby</span></div>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" size="sm" onClick={() => setOpen(!open)} aria-expanded={open}><FolderOpen className="size-4" />Wybierz materiały i notatki</Button>
       </div>

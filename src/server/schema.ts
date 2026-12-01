@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ESSAY_ATTACHMENT_MAX_BYTES, ESSAY_ATTACHMENT_MAX_FILES, ESSAY_DOCUMENT_CHARS, ESSAY_GUIDE_MODES, ESSAY_MAX_SECTIONS, ESSAY_MAX_SOURCES, ESSAY_MAX_WORDS, ESSAY_PATIENT_COUNTS, ESSAY_REQUIREMENTS_CHARS } from '@/constants/essay'
+import { ESSAY_ATTACHMENT_MAX_BYTES, ESSAY_ATTACHMENT_MAX_FILES, ESSAY_BACKGROUND_AREAS, ESSAY_DOCUMENT_CHARS, ESSAY_MAX_PATIENTS, ESSAY_MAX_SECTIONS, ESSAY_MAX_SOURCES, ESSAY_REQUIREMENTS_CHARS } from '@/constants/essay'
 import { EXTRACTABLE_MIME_TYPES } from '@/constants/materialPreparation'
 import { safeJsonParse } from '@/helpers/safeJsonParse'
 
@@ -445,32 +445,18 @@ export const EssayAttachmentsSchema = z.object({
     .refine((files) => files.length <= ESSAY_ATTACHMENT_MAX_FILES, { error: `Wybierz do ${ESSAY_ATTACHMENT_MAX_FILES} plików.`, abort: true })
     .refine((files) => files.reduce((bytes, file) => bytes + file.size, 0) <= ESSAY_ATTACHMENT_MAX_BYTES, 'Załączniki przekraczają łączny limit 1 MB.'),
 })
-export const EssayFormAttachmentIndexSchema = z.object({
-  attachments: z.string().regex(/^\d{1,2}$/, 'Nieprawidłowy wybór formularza.').transform(Number),
-})
-
 export const EssayBriefSchema = z.object({
   course: z.enum(['pielegniarstwo', 'opiekun-medyczny'], { error: 'Wybierz kierunek.' }),
   kind: z.enum(['samoksztalcenie', 'referat', 'esej'], { error: 'Wybierz rodzaj pracy.' }),
   topic: z.string().trim().min(1, 'Podaj temat pracy.').max(300, 'Temat może mieć do 300 znaków.'),
-  requirements: z.string().max(ESSAY_REQUIREMENTS_CHARS, 'Wklej do 25 000 znaków wymagań i opisu przypadku.'),
+  requirements: z.string().max(ESSAY_REQUIREMENTS_CHARS, `Wklej do ${ESSAY_REQUIREMENTS_CHARS.toLocaleString('pl-PL')} znaków wymagań i opisu przypadku.`),
   additional: z.string().max(2000, 'Wpisz do 2000 znaków.'),
   materialIds: z.array(z.uuid()).max(ESSAY_MAX_SOURCES, 'Wybierz do 10 materiałów.'),
   noteIds: z.array(z.uuid()).max(ESSAY_MAX_SOURCES, 'Wybierz do 10 notatek.').default([]),
-  patientCount: z.int().min(1).max(ESSAY_PATIENT_COUNTS.length).optional(),
-  patientGuide: z.enum(ESSAY_GUIDE_MODES).optional(),
 }).refine((brief) => brief.materialIds.length + brief.noteIds.length <= ESSAY_MAX_SOURCES, {
   path: ['materialIds'],
   message: 'Wybierz łącznie do 10 materiałów i notatek.',
 })
-const SectionSchema = z.object({
-  id: z.string().min(1).max(80),
-  title: z.string().trim().min(1, 'Podaj tytuł części.').max(300),
-  description: z.string().max(1000),
-  words: z.number().int().min(0).max(ESSAY_MAX_WORDS),
-})
-export const EssaySectionsSchema = z.array(SectionSchema).max(ESSAY_MAX_SECTIONS, 'Plan może zawierać do 8 części.')
-  .refine((sections) => new Set(sections.map((section) => section.id)).size === sections.length, 'Części muszą mieć różne identyfikatory.')
 export const EssaySourcesSchema = z.array(z.object({
   label: z.string().max(500), origin: z.enum(['corpus', 'note', 'material']),
 })).max(100)
@@ -487,11 +473,12 @@ export const EssayDraftSchema = z.object({
     ...EssayBriefSchema.shape,
     course: z.string().max(80),
     topic: z.string().max(300),
+    // Older board snapshots can contain longer requirements.
+    requirements: z.string().max(25_000),
   }).refine((brief) => brief.materialIds.length + brief.noteIds.length <= ESSAY_MAX_SOURCES, {
     path: ['materialIds'],
     message: 'Wybierz łącznie do 10 materiałów i notatek.',
   }),
-  sections: EssaySectionsSchema,
   editorContent: z.string().max(ESSAY_DOCUMENT_CHARS),
   documentId: z.string().max(80),
   savedInLibrary: z.boolean().optional(),
@@ -520,37 +507,48 @@ export const EssaySourceSelectionSchema = z.object({
 export const EssayMaterialStatusIdsSchema = EssaySourceSelectionSchema.shape.materialIds.min(1)
 
 const EssayPatientPlanSchema = z.object({
-  patient: z.int().min(1).max(ESSAY_PATIENT_COUNTS.length),
+  patient: z.int().min(1).max(ESSAY_MAX_PATIENTS),
   title: z.string().trim().max(200).optional(),
   diagnosis: z.string().trim().min(1).max(1500),
   goal: z.string().trim().min(1).max(1500),
   plannedInterventions: z.string().trim().min(1).max(2500),
   completedInterventions: z.string().max(2500).default(''),
+  completedInterventionsEvidence: z.string().max(2500).optional(),
   evaluation: z.string().max(1500).default(''),
   evaluationEvidence: z.string().max(1200).optional(),
 })
 const EssayTableSchema = z.array(z.array(z.string().max(1500)).min(1).max(8)).min(2).max(30)
+const EssayCarePlansSchema = z.array(EssayPatientPlanSchema).max(12)
 const EssayTextSectionSchema = z.object({
-  id: z.string().max(80).optional(),
   title: z.string().trim().min(1).max(300),
   paragraphs: z.array(z.string().trim().min(1).max(12_000)).max(30).default([]),
   tables: z.union([
     z.array(EssayTableSchema).max(4),
     EssayTableSchema.transform((rows) => [rows]),
   ]).optional(),
-  carePlans: z.array(EssayPatientPlanSchema).max(12).optional(),
+  carePlans: EssayCarePlansSchema.optional(),
 })
 export const EssayTextResponse = z.object({
   status: z.enum(['ready', 'no_source']),
   gaps: z.array(z.string().min(1).max(1000)).max(20),
   usedSources: EssaySourcesSchema.default([]),
   usedPastedCase: z.boolean().optional(),
-  usedExampleProfiles: z.boolean().optional(),
   cover: EssayCoverSchema.optional(),
   formAnswers: z.record(z.string(), z.string().max(1500)).optional(),
   formTables: z.record(z.string(), z.array(z.array(z.string().max(1500)).min(1).max(8)).max(30)).optional(),
   sections: z.array(EssayTextSectionSchema).max(ESSAY_MAX_SECTIONS),
 })
+export const EssayGuideTextResponse = EssayTextResponse.extend({
+  sections: z.array(EssayTextSectionSchema.omit({ carePlans: true })).max(ESSAY_MAX_SECTIONS),
+  carePlans: EssayCarePlansSchema,
+})
+const essayInitialResponseFields = {
+  status: z.enum(['ready', 'no_source', 'needs_background']),
+  searchTopic: z.string().trim().optional(),
+  backgroundArea: z.enum(Object.keys(ESSAY_BACKGROUND_AREAS) as (keyof typeof ESSAY_BACKGROUND_AREAS)[]).optional(),
+}
+export const EssayInitialResponse = EssayTextResponse.extend(essayInitialResponseFields)
+export const EssayGuideInitialResponse = EssayGuideTextResponse.extend(essayInitialResponseFields)
 
 export const CellSchema = z.object({
   id: z.string(),

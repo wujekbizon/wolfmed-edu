@@ -22,14 +22,7 @@ export default function EssayBriefFields({ brief, onChange, state, disabled, id 
         </div>
         <div>
           <Label htmlFor={`${id}-kind`} label="Rodzaj pracy" />
-          <DropdownSelect id={`${id}-kind`} options={brief.kind === 'esej' ? [...ESSAY_KINDS, { value: 'esej', label: 'Esej (zapisany szkic)' }] : ESSAY_KINDS} value={brief.kind} onSelect={(kind) => {
-            if (kind === 'samoksztalcenie') {
-              onChange({ ...brief, kind })
-            } else {
-              const { patientCount, patientGuide, ...rest } = brief
-              onChange({ ...rest, kind })
-            }
-          }} ariaLabel="Rodzaj pracy" disabled={disabled} />
+          <DropdownSelect id={`${id}-kind`} options={brief.kind === 'esej' ? [...ESSAY_KINDS, { value: 'esej', label: 'Esej (zapisany szkic)' }] : ESSAY_KINDS} value={brief.kind} onSelect={(kind) => onChange({ ...brief, kind })} ariaLabel="Rodzaj pracy" disabled={disabled} />
           <FieldError collapseEmpty name="kind" formState={state} />
         </div>
       </div>

@@ -29,7 +29,6 @@ export type RetrievalMode =
   // The student named a specific note or material. It is the primary source and
   // the corpus is not consulted.
   | 'explicit_resource'
-  | 'canonical_with_explicit_resources'
 
 export interface RetrieveContextOptions {
   userId: string
@@ -40,10 +39,12 @@ export interface RetrieveContextOptions {
   mode: RetrievalMode
   // Model policy is only for canonical-only generators with an explicit no_source result.
   corpusRelevance?: CorpusRelevance
-  // Mixed IDs for explicit_resource; material IDs for canonical_with_explicit_resources.
+  // Mixed IDs for explicit_resource unless named note IDs are supplied.
   attachmentSourceIds?: string[]
   attachmentNoteIds?: string[]
   limit?: number
+  signal?: AbortSignal
+  strictCorpus?: boolean
 }
 
 export type CorpusRelevance = 'distance' | 'model'

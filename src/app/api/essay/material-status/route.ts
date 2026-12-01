@@ -19,8 +19,7 @@ export async function GET(request: Request) {
       return Response.json({ message: 'Wymagany jest dostęp do kursu.' }, { status: 403, headers })
     }
     return Response.json(await getEssayMaterialSummaries(userId, ids.data), { headers })
-  } catch (error) {
-    console.error('[essay] Material status refresh failed', error)
+  } catch {
     return Response.json({ message: 'Nie udało się odświeżyć stanu materiałów.' }, { status: 500, headers })
   }
 }

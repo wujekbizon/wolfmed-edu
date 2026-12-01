@@ -1,58 +1,26 @@
 import 'server-only'
 import { GoogleGenAI } from '@google/genai'
-import { GoogleAuth } from 'google-auth-library'
+// Match the Google Auth version used by GenAI's authClient type.
+import { GoogleAuth, type JWT } from 'google-auth-library-vertex'
+import { createVertexServiceAccountClient } from '@/helpers/createVertexServiceAccountClient'
 
-// Single source of truth for the Vertex AI project + region. `||` (not `??`) so
-// an EMPTY env var — e.g. a `GOOGLE_CLOUD_PROJECT=` line copied from .env.example
-// — falls back to the default instead of yielding "" and breaking auth.
+// Empty values copied from .env.example should use the defaults.
 export const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT || 'project-9d10f80c-d5df-459f-8d8'
 export const LOCATION = process.env.GOOGLE_CLOUD_LOCATION || 'europe-west3'
 
 const SCOPES = ['https://www.googleapis.com/auth/cloud-platform']
 
-type ServiceAccountCredentials = { client_email: string; private_key: string }
-
-// Vertex AI RAG Engine is IAM-gated (OAuth2 only — no API-key path). Locally we
-// rely on ADC from the gcloud login. On serverless hosts (Vercel) there is no
-// metadata server, so we feed ADC an explicit service-account key supplied via
-// GOOGLE_SERVICE_ACCOUNT_KEY (base64-encoded JSON preferred — the raw JSON's
-// private_key newlines get mangled by most env-var stores). Returns undefined
-// when unset so GoogleAuth transparently falls back to ADC.
-let cachedCredentials: ServiceAccountCredentials | null | undefined
-function getCredentials(): ServiceAccountCredentials | undefined {
-  if (cachedCredentials !== undefined) return cachedCredentials ?? undefined
-
-  const raw = process.env.GOOGLE_SERVICE_ACCOUNT_KEY?.trim()
-  if (!raw) {
-    cachedCredentials = null
-    return undefined
+let serviceAccountClient: JWT | null | undefined
+function getServiceAccountClient(): JWT | null {
+  if (serviceAccountClient === undefined) {
+    serviceAccountClient = createVertexServiceAccountClient(SCOPES)
   }
-
-  try {
-    const json = raw.startsWith('{') ? raw : Buffer.from(raw, 'base64').toString('utf-8')
-    const parsed = JSON.parse(json)
-    if (!parsed.client_email || !parsed.private_key) {
-      throw new Error('missing client_email or private_key')
-    }
-    cachedCredentials = {
-      client_email: parsed.client_email,
-      private_key: parsed.private_key,
-    }
-    return cachedCredentials
-  } catch (error) {
-    console.error('Failed to parse GOOGLE_SERVICE_ACCOUNT_KEY:', error)
-    cachedCredentials = null
-    return undefined
-  }
+  return serviceAccountClient
 }
 
-// Build GoogleAuth options, omitting `credentials` entirely when running on ADC
-// (exactOptionalPropertyTypes forbids passing an explicit `undefined`).
 function buildAuthOptions() {
-  const credentials = getCredentials()
-  return credentials
-    ? { scopes: SCOPES, projectId: PROJECT_ID, credentials }
-    : { scopes: SCOPES, projectId: PROJECT_ID }
+  const authClient = getServiceAccountClient()
+  return { scopes: SCOPES, projectId: PROJECT_ID, ...(authClient ? { authClient } : {}) }
 }
 
 let auth: GoogleAuth | null = null
@@ -72,20 +40,16 @@ export async function getAccessToken(): Promise<string> {
   return tokenResponse.token
 }
 
-// Shared @google/genai client in Vertex mode. Only attach googleAuthOptions when
-// a service-account key is actually present; otherwise pass nothing and let the
-// SDK use ADC (matches the original working setup exactly).
 export function getGoogleAI(model?: string): GoogleGenAI {
-  const credentials = getCredentials()
+  const googleAuthOptions = buildAuthOptions()
   return new GoogleGenAI({
     vertexai: true,
     project: PROJECT_ID,
     location: model === 'gemini-3.5-flash-lite' ? 'global' : LOCATION,
-    ...(credentials ? { googleAuthOptions: { scopes: SCOPES, projectId: PROJECT_ID, credentials } } : {}),
+    ...(googleAuthOptions.authClient ? { googleAuthOptions } : {}),
   })
 }
 
-// Small helper so every REST call to Vertex AI doesn't repeat auth boilerplate.
 export async function vertexFetch(path: string, options: RequestInit = {}) {
   const token = await getAccessToken()
   const url = `https://${LOCATION}-aiplatform.googleapis.com/v1/${path}`
@@ -104,8 +68,6 @@ export async function vertexFetch(path: string, options: RequestInit = {}) {
   return res.json()
 }
 
-// Vertex AI RAG Engine file upload uses a *different* base path (upload/v1, not
-// v1) and requires a multipart body (metadata JSON part + raw file bytes part).
 export async function vertexUploadFetch(
   path: string,
   metadata: Record<string, unknown>,

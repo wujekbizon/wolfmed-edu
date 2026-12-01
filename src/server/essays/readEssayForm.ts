@@ -1,19 +1,17 @@
 import 'server-only'
 import { z } from 'zod'
 import { ESSAY_ATTACHMENT_FIELD, ESSAY_CONTEXT_CHARS, ESSAY_MAX_FORM_FIELDS } from '@/constants/essay'
-import { EssayAttachmentsSchema, EssayFormAttachmentIndexSchema } from '@/server/schema'
+import { EssayAttachmentsSchema } from '@/server/schema'
 import { essayAttachmentLabel } from '@/helpers/essayAttachmentLabel'
 import { extractEssayForm } from './extractEssayForm'
 import type { EssayFormTemplate } from '@/types/essayFormTypes'
 
-export async function readEssayForm(entries: FormDataEntryValue[], selection: FormDataEntryValue | null): Promise<EssayFormTemplate | undefined> {
-  if (selection === null) return undefined
-  const index = EssayFormAttachmentIndexSchema.parse({ attachments: selection }).attachments
+export async function readEssayForm(entries: FormDataEntryValue[]): Promise<EssayFormTemplate | undefined> {
   const { attachments } = EssayAttachmentsSchema.parse({ attachments: entries })
+  const index = attachments.findIndex(({ name }) => /^nowy przewodnik(?: \(\d+\))?\.docx$/iu.test(name))
   const file = attachments[index]
+  if (!file) return undefined
   const fail = (message: string) => new z.ZodError([{ code: 'custom', path: [ESSAY_ATTACHMENT_FIELD], message }])
-  if (!file) throw fail('Nie znaleziono wybranego formularza w załącznikach.')
-  if (!/\.docx$/i.test(file.name)) throw fail('Wybierz formularz w formacie DOCX.')
 
   let form: EssayFormTemplate
   try {

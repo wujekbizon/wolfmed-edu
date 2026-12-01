@@ -12,29 +12,22 @@ export function assembleEssayForm(
 ): { sections: EssayDocumentSection[]; gaps: string[] } {
   const fields = new Map(form.fields.map((field) => [field.id, field]))
   const repeatTables = new Map(form.repeatTables.map((table) => [table.id, table]))
-  const gaps: string[] = []
+  const fieldValues = new Map<string, string>()
   for (const field of form.fields) {
-    if (field.privateField) continue
     const answer = answers?.[field.id]?.trim()
-    if (!answer) { gaps.push(field.label); continue }
-    if (!field.options?.length || answer === missingData) continue
+    if (field.privateField || !answer) continue
     const choices = field.multiple ? answer.split(';').map((item) => item.trim()) : [answer]
-    if (choices.some((choice) => !field.options?.includes(choice))) gaps.push(field.label)
+    if (field.options?.length && choices.some((choice) => !field.options?.includes(choice))) continue
+    fieldValues.set(field.id, answer)
   }
-  for (const { id, headers } of form.repeatTables) {
-    const rows = tableAnswers?.[id]
-    if (!rows || rows.some((row) => row.length !== headers.length)) gaps.push(headers.join(' / '))
-  }
-  if (form.blocks.some(({ kind }) => kind === 'care') && !carePlans.length) gaps.push('Diagnozy i plan opieki')
-  if (gaps.length) {
-    const rest = gaps.length > 5 ? ` i ${gaps.length - 5} dalszych` : ''
+  if (form.blocks.some(({ kind }) => kind === 'care') && !carePlans.length) {
     return {
       sections: [],
-      gaps: [`Nie uzupełniono poprawnie formularza „${form.title}”. Sprawdź pola: ${gaps.slice(0, 5).join(', ')}${rest}.`],
+      gaps: [`Nie uzupełniono poprawnie formularza „${form.title}”. Brakuje wymaganego planu opieki.`],
     }
   }
 
-  const value = (id: string) => fields.get(id)?.privateField ? '' : answers?.[id]?.trim() || missingData
+  const value = (id: string) => fields.get(id)?.privateField ? '' : fieldValues.get(id) ?? missingData
   const sections: EssayDocumentSection[] = [{ title: form.title, paragraphs: [] }]
   for (const block of form.blocks) {
     switch (block.kind) {
@@ -70,11 +63,13 @@ export function assembleEssayForm(
         break
       case 'repeat': {
         const { headers } = repeatTables.get(block.id)!
-        const rows = tableAnswers![block.id]!
+        const rows = (tableAnswers?.[block.id] ?? []).filter((row) => row.length === headers.length)
+        const values = rows.length ? rows : [headers.map(() => '')]
         sections.push({
           title: '',
           paragraphs: [],
-          tables: [[headers, ...(rows.length ? rows.map((row) => row.map((cell) => cell.trim() || missingData)) : [headers.map(() => missingData)])]],
+          tables: [[headers, ...values.map((row) => row.map((cell, index) =>
+            cell.trim() || (/^uwagi$/iu.test(headers[index]!.trim()) ? '' : missingData)))]],
         })
         break
       }
