@@ -11,6 +11,7 @@ import LoadingIcon from "../icons/LoadingIcon"
 export default function SaveCellsButton() {
     const {
         order,
+        ownerId,
         data,
         serverVersion,
         revision,
@@ -61,6 +62,7 @@ export default function SaveCellsButton() {
     return (
         <>
             <form action={action} onSubmit={() => setSaving(true)}>
+                <input type="hidden" name="ownerId" value={ownerId ?? ''} />
                 <input
                     type="hidden"
                     name="order"

@@ -7,12 +7,15 @@ import type { ContextChunk, CorpusRelevance } from '@/types/retrievalTypes'
 export async function readCorpus(
   query: string,
   topK: number,
-  relevance: CorpusRelevance
+  relevance: CorpusRelevance,
+  strict = false,
+  signal?: AbortSignal,
 ): Promise<ContextChunk[]> {
   try {
+    const timeout = signal || relevance === 'model' || strict ? AbortSignal.timeout(RAG_CANDIDATE_TIMEOUT_MS) : undefined
     const contexts = await retrieveContexts(query, {
       topK,
-      ...(relevance === 'model' ? { signal: AbortSignal.timeout(RAG_CANDIDATE_TIMEOUT_MS) } : {}),
+      ...(timeout ? { signal: signal ? AbortSignal.any([signal, timeout]) : timeout } : {}),
     })
     const candidates: ContextChunk[] = contexts
       .filter((context) => context.text.trim().length > 0)
@@ -35,7 +38,7 @@ export async function readCorpus(
     return chunks
   } catch (error) {
     console.error('[retrieval] Corpus search failed:', error)
-    if (relevance === 'model') {
+    if (relevance === 'model' || strict || signal?.aborted) {
       throw new Error('Baza wiedzy jest chwilowo niedostępna. Spróbuj ponownie za chwilę.')
     }
     return []

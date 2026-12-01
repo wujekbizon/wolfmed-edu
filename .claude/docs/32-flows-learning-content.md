@@ -1,5 +1,15 @@
 # Business Flow: Learning Content (Notes, Materials, Flashcards, Mind Maps, Procedures, Planner)
 
+## Praca pisemna Cell
+
+Premium access for `pielegniarstwo` or `opiekun-medyczny` enables the essay Cell in Pracownia AI. Users can generate from Wymagania or edit and reorder the template in the optional Plan view. Treść opens the existing Lexical editor. The brief, plan, sources, and document use the existing versioned Cell Save/Sync flow.
+
+`generateEssayAction` makes one topic search through `retrieveContext` using `canonical_with_explicit_resources`. The shared attachment reader adds the full text of every selected owned note and prepared file. One Gemini request receives the requirements, template, plan when supplied, and source text. No usable source text returns a gap before Gemini. The server checks the output and matches corpus source names to the retrieved sources. Gap results retain existing text. The client discards late results when the initiating Cell changed.
+
+PDF/TXT source files reuse the material uploader. `prepareEssayMaterialAction` retries owned sources with course-specific Premium authorization. Preparation claims use existing status/timestamp columns, TXT decodes as UTF-8, and previously extracted text is reused during indexing retries. `downloadEssayPdfAction` renders the current Lexical snapshot with source names through `@react-pdf/renderer` and returns a browser download.
+
+Successful generation automatically inserts a work in `wolfmed_written_works` under its generated document ID. Regeneration gets a new ID. Biblioteka → Moje prace lists owned summaries from the server. Opening a work fetches the full Lexical document on the server and displays it in the shared material-style modal. Editing updates the same owned row and PDF export uses the current editor content. Deleting a Cell preserves its library work. Apply the Drizzle schema to the target database before testing. [Implementation and manual verification](./50-written-work-feature-plan.md)
+
 [← Back to index](./README.md)
 
 ---
@@ -25,17 +35,11 @@
 
 ## Flow 2 — User uploads a study material
 
-Two-phase upload: the file bytes go through UploadThing's own route; this action persists the database record and enforces the storage quota. Quota is actually checked **twice** — UploadThing's own upload middleware rejects an over-quota upload before the file finishes transferring, and this action's DB transaction (step 4 below) is the authoritative second check; see [`14-api-routes.md`](./14-api-routes.md) → `/api/uploadthing` for the first gate.
-
-1. Client uploads the file via the UploadThing widget (`UploadMaterialModal` → `UploadMaterialForm`), which hits `POST /api/uploadthing` directly (`src/app/api/uploadthing/route.ts` → `ourFileRouter`) — bytes never pass through a Server Action.
-2. Once UploadThing returns the file's `key`/`url`, the client calls `uploadMaterialAction` (`src/actions/materials.ts:77`) with the file's metadata (`title`, `key`, `fileUrl`, `type`, `category`, `size`).
-3. Rate-limited (`material:upload`, 5/hour), validated (`MaterialsSchema`).
-4. Inside a DB transaction:
-   - Ensures a `userLimits` row exists (creates one with the default 20 MB cap if this is the user's first upload).
-   - **Enforces the storage quota inside the transaction**: if `currentUsage + newFileSize > currentLimit`, throws — and the `catch` block explicitly calls `utapi.deleteFiles([key])` to clean up the orphaned UploadThing file rather than leaving storage consumed for a DB row that was never created.
-   - Inserts the `materials` row. **Storage is sold with every plan** (per root `CLAUDE.md`'s cost boundary) — so `indexStatus` is only forced to `UNINDEXED_STATUS` for non-premium users; premium uploads default to `pending`.
-   - Atomically increments `userLimits.storageUsed`.
-5. **Indexing, premium only**: `after(() => syncMaterialChunks(userId, materialId))` — reading the file (PDF text extraction, a model call measured in seconds) runs **after** the response, so the upload itself never blocks on it. The file is usable immediately; it becomes searchable once extraction finishes. If the serverless function is torn down mid-`after()`-call, the `library-index` cron backstop (see [`14-api-routes.md`](./14-api-routes.md)) picks up any material still `pending`/`failed` on its next run.
+1. The widget uploads bytes through UploadThing. Middleware authenticates the uploader and checks whether their storage quota is full.
+2. The server callback issues a signed receipt for the uploader and the verified file details. It expires after 30 minutes. The signing key is derived from the server's existing `UPLOADTHING_TOKEN`.
+3. **Zapisz materiał** sends the receipt and category to `uploadMaterialAction`. The action validates the form, verifies the receipt against the current user, and applies the upload rate limit.
+4. One transaction inserts the material and charges its size within the quota. Repeated saves return the existing material for that owner without charging it twice. A rejected save can leave an unattached file in UploadThing.
+5. A new premium material queues indexing after the response. The library cron retries stalled indexing. Basic uploads are stored as `not_indexed`.
 
 **No upgrade path for materials, unlike notes**: a basic-plan upload is saved with `indexStatus: 'not_indexed'` (`UNINDEXED_STATUS`), which is a different, terminal status from `pending`/`failed` — the cron backstop above never touches it. There is also no `updateMaterialAction` to re-trigger indexing the way editing a note does (Flow 1 above). A material uploaded before an upgrade to premium stays permanently unsearchable unless deleted and re-uploaded — worth confirming this is the intended policy rather than an oversight (see [`40-testing-guide.md`](./40-testing-guide.md) → TC-8).
 

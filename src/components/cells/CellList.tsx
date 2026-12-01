@@ -6,19 +6,20 @@ import CellListItem from './CellListItem'
 import { useCellsStore } from '@/store/useCellsStore'
 import { useRagStore } from '@/store/useRagStore'
 import { buildRagCellContent } from '@/helpers/buildRagCellContent'
-import type { CellsSnapshot } from '@/helpers/cellsConcurrency'
+import { activateCellsAccount } from '@/helpers/activateCellsAccount'
 import CellsConflictBanner from './CellsConflictBanner'
 import NaukaCellsSkeleton from '@/components/skeletons/NaukaCellsSkeleton'
+import { EssayResourcesContext } from '@/context/EssayResourcesContext'
+import type { CellListProps } from '@/types/cellTypes'
 
 export default function CellList({
   isPremium = false,
   initialCells,
-}: {
-  isPremium?: boolean
-  initialCells: CellsSnapshot | null
-}) {
+  essayResources,
+}: CellListProps) {
   const {
     data,
+    ownerId,
     order,
     insertCellAfter,
     updateCell,
@@ -27,13 +28,18 @@ export default function CellList({
     initializeFromServer,
   } = useCellsStore()
   const { pendingTopic, consumePendingTopic, setPendingAutoSubmitCellId } = useRagStore()
+  const isCurrentAccount = ownerId === essayResources.userId
 
   useEffect(() => {
-    if (hasHydrated && !initialized) initializeFromServer(initialCells)
-  }, [hasHydrated, initialized, initialCells, initializeFromServer])
+    void activateCellsAccount(essayResources.userId)
+  }, [essayResources.userId])
 
   useEffect(() => {
-    if (initialized && pendingTopic) {
+    if (isCurrentAccount && hasHydrated && !initialized) initializeFromServer(initialCells)
+  }, [isCurrentAccount, hasHydrated, initialized, initialCells, initializeFromServer])
+
+  useEffect(() => {
+    if (isCurrentAccount && initialized && pendingTopic) {
       const topic = consumePendingTopic()
       if (!topic) return
       insertCellAfter(null, 'rag')
@@ -47,6 +53,7 @@ export default function CellList({
     }
   }, [
     initialized,
+    isCurrentAccount,
     pendingTopic,
     insertCellAfter,
     updateCell,
@@ -54,18 +61,20 @@ export default function CellList({
     setPendingAutoSubmitCellId,
   ])
 
-  if (!initialized) return <NaukaCellsSkeleton />
+  if (!isCurrentAccount || !initialized) return <NaukaCellsSkeleton />
 
   return (
-    <div className="w-full">
-      <CellsConflictBanner />
-      <AddCell prevCellId={null} isPremium={isPremium} />
-      {order.map((cell) => (
-        <Fragment key={cell}>
-          <CellListItem cell={data[cell]!} isPremium={isPremium} />
-          <AddCell prevCellId={cell} isPremium={isPremium} />
-        </Fragment>
-      ))}
-    </div>
+    <EssayResourcesContext.Provider value={essayResources}>
+      <div className="w-full">
+        <CellsConflictBanner />
+        <AddCell prevCellId={null} isPremium={isPremium} />
+        {order.map((cell) => (
+          <Fragment key={cell}>
+            <CellListItem cell={data[cell]!} isPremium={isPremium} />
+            <AddCell prevCellId={cell} isPremium={isPremium} />
+          </Fragment>
+        ))}
+      </div>
+    </EssayResourcesContext.Provider>
   )
 }

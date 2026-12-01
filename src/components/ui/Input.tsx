@@ -13,6 +13,7 @@ interface Input {
   disabled?: boolean | undefined
   autoComplete?: string | undefined
   accept?: string | undefined
+  multiple?: boolean | undefined
   min?: number | undefined
   max?: number | undefined
   step?: number | string | undefined
@@ -37,6 +38,7 @@ export default function Input({
   id,
   autoComplete,
   accept,
+  multiple,
   min,
   max,
   step,
@@ -62,6 +64,7 @@ export default function Input({
       disabled={disabled}
       autoComplete={autoComplete}
       accept={accept}
+      multiple={multiple}
       min={min}
       max={max}
       step={step}

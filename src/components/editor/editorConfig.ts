@@ -25,6 +25,9 @@ export const editorConfig = {
     quote: 'border-l-4 border-zinc-700 pl-4 my-4 italic',
     code: 'font-mono bg-zinc-800 rounded p-4',
     link: 'text-blue-400 hover:underline',
+    table: 'my-3 w-full table-fixed border-collapse',
+    tableCell: 'border border-zinc-500 p-2 align-top break-words',
+    tableCellHeader: 'bg-zinc-700 font-semibold',
   },
   nodes: [HeadingNode, QuoteNode, ListNode, ListItemNode, LinkNode, CodeNode],
   onError: (error: Error) => {

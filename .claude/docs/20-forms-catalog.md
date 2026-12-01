@@ -70,7 +70,7 @@ Full per-action detail: [`21-server-actions.md`](./21-server-actions.md). This t
 | Note update | `updateNoteContentAction` | `NoteUpdateSchema` (`NoteSchema.partial()`) | `notes` |
 | Note delete | `deleteNoteAction` | `DeleteNoteIdSchema` | `notes` |
 | Board/cells save (`NaukaCellsSection`, `DynamicBoard`) | `saveCellsAction` | `CellSchema` / `UserCellsListSchema` | `userCellsList` |
-| `UploadMaterialModal` | `uploadMaterialAction` | `MaterialsSchema` | `materials` |
+| `UploadMaterialModal` | `uploadMaterialAction` | `SaveMaterialFormSchema` | `materials` |
 | Material delete | `deleteMaterialAction` | `DeleteMaterialIdSchema` | `materials` |
 | Flashcard deck create (generated) | `createGeneratedDeckAction` | `CreateGeneratedDeckSchema` | `flashcardDecks` |
 | Flashcard deck create (empty/manual) | `createEmptyDeckAction` | `DeckNameSchema` | `flashcardDecks` |

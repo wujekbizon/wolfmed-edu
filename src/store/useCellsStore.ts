@@ -12,6 +12,7 @@ interface CellsConflict {
 }
 
 interface CellsState {
+  ownerId: string | null
   loading: boolean
   error: string | null
   order: string[]
@@ -43,6 +44,7 @@ interface CellsState {
 export const useCellsStore = create<CellsState>()(
   persist(
     (set) => ({
+      ownerId: null,
       loading: false,
       error: null,
       order: [],
@@ -214,6 +216,7 @@ export const useCellsStore = create<CellsState>()(
     }),
     {
       name: "cells-storage",
+      skipHydration: true,
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
@@ -237,7 +240,6 @@ export const useCellsStore = create<CellsState>()(
             (order.length > 0 || Object.keys(data).length > 0),
         }
       },
-      onRehydrateStorage: () => (state) => state?.setHasHydrated(true),
     }
   )
 )

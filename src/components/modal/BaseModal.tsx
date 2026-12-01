@@ -2,13 +2,14 @@
 
 import { useEffect } from 'react'
 
-type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
+type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 
 const sizeClasses: Record<ModalSize, string> = {
   sm: 'max-w-sm',
   md: 'max-w-md',
   lg: 'max-w-lg',
   xl: 'max-w-2xl',
+  '2xl': 'max-w-5xl',
 }
 
 const smSizeClasses: Record<ModalSize, string> = {
@@ -16,16 +17,18 @@ const smSizeClasses: Record<ModalSize, string> = {
   md: 'sm:max-w-md',
   lg: 'sm:max-w-lg',
   xl: 'sm:max-w-2xl',
+  '2xl': 'sm:max-w-5xl',
 }
 
 interface BaseModalProps {
   onClose: () => void
   size?: ModalSize
   fullScreenMobile?: boolean
+  className?: string | undefined
   children: React.ReactNode
 }
 
-export default function BaseModal({ onClose, size = 'md', fullScreenMobile, children }: BaseModalProps) {
+export default function BaseModal({ onClose, size = 'md', fullScreenMobile, className, children }: BaseModalProps) {
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -54,7 +57,7 @@ export default function BaseModal({ onClose, size = 'md', fullScreenMobile, chil
 
   return (
     <div className={backdropClass} onClick={onClose}>
-      <div className={containerClass} onClick={(e) => e.stopPropagation()}>
+      <div className={`${containerClass} ${className ?? ''}`} onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
     </div>

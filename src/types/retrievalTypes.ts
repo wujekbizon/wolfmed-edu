@@ -39,12 +39,17 @@ export interface RetrieveContextOptions {
   mode: RetrievalMode
   // Model policy is only for canonical-only generators with an explicit no_source result.
   corpusRelevance?: CorpusRelevance
-  // Required by 'explicit_resource', ignored otherwise.
+  // Mixed IDs for explicit_resource unless named note IDs are supplied.
   attachmentSourceIds?: string[]
+  attachmentNoteIds?: string[]
   limit?: number
+  signal?: AbortSignal
+  strictCorpus?: boolean
 }
 
 export type CorpusRelevance = 'distance' | 'model'
+
+export type ExplicitSourceSelection = { materialIds: string[]; noteIds: string[] }
 
 // A cited source, carrying where it came from. The origin has to survive as far
 // as the UI: labelling chunks for the model but showing the student an

@@ -5,7 +5,7 @@ import { NAUKA_LIBRARY_TABS } from '@/constants/naukaTabs'
 import type { NaukaLibraryProps } from '@/types/naukaLayoutTypes'
 
 export default function NaukaLibrary({ isPremium, active, ...sections }: NaukaLibraryProps) {
-  const options = isPremium ? NAUKA_LIBRARY_TABS : NAUKA_LIBRARY_TABS.slice(0, 3)
+  const options = NAUKA_LIBRARY_TABS.filter(({ id }) => isPremium || id !== 'lectures')
 
   return (
     <div className='space-y-4'>

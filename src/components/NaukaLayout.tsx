@@ -5,7 +5,7 @@ import TabNavigation from '@/components/ui/TabNavigation'
 import TabPanel from '@/components/ui/TabPanel'
 import NaukaLibrary from '@/components/NaukaLibrary'
 import NaukaWolfekWelcome from '@/components/wolfek/NaukaWolfekWelcome'
-import { CellEditorsMountContext } from '@/context/CellEditorsMountContext'
+import { CellEditorsMountContext, CellWorkspaceVisibleContext } from '@/context/CellEditorsMountContext'
 import { NAUKA_TABS, NAUKA_LIBRARY_TABS } from '@/constants/naukaTabs'
 import { useNaukaNavigation } from '@/hooks/useNaukaNavigation'
 import type { NaukaLayoutProps, NaukaTab } from '@/types/naukaLayoutTypes'
@@ -13,7 +13,7 @@ import type { NaukaLayoutProps, NaukaTab } from '@/types/naukaLayoutTypes'
 export default function NaukaLayout({ categories, workspace, library }: NaukaLayoutProps) {
   const { active, workspaceOpened, libraryTab, selectLibraryTab, selectTab, anchorRef } = useNaukaNavigation(library.isPremium)
   const reducedMotion = useReducedMotion()
-  const libraryOptions = library.isPremium ? NAUKA_LIBRARY_TABS : NAUKA_LIBRARY_TABS.slice(0, 3)
+  const libraryOptions = NAUKA_LIBRARY_TABS.filter(({ id }) => library.isPremium || id !== 'lectures')
 
   const navigateFromWolfek = (tab: NaukaTab) => {
     selectTab(tab)
@@ -52,7 +52,9 @@ export default function NaukaLayout({ categories, workspace, library }: NaukaLay
       <TabPanel id='nauka' tabId='categories' active={active === 'categories'}>{categories}</TabPanel>
       <TabPanel id='nauka' tabId='workspace' active={active === 'workspace'}>
         <CellEditorsMountContext.Provider value={workspaceOpened}>
-          {workspace}
+          <CellWorkspaceVisibleContext.Provider value={active === 'workspace'}>
+            {workspace}
+          </CellWorkspaceVisibleContext.Provider>
         </CellEditorsMountContext.Provider>
       </TabPanel>
       <TabPanel id='nauka' tabId='library' active={active === 'library'}>

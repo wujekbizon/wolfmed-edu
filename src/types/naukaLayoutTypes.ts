@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 
+export type NaukaPageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> }
+
 export type NaukaTab = 'categories' | 'workspace' | 'library'
-export type NaukaLibraryTab = 'notes' | 'flashcards' | 'materials' | 'lectures'
+export type NaukaLibraryTab = 'notes' | 'flashcards' | 'materials' | 'works' | 'lectures'
 export type NaukaNavigationState = { active: NaukaTab; workspaceOpened: boolean }
 export type NaukaWolfekNavigationProps = { onNavigate: (tab: NaukaTab) => void }
 export type NaukaWelcomeProps = NaukaWolfekNavigationProps & { onMinimize: () => void }
@@ -24,6 +26,7 @@ export type NaukaLibrarySections = {
   lectures: ReactNode
   flashcards: ReactNode
   materials: ReactNode
+  works: ReactNode
   isPremium: boolean
 }
 

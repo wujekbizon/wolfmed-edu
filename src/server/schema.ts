@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { ESSAY_ATTACHMENT_MAX_BYTES, ESSAY_ATTACHMENT_MAX_FILES, ESSAY_BACKGROUND_AREAS, ESSAY_DOCUMENT_CHARS, ESSAY_MAX_PATIENTS, ESSAY_MAX_SECTIONS, ESSAY_MAX_SOURCES, ESSAY_REQUIREMENTS_CHARS } from '@/constants/essay'
+import { EXTRACTABLE_MIME_TYPES } from '@/constants/materialPreparation'
+import { safeJsonParse } from '@/helpers/safeJsonParse'
 
 export const WolfekPracticeReferenceSchema = z.object({
   category: z.string().min(1).max(256), sessionId: z.uuid().nullable(), version: z.number().int().nonnegative(),
@@ -433,9 +436,120 @@ export const NoteUpdateSchema = NoteSchema.partial();
  */
 export type NoteInput = z.infer<typeof NoteSchema>;
 
-/**
- * Schema for validating data when saving user cells to database.
- */
+export const EssayAttachmentsSchema = z.object({
+  attachments: z.custom<File[]>(
+    (files) => Array.isArray(files) && files.every((file) =>
+      file instanceof File && file.size > 0 && /\.(pdf|txt|docx)$/i.test(file.name)),
+    'Wybierz niepuste pliki PDF, TXT lub DOCX.',
+  )
+    .refine((files) => files.length <= ESSAY_ATTACHMENT_MAX_FILES, { error: `Wybierz do ${ESSAY_ATTACHMENT_MAX_FILES} plików.`, abort: true })
+    .refine((files) => files.reduce((bytes, file) => bytes + file.size, 0) <= ESSAY_ATTACHMENT_MAX_BYTES, 'Załączniki przekraczają łączny limit 1 MB.'),
+})
+export const EssayBriefSchema = z.object({
+  course: z.enum(['pielegniarstwo', 'opiekun-medyczny'], { error: 'Wybierz kierunek.' }),
+  kind: z.enum(['samoksztalcenie', 'referat', 'esej'], { error: 'Wybierz rodzaj pracy.' }),
+  topic: z.string().trim().min(1, 'Podaj temat pracy.').max(300, 'Temat może mieć do 300 znaków.'),
+  requirements: z.string().max(ESSAY_REQUIREMENTS_CHARS, `Wklej do ${ESSAY_REQUIREMENTS_CHARS.toLocaleString('pl-PL')} znaków wymagań i opisu przypadku.`),
+  additional: z.string().max(2000, 'Wpisz do 2000 znaków.'),
+  materialIds: z.array(z.uuid()).max(ESSAY_MAX_SOURCES, 'Wybierz do 10 materiałów.'),
+  noteIds: z.array(z.uuid()).max(ESSAY_MAX_SOURCES, 'Wybierz do 10 notatek.').default([]),
+}).refine((brief) => brief.materialIds.length + brief.noteIds.length <= ESSAY_MAX_SOURCES, {
+  path: ['materialIds'],
+  message: 'Wybierz łącznie do 10 materiałów i notatek.',
+})
+export const EssaySourcesSchema = z.array(z.object({
+  label: z.string().max(500), origin: z.enum(['corpus', 'note', 'material']),
+})).max(100)
+export const EssayCoverSchema = z.object({
+  institution: z.string().trim().max(250).optional(),
+  faculty: z.string().trim().max(250).optional(),
+  course: z.string().trim().max(200).optional(),
+  author: z.string().trim().max(200).optional(),
+  supervisor: z.string().trim().max(200).optional(),
+})
+export const EssayDraftSchema = z.object({
+  schemaVersion: z.literal(1),
+  brief: z.object({
+    ...EssayBriefSchema.shape,
+    course: z.string().max(80),
+    topic: z.string().max(300),
+    // Older board snapshots can contain longer requirements.
+    requirements: z.string().max(25_000),
+  }).refine((brief) => brief.materialIds.length + brief.noteIds.length <= ESSAY_MAX_SOURCES, {
+    path: ['materialIds'],
+    message: 'Wybierz łącznie do 10 materiałów i notatek.',
+  }),
+  editorContent: z.string().max(ESSAY_DOCUMENT_CHARS),
+  documentId: z.string().max(80),
+  savedInLibrary: z.boolean().optional(),
+  documentTopic: z.string().max(300),
+  cover: EssayCoverSchema.optional(),
+  sources: EssaySourcesSchema,
+  gaps: z.array(z.string().max(1000)).max(20),
+})
+export const EssayDownloadSchema = z.object({
+  topic: z.string().trim().min(1).max(300),
+  editorContent: z.string().min(1, 'Najpierw przygotuj treść pracy.').max(ESSAY_DOCUMENT_CHARS),
+  sources: EssaySourcesSchema,
+  cover: EssayCoverSchema.optional(),
+})
+export const WrittenWorkIdSchema = z.uuid()
+export const UpdateWrittenWorkSchema = z.object({
+  id: WrittenWorkIdSchema,
+  title: EssayDownloadSchema.shape.topic,
+  content: EssayDownloadSchema.shape.editorContent,
+})
+export const EssayMaterialPreparationSchema = z.object({ course: EssayBriefSchema.shape.course, materialId: z.uuid() })
+export const EssaySourceSelectionSchema = z.object({
+  materialIds: EssayBriefSchema.shape.materialIds,
+  noteIds: EssayBriefSchema.shape.noteIds,
+}).refine((selection) => selection.materialIds.length + selection.noteIds.length <= ESSAY_MAX_SOURCES)
+export const EssayMaterialStatusIdsSchema = EssaySourceSelectionSchema.shape.materialIds.min(1)
+
+const EssayPatientPlanSchema = z.object({
+  patient: z.int().min(1).max(ESSAY_MAX_PATIENTS),
+  title: z.string().trim().max(200).optional(),
+  diagnosis: z.string().trim().min(1).max(1500),
+  goal: z.string().trim().min(1).max(1500),
+  plannedInterventions: z.string().trim().min(1).max(2500),
+  completedInterventions: z.string().max(2500).default(''),
+  completedInterventionsEvidence: z.string().max(2500).optional(),
+  evaluation: z.string().max(1500).default(''),
+  evaluationEvidence: z.string().max(1200).optional(),
+})
+const EssayTableSchema = z.array(z.array(z.string().max(1500)).min(1).max(8)).min(2).max(30)
+const EssayCarePlansSchema = z.array(EssayPatientPlanSchema).max(12)
+const EssayTextSectionSchema = z.object({
+  title: z.string().trim().min(1).max(300),
+  paragraphs: z.array(z.string().trim().min(1).max(12_000)).max(30).default([]),
+  tables: z.union([
+    z.array(EssayTableSchema).max(4),
+    EssayTableSchema.transform((rows) => [rows]),
+  ]).optional(),
+  carePlans: EssayCarePlansSchema.optional(),
+})
+export const EssayTextResponse = z.object({
+  status: z.enum(['ready', 'no_source']),
+  gaps: z.array(z.string().min(1).max(1000)).max(20),
+  usedSources: EssaySourcesSchema.default([]),
+  usedPastedCase: z.boolean().optional(),
+  cover: EssayCoverSchema.optional(),
+  formAnswers: z.record(z.string(), z.string().max(1500)).optional(),
+  formTables: z.record(z.string(), z.array(z.array(z.string().max(1500)).min(1).max(8)).max(30)).optional(),
+  sections: z.array(EssayTextSectionSchema).max(ESSAY_MAX_SECTIONS),
+})
+export const EssayGuideTextResponse = EssayTextResponse.extend({
+  sections: z.array(EssayTextSectionSchema.omit({ carePlans: true })).max(ESSAY_MAX_SECTIONS),
+  carePlans: EssayCarePlansSchema,
+})
+const essayInitialResponseFields = {
+  status: z.enum(['ready', 'no_source', 'needs_background']),
+  searchTopic: z.string().trim().optional(),
+  backgroundArea: z.enum(Object.keys(ESSAY_BACKGROUND_AREAS) as (keyof typeof ESSAY_BACKGROUND_AREAS)[]).optional(),
+}
+export const EssayInitialResponse = EssayTextResponse.extend(essayInitialResponseFields)
+export const EssayGuideInitialResponse = EssayGuideTextResponse.extend(essayInitialResponseFields)
+
 export const CellSchema = z.object({
   id: z.string(),
   type: z.enum([
@@ -447,8 +561,13 @@ export const CellSchema = z.object({
     "plan",
     "media",
     "mindmap",
+    "essay",
   ]),
   content: z.string(),
+}).superRefine((cell, ctx) => {
+  if (cell.type !== 'essay' || !cell.content) return
+  if (EssayDraftSchema.safeParse(safeJsonParse(cell.content)).success) return
+  ctx.addIssue({ code: 'custom', path: ['content'], message: 'Nieprawidłowy szkic pracy pisemnej.' })
 });
 
 export const UserCellsListSchema = z.object({
@@ -528,28 +647,30 @@ export const CreateGeneratedDeckSchema = z.object({
     .max(100, { message: "Zestaw nie może zawierać więcej niż 100 fiszek" }),
 });
 
-/**
- * Schema for validating form to upload files.
- */
-
-export const allowedFileTypes = [
-  "application/pdf",
-  "video/mp4",
-  "application/json",
-] as const;
+export const allowedFileTypes = [...EXTRACTABLE_MIME_TYPES, 'video/mp4', 'application/json'] as const
 
 export const MaterialsSchema = z.object({
-  title: z.string().min(1, "Tytuł jest wymagany"),
-  key: z.string().min(1, "Brak niepowtarzalnego klucza"),
-  url: z.string().min(1, "Nieprawidłowy URL pliku"),
-  type: z.string().refine((val) => allowedFileTypes.includes(val as any), {
-    message: "Nieobsługiwany format pliku. Dozwolone: pdf, txt, mp4, json",
+  title: z.string().min(1, 'Tytuł jest wymagany'),
+  key: z.string().min(1, 'Brak niepowtarzalnego klucza'),
+  url: z.string().min(1, 'Nieprawidłowy URL pliku'),
+  type: z.string().refine((value) => allowedFileTypes.some((type) => type === value), {
+    message: 'Nieobsługiwany format pliku. Dozwolone: pdf, txt, mp4, json',
   }),
-  category: z.string().min(1, "Kategoria pliku wymagana."),
-  size:z.number().min(1,"Wymagany rozmiar pliku")
-});
+  category: z.string().min(1, 'Kategoria pliku wymagana.'),
+  size: z.number().int().min(1, 'Wymagany rozmiar pliku'),
+})
 
-export type MaterialsSchemaType = z.infer<typeof MaterialsSchema>;
+export const SaveMaterialFormSchema = z.object({
+  category: MaterialsSchema.shape.category,
+  receipt: z.string().min(1, 'Prześlij plik przed zapisaniem.').max(8192, 'Nieprawidłowe potwierdzenie przesłania.'),
+})
+
+export const UploadReceiptSchema = z.object({
+  userId: z.string(),
+  expiresAt: z.number().int(),
+  material: MaterialsSchema.omit({ category: true }),
+})
+export type { MaterialsSchemaType } from '@/types/materialsTypes'
 
 export const SubmitOrderStepsSchema = z.object({
   procedureId: z.string().min(1, "Brak ID procedury"),

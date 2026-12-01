@@ -9,6 +9,10 @@ interface RateLimitConfig {
 }
 
 const RATE_LIMITS: Record<string, RateLimitConfig> = {
+  'essay:generate': { interval: 24 * 60 * 60 * 1000, maxRequests: 15 },
+  'essay:download': { interval: 60 * 60 * 1000, maxRequests: 30 },
+  'essay:library': { interval: 60 * 60 * 1000, maxRequests: 60 },
+  'material:prepare': { interval: 60 * 60 * 1000, maxRequests: 5 },
   'practice:write': { interval: 60 * 60 * 1000, maxRequests: 300 },
   'note:create': { interval: 60 * 60 * 1000, maxRequests: 10 },
   'note:update': { interval: 60 * 60 * 1000, maxRequests: 30 },
@@ -121,13 +125,19 @@ export async function checkRateLimit(
     // Use Redis sorted set with timestamps as scores
     // This allows sliding window rate limiting
 
-    const count = await redis.eval<unknown[], number>(
+    const [count, blockedScore] = await redis.eval<unknown[], [number, number]>(
       `
         redis.call('ZREMRANGEBYSCORE', KEYS[1], 0, ARGV[1])
         local count = redis.call('ZCARD', KEYS[1])
+        local limit = tonumber(ARGV[5])
+        if count >= limit then
+          local rank = count - limit
+          local slot = redis.call('ZRANGE', KEYS[1], rank, rank, 'WITHSCORES')
+          return {count, tonumber(slot[2])}
+        end
         redis.call('ZADD', KEYS[1], ARGV[2], ARGV[3])
         redis.call('EXPIRE', KEYS[1], ARGV[4])
-        return count
+        return {count, 0}
       `,
       [key],
       [
@@ -135,11 +145,12 @@ export async function checkRateLimit(
         now,
         `${now}-${Math.random()}`,
         Math.ceil(config.interval / 1000),
+        config.maxRequests,
       ]
     )
 
     const remaining = Math.max(0, config.maxRequests - count - 1)
-    const resetAt = now + config.interval
+    const resetAt = (count >= config.maxRequests ? blockedScore : now) + config.interval
 
     return {
       success: count < config.maxRequests,
@@ -171,7 +182,7 @@ function checkInMemoryRateLimit(
   const now = Date.now()
   const stored = inMemoryStore.get(key)
 
-  if (!stored || now > stored.resetAt) {
+  if (!stored || now >= stored.resetAt) {
     // New window
     inMemoryStore.set(key, { count: 1, resetAt: now + config.interval })
     return {
@@ -182,10 +193,11 @@ function checkInMemoryRateLimit(
     }
   }
 
-  stored.count++
+  const success = stored.count < config.maxRequests
+  if (success) stored.count++
 
   return {
-    success: stored.count <= config.maxRequests,
+    success,
     limit: config.maxRequests,
     remaining: Math.max(0, config.maxRequests - stored.count),
     reset: stored.resetAt,

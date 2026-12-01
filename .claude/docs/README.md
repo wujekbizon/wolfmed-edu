@@ -10,7 +10,7 @@ For high-level project conventions and non-negotiable rules, see the root [`CLAU
 
 | Doc | Contents |
 |---|---|
-| [`00-architecture.md`](./00-architecture.md) | Tech stack, repo structure, auth model (no middleware — per-layout gating), server/client boundary, client state layering (Zustand vs. React Query), modal rendering rule, forms pattern, the AI data-source tiers and `retrieveContext()` entry point, cron jobs overview. |
+| [`00-architecture.md`](./00-architecture.md) | Tech stack, repo structure, auth and state, forms, AI data sources, [Vertex models and locations](./00-architecture.md#vertex-ai-models-and-locations), cron jobs. |
 | [`01-database-schema.md`](./01-database-schema.md) | Every table in `schema.ts`, `library-schema.ts`, `memory-schema.ts` — columns, relations, indexes, cascade rules. |
 
 ## Routes — page by page, starting from the home page

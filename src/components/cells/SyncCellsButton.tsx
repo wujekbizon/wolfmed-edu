@@ -4,15 +4,18 @@ import { useConfirmModalStore } from "@/store/useConfirmModalStore";
 import { useTransition } from "react";
 import SyncIcon from "../icons/SyncIcon";
 import LoadingIcon from "../icons/LoadingIcon";
+import { showToast } from "@/hooks/useToastMessage";
 
 export function SyncCellsButton() {
   const [isPending, startTransition] = useTransition();
-  const { dirty, saving, initialized, setCellsFromServer } = useCellsStore();
+  const { ownerId, dirty, saving, initialized, setCellsFromServer } = useCellsStore();
   const openConfirmModal = useConfirmModalStore((state) => state.openConfirmModal);
 
   const syncFromServer = () => {
     startTransition(async () => {
-      const result = await syncCellsAction();
+      if (!ownerId) return;
+      const result = await syncCellsAction(ownerId);
+      if (useCellsStore.getState().ownerId !== ownerId) return;
       if (result.success && result.data) {
         setCellsFromServer({
           order: result.data.order,
@@ -20,7 +23,7 @@ export function SyncCellsButton() {
           version: result.data.version,
         });
       } else {
-        console.error(result.error);
+        showToast('ERROR', result.error ?? 'Nie udało się wczytać planszy.');
       }
     });
   };

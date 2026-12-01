@@ -5,7 +5,7 @@ import { formatContextChunks } from '@/helpers/formatContextChunks'
 import { generateMindMapFromContext } from '@/helpers/generateMindMapFromContext'
 import { createMindMapModelGenerator } from '@/helpers/createMindMapModelGenerator'
 import { RAG_TOP_K_BROAD } from '@/constants/rag'
-import { MINDMAP_TIMEOUT_MS } from '@/constants/mindmapGeneration'
+import { MINDMAP_MODEL, MINDMAP_TIMEOUT_MS } from '@/constants/mindmapGeneration'
 import type { MindMapGenerationResult } from '@/types/mindmapGenerationTypes'
 
 export async function generateTree(userId: string, topic: string): Promise<MindMapGenerationResult> {
@@ -19,7 +19,7 @@ export async function generateTree(userId: string, topic: string): Promise<MindM
   if (!corpus.chunks.length) return { status: 'no_source' }
 
   const context = formatContextChunks(corpus.chunks)
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(MINDMAP_MODEL)
   const signal = AbortSignal.timeout(MINDMAP_TIMEOUT_MS)
   const generate = createMindMapModelGenerator((request) => ai.models.generateContent(request), signal)
   return generateMindMapFromContext(topic, context, async (contents) => {

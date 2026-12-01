@@ -14,11 +14,13 @@ import {
   DIAGRAM_DETAIL_LEVELS,
   type DiagramDetail,
 } from '@/constants/diagramRoles'
+import { ThinkingLevel } from '@google/genai';
 
-// Content generation stays on gemini-2.5-flash, but thinking is disabled — the
-// tools produce structured/creative output, not reasoning chains, and thinking
-// tokens bill at the output rate.
-const NO_THINKING = { thinkingBudget: 0 } as const
+// Content generation uses gemini-3.5-flash-lite with thinking set to minimal —
+// the tools produce structured/creative output, not reasoning chains, and
+// thinking tokens bill at the output rate.
+const GENERATION_MODEL = 'gemini-3.5-flash-lite'
+const MINIMAL = { thinkingLevel: ThinkingLevel.MINIMAL } as const;
 
 export interface ToolResult {
   cellType?: 'note' | 'test' | 'draw' | 'flashcard' | 'plan';
@@ -202,7 +204,7 @@ async function utworzTool(args: any): Promise<ToolResult> {
   const { questionCount = 5, category = 'medycyna', content = '' } = args;
 
   const template = await getTestTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const prompt = template.prompt
     .replace('{{questionCount}}', questionCount.toString())
@@ -228,12 +230,11 @@ ${exampleStr}
 Return ONLY the JSON array, no additional text.`
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: fullPrompt,
     config: {
-      temperature: 0.7,
       responseMimeType: 'application/json',
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 
@@ -277,7 +278,7 @@ async function notatkaTool(args: any): Promise<ToolResult> {
   const { content = '', focus = '' } = args;
 
   const template = await getNoteTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const fullPrompt = `${template.prompt}
 
@@ -292,11 +293,10 @@ ${template.example}
 Return ONLY the markdown note content.`
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: fullPrompt,
     config: {
-      temperature: 0.7,
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 
@@ -317,7 +317,7 @@ async function podsumujTool(args: any): Promise<ToolResult> {
   const { content = '' } = args;
 
   const template = await getSummaryTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const fullPrompt = `${template.prompt}
 
@@ -330,11 +330,10 @@ ${template.example}
 Return ONLY the markdown summary content.`
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: fullPrompt,
     config: {
-      temperature: 0.7,
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 
@@ -361,7 +360,7 @@ async function diagramTool(args: any): Promise<ToolResult> {
   const { content = '', diagramType = 'flowchart', focus = '', detail } = args;
 
   const template = await getMermaidTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const detailLevel: DiagramDetail = detail in DIAGRAM_DETAIL_LEVELS ? detail : DEFAULT_DIAGRAM_DETAIL
   const { nodeBudget, description } = DIAGRAM_DETAIL_LEVELS[detailLevel]
@@ -381,12 +380,11 @@ async function diagramTool(args: any): Promise<ToolResult> {
 
   const generate = async (message: string) => {
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: GENERATION_MODEL,
       contents: message,
       config: {
         systemInstruction: template.systemPrompt,
-        temperature: 0.7,
-        thinkingConfig: NO_THINKING
+        thinkingConfig: MINIMAL
       }
     })
     return repairMermaidSubgraphs(quoteMermaidLabels(stripCodeFences(response.text || example)))
@@ -444,7 +442,7 @@ async function fiszkaTool(args: any): Promise<ToolResult> {
   }
 
   const template = await getFlashcardTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const prompt = template.prompt
     .replace('{{cardCount}}', cardCount.toString())
@@ -463,12 +461,11 @@ ${exampleStr}
 Return ONLY a JSON object with a "flashcards" key containing an array of flashcard objects. Each object must have "questionText" and "answerText" string fields. No additional text.`
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: fullPrompt,
     config: {
-      temperature: 0.7,
       responseMimeType: 'application/json',
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 
@@ -505,19 +502,18 @@ async function planujTool(args: any): Promise<ToolResult> {
   const { content = '', focus = '' } = args
 
   const template = await getPlanTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const userMessage = template.userPrompt
     .replace('{{topic}}', `${content}${focus ? ` — szczególny nacisk na: ${focus}` : ''}`)
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: userMessage,
     config: {
       systemInstruction: template.systemPrompt,
-      temperature: 0.4,
       responseMimeType: 'application/json',
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 
@@ -547,17 +543,16 @@ async function wykladTool(args: any): Promise<ToolResult> {
   const { content = '' } = args
 
   const template = await getLectureTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const userMessage = template.userPrompt.replace('{{planContent}}', content)
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: userMessage,
     config: {
       systemInstruction: template.systemPrompt,
-      temperature: 0.6,
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 
@@ -600,15 +595,14 @@ async function quizProceduralnyTool(args: any): Promise<ToolResult> {
     .replace(/\{\{steps\}\}/g, stepsText)
     .replace(/\{\{context\}\}/g, context || 'Brak dodatkowego kontekstu.')
 
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: userMessage,
     config: {
       systemInstruction: template.systemPrompt,
-      temperature: 0.7,
       responseMimeType: 'application/json',
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 
@@ -630,16 +624,15 @@ async function quizProceduralnyTool(args: any): Promise<ToolResult> {
 
 async function egzaminPraktycznyTool(): Promise<ToolResult> {
   const template = await getPracticalExamTemplate()
-  const ai = getGoogleAI()
+  const ai = getGoogleAI(GENERATION_MODEL)
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: GENERATION_MODEL,
     contents: template.userPrompt,
     config: {
       systemInstruction: template.systemPrompt,
-      temperature: 0.8,
       responseMimeType: 'application/json',
-      thinkingConfig: NO_THINKING
+      thinkingConfig: MINIMAL
     }
   })
 

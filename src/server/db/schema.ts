@@ -18,6 +18,7 @@ import type { PracticeItem, PracticeView } from '@/types/learningPracticeTypes'
 import type { OpenQuestionData, OpenQuestionMeta } from '@/types/openQuestionTypes'
 import type { TestSessionMode, TestSessionProgress, TestSessionQuestionIds } from '@/types/testTypes'
 import type { Diagnoza } from "@/types/diagnozyTypes"
+import type { SourceRef } from "@/types/retrievalTypes"
 import type {
   CheckoutOrderStatus,
   CheckoutPurchaseModel,
@@ -661,6 +662,24 @@ export const notes = createTable(
     index("notes_pinned_idx").on(table.pinned),
     index("notes_created_at_idx").on(table.createdAt),
   ]
+)
+
+export const writtenWorks = createTable(
+  "written_works",
+  {
+    id: uuid("id").primaryKey(),
+    userId: varchar("userId", { length: 256 })
+      .notNull()
+      .references(() => users.userId, { onDelete: "cascade" }),
+    title: varchar("title", { length: 300 }).notNull(),
+    course: varchar("course", { length: 80 }).notNull(),
+    kind: varchar("kind", { length: 32 }).notNull(),
+    content: jsonb("content").notNull(),
+    sources: jsonb("sources").$type<SourceRef[]>().default([]).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+  },
+  (table) => [index("written_works_user_updated_idx").on(table.userId, table.updatedAt)],
 )
 
 export const userCellsList = createTable(

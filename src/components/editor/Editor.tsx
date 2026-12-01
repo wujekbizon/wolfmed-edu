@@ -7,6 +7,8 @@ import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin'
 import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin'
 import { OnChangePlugin } from '@lexical/react/LexicalOnChangePlugin'
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary'
+import { TablePlugin } from '@lexical/react/LexicalTablePlugin'
+import { TableCellNode, TableNode, TableRowNode } from '@lexical/table'
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext'
 import { $convertFromMarkdownString, TRANSFORMERS } from '@lexical/markdown'
 import { $getRoot, EditorState } from 'lexical'
@@ -18,6 +20,7 @@ interface Props {
   initialContent?: string
   placeholder?: string
   className?: string
+  enableTables?: boolean
 }
 
 function isLexicalJSON(content: string): boolean {
@@ -52,11 +55,13 @@ export default function Editor({
   initialContent = '',
   placeholder = 'Zacznij pisać...',
   className = '',
+  enableTables = false,
 }: Props) {
   const isJSON = isLexicalJSON(initialContent)
 
   const config = {
     ...editorConfig,
+    ...(enableTables && { nodes: [...editorConfig.nodes, TableNode, TableRowNode, TableCellNode] }),
     ...(isJSON && { editorState: initialContent }),
   }
 
@@ -88,6 +93,7 @@ export default function Editor({
             ErrorBoundary={LexicalErrorBoundary}
           />
           <HistoryPlugin />
+          {enableTables && <TablePlugin hasCellMerge={false} />}
           {onChange && <OnChangePlugin onChange={onChange} />}
           {!isJSON && initialContent && <MarkdownInitPlugin markdown={initialContent} />}
         </div>
