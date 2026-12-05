@@ -26,16 +26,9 @@ Branch: `codex/learning-practice-mvp`, from local `main`.
 
 The database migration was not run by Codex. On 2026-09-25, a read-only check confirmed both practice tables already exist in the configured database, and the Opiekun medyczny category has 3,130 questions. Practice and its Premium tutor are permanently enabled in code; no feature environment variables are required.
 
-Apply to the intended development database using its direct connection in `NEON_DATABASE_URL`:
+The original rollout created the practice tables and backfilled per-card progress. Its migration scripts are available in Git history.
 
-```powershell
-pnpm exec tsx --env-file=.env scripts/migrate-learning-practice.ts --apply
-pnpm exec tsx --env-file=.env scripts/migrate-learning-practice-progress.ts --apply
-```
-
-The first script creates the session/event tables. The second adds the per-card progress table and counters, copies existing answers into it, and leaves the session's question catalog compact. Both are transactional and rerunnable. Run the second script for existing development databases too. Neither script was run by Codex.
-
-After applying the migration, open any accessible course category, for example `/panel/nauka/opiekun-medyczny`. Public course categories use practice by default; custom categories retain their existing browse view. Tutor requires existing Premium access and provider setup. Rollback requires a code change; data remains available after rollback.
+To verify the feature, open any accessible course category, for example `/panel/nauka/opiekun-medyczny`. Public course categories use practice by default; custom categories retain their existing browse view. Tutor requires existing Premium access and provider setup. Rollback requires a code change; data remains available after rollback.
 
 ## Content and remaining pilot work
 
@@ -67,13 +60,7 @@ pnpm exec tsx --env-file=.env scripts/prune-learning-decisions.ts --apply
 
 This removes only old `support_decided` events. Tutor conversations remain transient; companion visibility and dismissed recommendation IDs are saved locally per user.
 
-The existing memory feed now has a practice extractor and versioned reconciliation. Committed events create a separate `practice:<category>` activity fact and daily category episode without exam scoring or study-minute credit. Before enabling those fact writes, apply the additive source constraint migration to the intended development database using `NEON_DATABASE_URL`:
-
-```powershell
-pnpm exec tsx --env-file=.env scripts/migrate-practice-memory-source.ts --apply
-```
-
-This migration was written, not run. Until it is applied, canonical practice observations still inform Jev directly; background fact promotion fails safely.
+The existing memory feed now has a practice extractor and versioned reconciliation. Committed events create a separate `practice:<category>` activity fact and daily category episode without exam scoring or study-minute credit. The original source-constraint migration is available in Git history.
 
 ## Greg's manual verification
 

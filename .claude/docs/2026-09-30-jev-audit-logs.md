@@ -6,13 +6,7 @@ Statuses: `success`, `http_error`, `invalid_response`, `timeout`, `error`. `succ
 
 Logs are server-only, with no public read endpoint. Full questions and access/study context may be personal data; use existing restricted database administration access. User and practice-session deletion cascade to their logs. Anonymous rows contain no IP or browser identifiers.
 
-Apply the additive, rerunnable migration using the intended database's direct connection in `NEON_DATABASE_URL`:
-
-```powershell
-pnpm exec tsx --env-file=.env scripts/migrate-jev-audit-logs.ts --apply
-```
-
-The migration was prepared, not executed. Apply before deploying logging. Failed audit writes report only route/source metadata and do not prevent Wolfek responses.
+The original audit-table migration is available in Git history. Failed audit writes report only route/source metadata and do not prevent Wolfek responses.
 
 Retention is 30 days in `src/constants/jevAudit.ts`. Schedule this maintenance command daily; no schedule was created by this task:
 

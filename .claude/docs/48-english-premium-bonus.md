@@ -32,22 +32,7 @@ it aborts if the lock cannot be obtained within five seconds.
 
 ## Existing users
 
-Deploy bonus-aware code first. Confirm the English course is active in the target
-database and `.env` points to that database. Prepare a database backup before apply.
-
-Preview:
-
-```text
-pnpm exec tsx --env-file=.env scripts/migrate-english-bonuses.ts --dry-run
-```
-
-Apply after reviewing the preview:
-
-```text
-pnpm exec tsx --env-file=.env scripts/migrate-english-bonuses.ts --apply
-```
-
-Default is dry-run. It reports eligible users/grants, existing/missing bonuses and
+The original one-off backfill is available in Git history. Its dry-run reported eligible users/grants, existing/missing bonuses and
 inserted rows. Apply also repairs timestamps on previously migrated bundle rows
 from their parent enrollment (important for PostgreSQL timestamps without timezone).
 It covers active Premium purchases, upgrades, legacy and manual
