@@ -17,7 +17,7 @@
 | `aiTests/` | 3 | AI test-generation preview UI. |
 | `blog/` | 2 | Blog page decoration/promo. |
 | `cells/` | 56 | The "board cell" widget system — every cell type (RAG chat, media, flashcard, mind map, note, test, plan) plus its UI chrome. |
-| `diagnozy/` | 46 | The full diagnozy domain: browse, study, `wypelnij` (fill-in), `egzamin` (exam + 3D mannequin) — see [`12-pages-panel-learning.md`](./12-pages-panel-learning.md). |
+| `diagnozy/` | 46 | The full diagnozy domain: browse, study, `wypelnij` (fill-in), `egzamin` (exam + SVG mannequin) — see [`12-pages-panel-learning.md`](./12-pages-panel-learning.md). |
 | `editor/` | 9 | Lexical rich-text editor: nodes, plugins, config, speech-to-text. |
 | `errors/` | 3 | Error boundary + custom error display. |
 | `excalidraw/` | 6 | Excalidraw diagram canvas chrome. |

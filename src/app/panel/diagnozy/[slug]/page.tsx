@@ -76,8 +76,8 @@ async function DiagnozaContent({ params }: Props) {
 
 export default function DiagnozaPage({ params }: Props) {
   return (
-    <section className="w-full h-full overflow-y-auto scrollbar-webkit p-4 lg:p-8">
-      <div className="max-w-4xl mx-auto">
+    <section className="w-full h-full overflow-y-auto scrollbar-webkit bg-linear-to-br from-zinc-50/80 via-rose-50/30 to-zinc-50/80 p-4 lg:p-8">
+      <div className="max-w-screen-2xl mx-auto">
         <Suspense fallback={<DiagnozaContentSkeleton />}>
           <DiagnozaContent params={params} />
         </Suspense>

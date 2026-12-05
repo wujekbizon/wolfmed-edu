@@ -8,9 +8,11 @@ import type { BodyZone } from '@/types/diagnozyTypes'
 // the task (pick, then place) is otherwise invisible — so both are stated here.
 export default function WykonanieActiveCaption({
   index,
+  total,
   interwencja,
   assignedZone,
 }: {
+  total: number
   index: number
   interwencja: string | null
   assignedZone: BodyZone | null
@@ -24,10 +26,10 @@ export default function WykonanieActiveCaption({
   }
 
   return (
-    <div aria-live="polite">
-      <div className="flex items-center justify-between gap-2 mb-2">
+    <div aria-live="polite" aria-atomic="true" className="border-b border-[#e5dce9] bg-linear-to-r from-white to-[#f3edf8] p-4 sm:p-6">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-          Interwencja {index + 1}
+          Interwencja {index + 1} z {total}
         </span>
         {assignedZone ? (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600">
@@ -41,7 +43,7 @@ export default function WykonanieActiveCaption({
           </span>
         )}
       </div>
-      <p className="text-sm leading-relaxed text-zinc-700">{interwencja}</p>
+      <p className="break-words text-lg font-semibold leading-snug text-zinc-800">{interwencja}</p>
     </div>
   )
 }

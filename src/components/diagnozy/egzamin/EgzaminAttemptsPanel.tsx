@@ -53,10 +53,10 @@ export default function EgzaminAttemptsPanel({
   const hidden = results.length - visible.length
 
   return (
-    <Card className="mt-8 divide-y divide-zinc-900/[0.06]">
-      <div className="p-4 flex items-center gap-2">
+    <Card className="mt-8 overflow-hidden divide-y divide-[#e5dce9]">
+      <div className="bg-[#f7f3fa] p-4 flex items-center gap-2">
         <History className="w-4 h-4 text-zinc-400" />
-        <h2 className="text-sm font-semibold text-zinc-700">Historia podejść</h2>
+        <h2 className="text-lg font-semibold text-zinc-800">Historia podejść</h2>
       </div>
 
       <div className="p-4">

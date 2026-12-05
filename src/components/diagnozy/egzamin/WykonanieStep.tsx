@@ -3,12 +3,10 @@
 import { useState } from 'react'
 import WykonanieInterwencjeList from '@/components/diagnozy/egzamin/WykonanieInterwencjeList'
 import WykonanieMannequinPanel from '@/components/diagnozy/egzamin/WykonanieMannequinPanel'
-import WykonanieSidePanel from '@/components/diagnozy/egzamin/WykonanieSidePanel'
+import BodyZonePicker from './BodyZonePicker'
+import WykonanieActiveCaption from './WykonanieActiveCaption'
 import type { BodyZone, BodyZoneAssignments } from '@/types/diagnozyTypes'
 
-// Act-and-document: for each planned intervention the student indicates WHERE
-// on the patient it is performed. The patient is the workspace — the case and
-// the intervention list support it rather than compete with it.
 export default function WykonanieStep({
   interwencje,
   zones,
@@ -38,36 +36,22 @@ export default function WykonanieStep({
     setActive(next ?? active)
   }
 
-  const assignedCount = Object.keys(zones).filter((key) => interwencje.includes(key)).length
-  const activeIndex = active ? interwencje.indexOf(active) : -1
+
+  const selectedZone = active ? zones[active] ?? null : null
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-6 items-start">
-        <WykonanieMannequinPanel
-          selectedZone={active ? (zones[active] ?? null) : null}
-          onAssign={assign}
-        />
-
-        <div className="lg:sticky lg:top-4">
-          <WykonanieSidePanel
-            interwencje={interwencje}
-            zones={zones}
-            active={active}
-            activeIndex={activeIndex}
-            assignedCount={assignedCount}
-            onSelect={setActive}
-            onAssign={assign}
-          />
+    <div className="@container">
+      <section className="grid min-w-0 overflow-hidden rounded-2xl border border-[#e5dce9] bg-white shadow-sm @min-[52rem]:grid-cols-[minmax(16rem,30%)_minmax(0,1fr)]">
+        <WykonanieInterwencjeList interwencje={interwencje} zones={zones} active={active} onSelect={setActive} />
+        <div className="min-w-0">
+          <WykonanieActiveCaption index={active ? interwencje.indexOf(active) : 0} total={interwencje.length} interwencja={active} assignedZone={selectedZone} />
+          <WykonanieMannequinPanel selectedZone={selectedZone} onAssign={assign} />
+          <details className="border-t border-[#e5dce9] px-4 py-3">
+            <summary className="cursor-pointer text-sm font-semibold text-[#5c456f]">Wybierz obszar z listy</summary>
+            <div className="pt-3"><BodyZonePicker assignedZone={selectedZone} onAssign={assign} /></div>
+          </details>
         </div>
-      </div>
-
-      <WykonanieInterwencjeList
-        interwencje={interwencje}
-        zones={zones}
-        active={active}
-        onSelect={setActive}
-      />
+      </section>
     </div>
   )
 }

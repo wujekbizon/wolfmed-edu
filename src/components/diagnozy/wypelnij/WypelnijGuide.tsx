@@ -17,7 +17,7 @@ export default function WypelnijGuide({
   const { fillData } = form
 
   return (
-    <div className="border border-zinc-200 rounded-xl bg-white">
+    <div className="@container/guide rounded-xl border border-zinc-200 bg-white">
       <PrzewodnikFormRow label="Diagnoza pielęgniarska" active first>
         <SingleSelectRow
           options={formulations.map((f) => ({ value: f.slug, label: f.text }))}

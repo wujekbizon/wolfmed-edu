@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Plus, X } from 'lucide-react'
+import Button from '@/components/ui/Button'
 import DropdownSelect from '@/components/ui/DropdownSelect'
 
 type Option = { text: string; detail?: string }
@@ -77,7 +78,7 @@ export default function AddFromListRow({
       )}
 
       {remaining.length > 0 ? (
-        <div className="flex flex-col sm:flex-row sm:items-start gap-2 min-w-0">
+        <div className="flex min-w-0 flex-col gap-2 @min-[24rem]/guide:flex-row @min-[24rem]/guide:items-start">
           <DropdownSelect
             options={remaining.map((option) => ({
               value: option.text,
@@ -88,17 +89,10 @@ export default function AddFromListRow({
             placeholder={placeholder}
             ariaLabel={ariaLabel}
           />
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={!pending}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium rounded-xl shrink-0
-              text-white bg-rose-500 hover:bg-rose-600 transition-colors cursor-pointer
-              disabled:opacity-40 disabled:cursor-not-allowed self-start sm:self-auto"
-          >
+          <Button variant="softAccent" onClick={handleAdd} disabled={!pending} className="shrink-0 self-start">
             <Plus className="w-4 h-4" />
             Dodaj
-          </button>
+          </Button>
         </div>
       ) : (
         <p className="text-xs text-emerald-700">Dodano wszystkie pozycje z listy.</p>

@@ -14,7 +14,7 @@ Three files make up the schema:
 | `src/server/db/library-schema.ts` | Personal library chunk store (`wolfmed_lib_chunks`) — one table |
 | `src/server/db/memory-schema.ts` | AI tutor memory layer (`wolfmed_mem_*`) — 6 tables |
 
-Both `library-schema.ts` and `memory-schema.ts` require the Postgres `vector` and `pg_trgm` extensions (`pnpm run db:memory:extensions` before first `db:push`).
+Both `library-schema.ts` and `memory-schema.ts` require the Postgres `vector` and `pg_trgm` extensions (enable both extensions before the first `db:push`).
 
 ---
 

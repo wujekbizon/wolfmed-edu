@@ -16,19 +16,14 @@ export default function PrzewodnikFormRow({
 }) {
   return (
     <div
-      className={`grid grid-cols-1 md:grid-cols-[190px_1fr] ${
-        first ? '' : 'border-t border-zinc-200'
-      } ${active ? '' : 'opacity-50'}`}
+      className={`grid grid-cols-1 @min-[34rem]/guide:grid-cols-[minmax(8rem,24%)_minmax(0,1fr)] ${first ? '' : 'border-t border-zinc-200'} ${active ? '' : 'opacity-50'}`}
     >
       <div
-        className={`px-4 py-3 bg-zinc-50 text-xs font-semibold text-zinc-600 uppercase tracking-wide
-          md:border-r md:border-zinc-200
-          ${first ? 'rounded-t-xl md:rounded-tr-none' : ''}
-          ${last ? 'md:rounded-bl-xl' : ''}`}
+        className={`break-words bg-zinc-50 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-600 @min-[34rem]/guide:border-r @min-[34rem]/guide:border-zinc-200 @min-[34rem]/guide:p-3 ${first ? 'rounded-t-xl @min-[34rem]/guide:rounded-tr-none' : ''} ${last ? '@min-[34rem]/guide:rounded-bl-xl' : ''}`}
       >
         {label}
       </div>
-      <div className={`px-4 py-3 min-w-0 ${last ? 'rounded-b-xl md:rounded-bl-none' : ''}`}>
+      <div className={`min-w-0 px-3 py-2 @min-[34rem]/guide:py-3 ${last ? 'rounded-b-xl @min-[34rem]/guide:rounded-bl-none' : ''}`}>
         {active ? (
           children
         ) : (

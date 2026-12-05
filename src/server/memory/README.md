@@ -73,13 +73,9 @@ Preference definitions: `src/constants/memoryPreferences.ts`. Default policies:
 
 ## Applying the schema
 
-Run **once, in order** (the HNSW/trgm indexes need the extensions first):
-
-```bash
-pnpm run db:memory:extensions   # CREATE EXTENSION vector, pg_trgm  (idempotent)
-pnpm run db:push                # creates wolfmed_mem_* tables + indexes
-pnpm run db:memory:seed         # seed default policies (idempotent)
-```
+Enable the PostgreSQL `vector` and `pg_trgm` extensions before applying the
+schema with `pnpm run db:push`. Default policies are defined in
+`src/constants/memoryPolicies.ts`.
 
 ## Invariants
 

@@ -10,13 +10,7 @@ Every server reader/action checks `requireAdmin`. Export handlers check admin ac
 
 Raw interactions expire after 30 days and cascade when a user is deleted. Daily counters contain no user IDs or question text and persist beyond raw-log deletion. Audit writes and usage increments are transactional. The `usage_aggregated` flag ensures backfill only accounts for each retained provider log once; rerunning the migration does not duplicate usage. Cached questions and button clicks never add provider tokens.
 
-Before deploying this workspace, run the prepared migration on the intended database:
-
-```powershell
-pnpm exec tsx --env-file=.env scripts/migrate-wolfek-metrics.ts --apply
-```
-
-This assumes the earlier Jev audit-table migration has been applied. This task did not run database migrations or a live provider call. The cleanup script now deletes expired interaction rows as well as provider logs; schedule it daily after applying the metrics migration:
+The original metrics migration is available in Git history. The cleanup script now deletes expired interaction rows as well as provider logs; schedule it daily after applying the metrics migration:
 
 ```powershell
 pnpm exec tsx --env-file=.env scripts/prune-jev-audit-logs.ts --apply
