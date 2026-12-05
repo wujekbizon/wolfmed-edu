@@ -5,8 +5,10 @@ import { db } from '@/server/db/index'
 import { learningPracticeEvents, learningPracticeSessions } from '@/server/db/schema'
 import { transitionPractice } from '@/helpers/transitionPractice'
 import { clearPracticeItem } from '@/helpers/clearPracticeItem'
+import { toPracticeBaseItem } from '@/helpers/toPracticeBaseItem'
 import { loadPracticeQuestion } from './loadQuestion'
 import { buildPracticeView } from './buildView'
+import { getPriorExposure } from './getPriorExposure'
 import { getPracticeItem } from './getPracticeItems'
 import { savePracticeItem } from './savePracticeItem'
 import type { PracticeActionInput } from '@/types/learningPracticeTypes'
@@ -29,11 +31,20 @@ export async function mutatePracticeSession(userId: string, category: string, in
     const replay = await resolvePracticeMutationReplay(session, input.version, existing?.response,
       () => buildPracticeView(tx, session))
     if (replay) return replay
-    const current = await getPracticeItem(tx, session, input.questionId)
+    let current = await getPracticeItem(tx, session, input.questionId)
+    const newQuestion = !current && input.command === 'answer' && input.questionId
+      ? await loadPracticeQuestion(tx, input.questionId, category) : null
+    if (newQuestion) {
+      const { id, revision } = newQuestion
+      const exposure = await getPriorExposure(tx, userId, category)
+      const base = toPracticeBaseItem({ id, revision, priorExposure: exposure.has(`${id}:${revision}`) })
+      current = { item: structuredClone(base), position: session.items.length }
+      session.items.push(base)
+    }
     if (!current) throw new Error('Pytanie niedostępne.')
     const { position } = current
     const previousOutcome = current.item.outcome
-    const question = await loadPracticeQuestion(tx, current.item.id, category)
+    const question = newQuestion ?? await loadPracticeQuestion(tx, current.item.id, category)
     let item = current.item
     if (input.command === 'review') {
       if (item.outcome !== 'revealed' || question?.revision !== item.revision) {
@@ -62,6 +73,7 @@ export async function mutatePracticeSession(userId: string, category: string, in
     await tx.update(learningPracticeSessions).set({
       activeIndex: session.activeIndex, summary: session.summary, status: session.status,
       finishedAt: session.finishedAt, version: session.version,
+      ...(newQuestion ? { items: session.items } : {}),
     }).where(eq(learningPracticeSessions.id, session.id))
     const response = await buildPracticeView(tx, session, item.id, true, input.eventId)
     const ordinal = await nextPracticeEventOrdinal(tx, session.id)
