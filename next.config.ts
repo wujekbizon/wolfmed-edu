@@ -13,8 +13,10 @@ const nextConfig: NextConfig = {
   },
   reactCompiler: true,
   outputFileTracingIncludes: {
-    '/panel/nauka': ['./public/fonts/stripe-report/*.ttf', './public/fonts/essay/*.ttf'],
-    '/api/admin/stripe-reports/pdf': ['./public/fonts/stripe-report/*.ttf'],
+    '/panel/nauka': ['./public/fonts/NotoSans-Regular.ttf'],
+    '/api/admin/stripe-reports/pdf': [
+      './public/fonts/NotoSans-Regular.ttf',
+    ],
   },
   serverExternalPackages: ['import-in-the-middle','require-in-the-middle'],
   allowedDevOrigins: ['local-origin.dev', '*.ngrok-free.app','*.local-origin.dev','192.168.1.13'],

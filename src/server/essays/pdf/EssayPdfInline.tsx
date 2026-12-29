@@ -8,7 +8,7 @@ export default function EssayPdfInline({ node }: EssayPdfNodeProps) {
   if (node.type === 'tab') return <Text>{'    '}</Text>
   if (node.type === 'link' && node.url) return <Link src={node.url}>{children}</Link>
   return (
-    <Text style={{ ...(format & 1 ? { fontWeight: 700 as const } : {}), ...(format & 2 ? { fontStyle: 'italic' as const } : {}), textDecoration: format & 4 ? 'underline' : format & 8 ? 'line-through' : 'none' }}>
+    <Text style={{ textDecoration: format & 4 ? 'underline' : format & 8 ? 'line-through' : 'none' }}>
       {node.text ?? children}
     </Text>
   )

@@ -16,6 +16,7 @@ export default function CoursePricingCard({
   tierName,
   price,
   originalPrice,
+  promotionReferencePrice,
   offerKey,
   features,
   isPremium = false,
@@ -41,7 +42,9 @@ export default function CoursePricingCard({
     <article className="h-full">
       <div
         className={`h-full min-h-[480px] md:min-h-[560px] flex flex-col rounded-3xl p-6 sm:p-8 md:p-10 transition-all duration-300 ${
-          isPremium
+          promotionReferencePrice
+            ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 ring-1 ring-amber-400/70 shadow-lg shadow-indigo-950/15'
+            : isPremium
             ? 'bg-white ring-2 ring-slate-900/10 shadow-xl hover:shadow-2xl hover:-translate-y-1'
             : 'bg-white ring-1 ring-zinc-200 shadow-sm hover:shadow-md hover:-translate-y-0.5'
         }`}
@@ -50,6 +53,7 @@ export default function CoursePricingCard({
           tierName={tierName}
           price={price}
           {...(originalPrice ? { originalPrice } : {})}
+          {...(promotionReferencePrice ? { promotionReferencePrice } : {})}
           features={features}
           isPremium={isPremium}
           {...(badge ? { badge } : {})}
@@ -63,7 +67,9 @@ export default function CoursePricingCard({
               label={label}
               loading="Przekierowywanie..."
               disabled={disabled}
-              className={isPremium
+              className={promotionReferencePrice
+                ? 'bg-amber-300 text-slate-950 hover:bg-amber-200'
+                : isPremium
                 ? 'bg-slate-900 text-white hover:bg-slate-800'
                 : 'bg-slate-700 text-white hover:bg-slate-800'}
             />
