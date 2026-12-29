@@ -22,7 +22,7 @@ export default function DiagnozyToolbar({
   onChange: (patch: Partial<DiagnozyBrowseCriteria>) => void
 }) {
   return (
-    <div className="grid grid-cols-2 gap-2 bg-rose-50/90 py-3 @min-[38rem]:grid-cols-4 @min-[60rem]:sticky @min-[60rem]:top-0 @min-[60rem]:z-20 @min-[60rem]:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] @min-[60rem]:backdrop-blur-sm">
+    <div className="grid grid-cols-2 gap-2 py-3 @min-[38rem]:grid-cols-4 @min-[60rem]:sticky @min-[60rem]:top-0 @min-[60rem]:z-20 @min-[60rem]:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
       <BrowseSearchInput
         value={criteria.search}
         onChange={(search) => onChange({ search })}
