@@ -41,6 +41,7 @@ export type CoursePricingDetailsProps = {
   tierName: string
   price: string
   originalPrice?: string
+  promotionReferencePrice?: string
   features: string[]
   isPremium: boolean
   badge?: string

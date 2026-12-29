@@ -9,7 +9,7 @@ export type WolfekAnimationState = {
 export type WolfekExpression = 'scared' | 'relieved'
 export type WolfekMouthProps = { dropped: boolean; reduced: boolean | null; expression?: WolfekExpression | undefined }
 export type WolfekIntroProps = { description: string; id?: string }
-export type WolfekAnswerTextProps = { text: string; animate?: boolean; children?: ReactNode }
+export type WolfekAnswerTextProps = { text: string; animate?: boolean; characters?: boolean; children?: ReactNode }
 
 export interface WolfekAnswerReaction {
   eventId: string
@@ -33,6 +33,7 @@ export interface WolfekSmallTalkProps {
 }
 
 export interface WolfekFaceProps {
+  festive?: boolean
   expression?: WolfekExpression | undefined
   medicalMask?: boolean
   glasses?: boolean
@@ -78,7 +79,20 @@ export interface WolfekGaze {
   y: MotionValue<number>
 }
 
+export type WolfekBannerAvatarProps = {
+  gaze: WolfekGaze
+  following: boolean
+  ambientMotion: boolean
+}
+
+export type WolfekBannerPortraitProps = WolfekBannerAvatarProps & {
+  avatarRef: Ref<HTMLDivElement>
+  speaking: boolean
+}
+
 export interface WolfekAvatarProps {
+  festive?: boolean
+  staticAnimation?: boolean
   expression?: WolfekExpression | undefined
   medicalMask?: boolean
   glasses?: boolean

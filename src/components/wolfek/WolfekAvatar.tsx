@@ -5,9 +5,10 @@ import { motion, useReducedMotion } from 'framer-motion'
 import type { WolfekAvatarProps } from '@/types/wolfekTypes'
 import WolfekFace from './WolfekFace'
 
-export default function WolfekAvatar({ positive, supportive, interactive, reaction, gaze, videoHover, excited = false, glasses = false, medicalMask = false, expression }: WolfekAvatarProps) {
+export default function WolfekAvatar({ positive, supportive, interactive, reaction, gaze, videoHover, excited = false, glasses = false, medicalMask = false, expression, festive = false, staticAnimation = false }: WolfekAvatarProps) {
   const id = useId().replaceAll(':', '')
-  const reduced = useReducedMotion()
+  const prefersReducedMotion = useReducedMotion()
+  const reduced = prefersReducedMotion || staticAnimation
   const gesture = reduced || !reaction ? { rotateX: 0, rotateY: 0, x: 0, y: 0, scaleY: 1 }
     : reaction.gesture === 'yes'
       ? { rotateX: [0, 24, -10, 18, 0], y: [0, 7, -3, 4, 0], scaleY: [1, .93, 1.02, .96, 1] }
@@ -20,7 +21,7 @@ export default function WolfekAvatar({ positive, supportive, interactive, reacti
         initial={{ rotateX: 0, rotateY: 0, x: 0, y: 0, scaleY: 1 }}
         animate={gesture} transition={{ duration: reduced ? 0 : 1, ease: 'easeInOut' }}>
         <WolfekFace id={id} positive={positive} supportive={supportive}
-          reduced={reduced} interactive={interactive} gaze={gaze} videoHover={Boolean(videoHover)} excited={excited} glasses={glasses} medicalMask={medicalMask} expression={expression} />
+          reduced={reduced} interactive={interactive} gaze={gaze} videoHover={Boolean(videoHover)} excited={excited} glasses={glasses} medicalMask={medicalMask} expression={expression} festive={festive} />
       </motion.span>
     </span>
     <span className="wolfek-avatar-shadow" />
