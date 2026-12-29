@@ -24,7 +24,7 @@ export function useWolfekGaze() {
     y.jump(0)
   }, [reduced, x, y])
 
-  const follow = (event: PointerEvent<HTMLDivElement>) => {
+  const follow = (event: PointerEvent<HTMLElement>) => {
     if (reduced || event.pointerType !== 'mouse') return
     pointer.current = { x: event.clientX, y: event.clientY }
     if (frame.current !== null) return

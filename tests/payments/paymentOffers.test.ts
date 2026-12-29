@@ -12,7 +12,7 @@ const stripePrice = (
   currency: 'pln',
   lookup_key: 'opiekun_basic_lifetime',
   type: 'one_time',
-  unit_amount: 15999,
+  unit_amount: 7999,
   product: { active: true } as Stripe.Product,
   ...overrides,
 } as Stripe.Price)
@@ -55,7 +55,7 @@ test('every offer key resolves to matching server metadata', () => {
     key: 'opiekun_basic_lifetime',
     courseSlug: 'opiekun-medyczny',
     accessTier: 'basic',
-    amount: 15999,
+    amount: 7999,
     currency: 'pln',
     available: true,
     purchaseModel: 'lifetime',
@@ -74,6 +74,7 @@ test('every offer key resolves to matching server metadata', () => {
     priceEnvName: 'STRIPE_OPIEKUN_PREMIUM_UPGRADE_PRICE_ID',
   })
   assert.equal(PAYMENT_OFFERS.pielegniarstwo_premium_upgrade.amount, 32000)
+  assert.equal(PAYMENT_OFFERS.pielegniarstwo_basic_lifetime.amount, 13999)
   assert.equal(PAYMENT_OFFERS.opiekun_basic_monthly.amount, 1999)
   assert.equal(PAYMENT_OFFERS.opiekun_premium_monthly.amount, 4999)
   assert.equal(PAYMENT_OFFERS.pielegniarstwo_basic_monthly.amount, 4999)

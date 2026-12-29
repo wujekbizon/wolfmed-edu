@@ -9,8 +9,10 @@ import WolfekGlasses from './WolfekGlasses'
 import Wolfek3DGlasses from './Wolfek3DGlasses'
 import WolfekMouth from './WolfekMouth'
 import WolfekMedicalMask from './WolfekMedicalMask'
+import WolfekFestiveEyes from './WolfekFestiveEyes'
+import WolfekSantaHat from './WolfekSantaHat'
 
-export default function WolfekFace({ id, positive, supportive, reduced, interactive, gaze, videoHover, excited = false, glasses = false, medicalMask = false, expression }: WolfekFaceProps) {
+export default function WolfekFace({ id, positive, supportive, reduced, interactive, gaze, videoHover, excited = false, glasses = false, medicalMask = false, expression, festive = false }: WolfekFaceProps) {
   const [dropped, setDropped] = useState(false)
   const leftFold = dropped ? -14 : supportive ? -5 : 0
   const rightFold = dropped ? 3 : supportive ? 5 : 0
@@ -32,14 +34,14 @@ export default function WolfekFace({ id, positive, supportive, reduced, interact
     </defs>
     <motion.g className="wolfek-ear wolfek-ear-left"
       animate={reduced ? { rotate: leftFold } : { rotate: [leftFold, leftFold, leftFold - 7, leftFold + 2, leftFold] }}
-      transition={{ duration: 8.5, repeat: Infinity, times: [0, .57, .63, .7, 1], ease: 'easeInOut' }}>
+      transition={{ duration: reduced ? 0 : 8.5, repeat: reduced ? 0 : Infinity, times: [0, .57, .63, .7, 1], ease: 'easeInOut' }}>
       <path d="M22 46Q18 25 27 8q12 7 23 25Z" fill="#d9cde5" />
       <path d="M26 39q-3-14 3-23l15 18Z" fill="#9984ae" />
       <path d="m28 34 2-12 10 12-7-2-5 8Z" fill="#dfb5c9" />
     </motion.g>
     <motion.g className="wolfek-ear wolfek-ear-right"
       animate={reduced ? { rotate: rightFold } : { rotate: [rightFold, rightFold, rightFold + 6, rightFold - 2, rightFold] }}
-      transition={{ duration: 10.5, repeat: Infinity, times: [0, .31, .37, .44, 1], ease: 'easeInOut' }}>
+      transition={{ duration: reduced ? 0 : 10.5, repeat: reduced ? 0 : Infinity, times: [0, .31, .37, .44, 1], ease: 'easeInOut' }}>
       <path d="M98 46q4-21-5-38-12 7-23 25Z" fill="#cbbbdc" />
       <path d="M94 39q3-14-3-23L76 34Z" fill="#8f79a6" />
       <path d="m92 34-2-12-10 12 7-2 5 8Z" fill="#dfb5c9" />
@@ -55,8 +57,8 @@ export default function WolfekFace({ id, positive, supportive, reduced, interact
     <path d="M60 48v30q9-8 13-2l-6-9-2-15Z" fill="#d8cbe4" fillOpacity=".6" />
     <motion.path d="M24 42q13-12 36-10 23-2 36 10-18-9-36-7-18-2-36 7Z" fill="#fff"
       animate={reduced ? { opacity: .32 } : { opacity: [.27, .4, .27] }}
-      transition={{ duration: 8.4, repeat: Infinity, ease: 'easeInOut', delay: 1.1 }} />
-    <WolfekEyes positive={positive} confused={dropped} gaze={gaze} videoHover={Boolean(videoHover)} reduced={reduced} excited={excited} expression={expression} />
+      transition={{ duration: reduced ? 0 : 8.4, repeat: reduced ? 0 : Infinity, ease: 'easeInOut', delay: reduced ? 0 : 1.1 }} />
+    {festive ? <WolfekFestiveEyes id={id} gaze={gaze} reduced={reduced} /> : <WolfekEyes positive={positive} confused={dropped} gaze={gaze} videoHover={Boolean(videoHover)} reduced={reduced} excited={excited} expression={expression} />}
     <path d="M52 77q8-4 16 0-1 7-8 8-7-1-8-8Z" fill="#8e708f" />
     <path d="M56 77q4-2 8 0" stroke="#cdb5cf" strokeWidth="1.5" strokeLinecap="round" />
     <WolfekMouth dropped={dropped} reduced={reduced} expression={expression} />
@@ -64,7 +66,8 @@ export default function WolfekFace({ id, positive, supportive, reduced, interact
     <ellipse cx="36" cy="71" rx="4" ry="2" fill="#e6b1c5" fillOpacity={excited ? .9 : .65} />
     <ellipse cx="84" cy="71" rx="4" ry="2" fill="#e6b1c5" fillOpacity={excited ? .9 : .65} />
     {medicalMask && <WolfekMedicalMask reduced={reduced} />}
-    {!videoHover && !expression && (glasses ? <WolfekGlasses reduced={reduced} interactive={interactive} /> : <WolfekMonocle dropped={dropped} reduced={reduced} interactive={interactive} onDrop={() => setDropped(true)} />)}
+    {!festive && !videoHover && !expression && (glasses ? <WolfekGlasses reduced={reduced} interactive={interactive} /> : <WolfekMonocle dropped={dropped} reduced={reduced} interactive={interactive} onDrop={() => setDropped(true)} />)}
+    {festive && <WolfekSantaHat id={id} />}
     <AnimatePresence initial={false}>
       {videoHover && <Wolfek3DGlasses reduced={reduced} />}
     </AnimatePresence>

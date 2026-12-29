@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import CoursePricingCard from '@/components/CoursePricingCard'
 import { PAYMENT_OFFERS } from '@/constants/paymentOffers'
 import { MONTHLY_OFFER_BY_COURSE_TIER } from '@/constants/monthlyOfferByCourseTier'
@@ -28,14 +29,18 @@ export default function PricingCardsGrid({
   eligibleLifetimeUpgradeOfferKey: LifetimeUpgradeOfferKey | null
   subscriptionPlanChange: SubscriptionPlanChange | null
 }) {
-  const [purchaseModel, setPurchaseModel] = useState<CheckoutPurchaseModel>('subscription')
+  const search = useSearchParams().toString()
+  const [selection, setSelection] = useState<{ search: string; model: CheckoutPurchaseModel } | null>(null)
+  const requestedModel = new URLSearchParams(search).get('plan') === 'lifetime'
+    ? 'lifetime' : 'subscription'
+  const purchaseModel = selection?.search === search ? selection.model : requestedModel
   const upgradeOffer = eligibleLifetimeUpgradeOfferKey
     ? PAYMENT_OFFERS[eligibleLifetimeUpgradeOfferKey]
     : null
 
   return (
     <>
-      <PurchaseModelSelector value={purchaseModel} onChange={setPurchaseModel} />
+      <PurchaseModelSelector value={purchaseModel} onChange={(model) => setSelection({ search, model })} />
       <PricingAvailabilityNotice
         purchaseModel={purchaseModel}
         offerStatuses={offerStatuses}
@@ -56,6 +61,10 @@ export default function PricingCardsGrid({
             ? monthlyOffer
             : usesUpgradeOffer ? upgradeOffer : PAYMENT_OFFERS[tier.offerKey]
           const offerStatus = offerStatuses[selectedOffer.key] ?? 'unavailable'
+          const isNewYearOffer = purchaseModel === 'lifetime' && (
+            selectedOffer.key === 'opiekun_basic_lifetime' ||
+            selectedOffer.key === 'pielegniarstwo_basic_lifetime'
+          )
 
           return (
             <CoursePricingCard
@@ -65,6 +74,7 @@ export default function PricingCardsGrid({
                 purchaseModel === 'subscription' ? ' / mies.' : ''
               }`}
               {...(usesUpgradeOffer ? { originalPrice: tier.price } : {})}
+              {...(isNewYearOffer ? { promotionReferencePrice: tier.price } : {})}
               offerKey={selectedOffer.key}
               features={tier.features}
               isPremium={isPremium}
@@ -72,7 +82,8 @@ export default function PricingCardsGrid({
               subscriptionPlanChange={subscriptionPlanChange}
               {...(usesUpgradeOffer
                 ? { badge: 'Dopłata do Premium', purchaseLabel: 'Ulepsz do Premium' }
-                : tier.badge ? { badge: tier.badge } : {})}
+                : !isNewYearOffer && tier.badge ? { badge: tier.badge } : {})}
+              {...(isNewYearOffer ? { purchaseLabel: `Kup Basic za ${formatPlnAmount(selectedOffer.amount)}` } : {})}
             />
           )
         })}

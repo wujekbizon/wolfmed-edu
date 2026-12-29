@@ -1,4 +1,5 @@
 import Hero from "./_components/Hero"
+import HomeNewYearBanner from './_components/HomeNewYearBanner'
 import Contact from "./_components/Contact"
 import Footer from "./_components/Footer"
 import GradientOverlay from "@/components/GradientOverlay"
@@ -19,7 +20,8 @@ export default function HomePage() {
         <GradientOverlay />
         <FloatingShapes count={4} />
       </div>
-      <div className="relative z-10 flex flex-col items-center w-full overflow-x-hidden">
+      <div className="relative z-10 flex flex-col items-center w-full overflow-x-clip">
+        <HomeNewYearBanner />
         <Hero />
         <EducationPathsSection />
         <Testimonials />

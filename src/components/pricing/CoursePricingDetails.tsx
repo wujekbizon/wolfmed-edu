@@ -1,15 +1,22 @@
 import type { CoursePricingDetailsProps } from '@/types/paymentTypes'
+import PromotionReferencePrice from '@/components/pricing/PromotionReferencePrice'
 
 export default function CoursePricingDetails({
   tierName,
   price,
   originalPrice,
+  promotionReferencePrice,
   features,
   isPremium,
   badge,
 }: CoursePricingDetailsProps) {
   return (
     <>
+      {promotionReferencePrice && (
+        <span className="mb-4 inline-flex self-start items-center gap-1.5 rounded-full bg-amber-300/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-amber-200 ring-1 ring-amber-300/40">
+          <span aria-hidden="true">✦</span> Oferta noworoczna
+        </span>
+      )}
       {badge && (
         <span
           className={`self-end mb-4 inline-flex items-center gap-1.5 text-[11px] md:text-xs font-semibold uppercase tracking-wide px-3 py-1.5 rounded-full ${
@@ -26,36 +33,46 @@ export default function CoursePricingDetails({
           {badge}
         </span>
       )}
-      <h3 className="text-xl md:text-2xl font-extrabold mb-2 text-slate-900 capitalize">
+      <h3 className={`text-xl md:text-2xl font-extrabold mb-2 capitalize ${promotionReferencePrice ? 'text-white' : 'text-slate-900'}`}>
         {tierName}
       </h3>
       <div className="mb-4 md:mb-6">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          {promotionReferencePrice && (
+            <p className="text-lg font-semibold text-slate-300 line-through decoration-2">
+              <span className="sr-only">Cena przed obniżką: </span>
+              {promotionReferencePrice}
+            </p>
+          )}
           {originalPrice && (
             <p className="text-lg md:text-xl font-semibold text-zinc-400 line-through decoration-2">
               <span className="sr-only">Cena regularna: </span>
               {originalPrice}
             </p>
           )}
-          <p className="text-3xl md:text-4xl font-bold tracking-tight text-slate-700">
+          <p className={`text-3xl md:text-4xl font-bold tracking-tight ${promotionReferencePrice ? 'text-amber-200' : 'text-slate-700'}`}>
             {originalPrice && <span className="sr-only">Cena aktualizacji: </span>}
             {price}
           </p>
         </div>
-        <p className="text-sm text-zinc-500 mt-1">
+        {promotionReferencePrice && (
+          <PromotionReferencePrice price={promotionReferencePrice} />
+        )}
+        <p className={`text-sm mt-1 ${promotionReferencePrice ? 'text-slate-300' : 'text-zinc-500'}`}>
           {isPremium
             ? 'Całe aktualne i przyszłe treści kursu + AI'
             : 'Obejmuje aktualnie dostępne treści kursu'}
         </p>
+        {promotionReferencePrice && <p className="mt-1 text-sm text-slate-300">Płatność jednorazowa · Dostęp bezterminowy</p>}
       </div>
-      <ul className="grow space-y-3 md:space-y-4 text-left w-full max-w-sm text-zinc-700">
+      <ul className={`grow space-y-3 md:space-y-4 text-left w-full max-w-sm ${promotionReferencePrice ? 'text-slate-100' : 'text-zinc-700'}`}>
         {features.map((feature) => (
           <li
             key={feature}
             className="flex items-start gap-3 text-sm md:text-base leading-relaxed"
           >
             <svg
-              className="mt-0.5 w-5 h-5 md:w-6 md:h-6 flex-shrink-0 text-slate-500"
+              className={`mt-0.5 w-5 h-5 md:w-6 md:h-6 flex-shrink-0 ${promotionReferencePrice ? 'text-amber-300' : 'text-slate-500'}`}
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
